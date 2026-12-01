@@ -103,7 +103,7 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Evolución del saldo</h2>
   <div class="legend" id="leyenda"></div>
-  <div class="fig"><svg id="eq" aria-label="Saldo de los bots A y B"></svg><div class="empty" id="eqEmpty">La curva aparece con la primera operación cerrada.</div></div>
+  <div class="fig"><svg id="eq" aria-label="Saldo de los bots"></svg><div class="empty" id="eqEmpty">La curva aparece con la primera operación cerrada.</div></div>
 </div></section>
 
 <section class="band" style="background:var(--panel)"><div class="wrap">
@@ -142,7 +142,10 @@ const np=v=>{v=+v;return Number.isFinite(v)?v.toLocaleString('es-ES',{maximumFra
 const sg=(v,d=2)=>Number.isFinite(+v)?(+v>0?'+':'')+nf(v,d):'—';
 const cl=v=>v>0?'pos':v<0?'neg':'';
 const META=1000, FIN=new Date('2026-12-31T23:59:59+01:00');
-const NOM={A:'TP fijo 1,6 R · filtro 2,25',B:'Mitad en +1 R y el resto corre · filtro 2,25',C:'TP fijo 1,6 R · filtro suave 1,75'};
+// Descripción de cada bot leída de su propia configuración (así se actualiza sola si cambian los parámetros)
+const NOMBRE=v=>{const c=D?.bots?.[v]?.config||{};const f=c.cuerpo_min_atr?` · filtro ${String(c.cuerpo_min_atr).replace('.',',')}`:'';
+  return (c.salida==='parcial'?`Mitad en +${String(c.parcial_r??1).replace('.',',')} R y el resto corre`:`TP fijo ${String(c.rr??1.6).replace('.',',')} R`)+f;};
+const NOM=new Proxy({},{get:(_,v)=>NOMBRE(v)});
 const BOTS=()=>Object.keys(D?.bots||{}).sort();
 const SAL={TP:'Take profit',SL:'Stop loss',BE:'Stop en entrada',TRAIL:'Seguimiento'};
 // datos.json vive en la rama "datos" del mismo repositorio (no dispara compilaciones de Pages)
@@ -210,10 +213,15 @@ function draw(){
   s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(ini)}" y2="${Y(ini)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
   if(META<=hi)s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(META)}" y2="${Y(META)}" stroke="var(--meta)" stroke-width="2.5"/><text x="${W-Rm}" y="${Y(META)-8}" text-anchor="end">meta 1.000 $</text>`;
   const nt=small?2:4;for(let k=0;k<=nt;k++){const t=t0+(t1-t0)*k/nt;s+=`<text x="${X(t)}" y="${H-8}" text-anchor="${k===0?'start':k===nt?'end':'middle'}">${new Date(t).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'})}</text>`;}
-  for(const se of series){if(!se.p.length)continue;const col=`var(--${se.v})`;
-    s+=`<path d="${se.p.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
-    s+=se.p.slice(1).map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="${small?3:4}" fill="${p.w?'var(--up)':'var(--dn)'}"><title>Bot ${se.v}: ${esc(nf(p.v))} $ · ${esc(p.txt)}</title></circle>`).join('');
-    const last=se.p.at(-1);s+=`<text x="${Math.min(X(last.t)+8,W-Rm+4)}" y="${Y(last.v)+5}" style="fill:${col};font-weight:800">${se.v}</text>`;}
+  // Las líneas se dibujan de más gruesa a más fina para que, si dos bots van igual, se vean todas (una dentro de otra)
+  const GROS=[9,5.5,2.5],etq=[];
+  series.forEach((se,i)=>{if(!se.p.length)return;const col=`var(--${se.v})`;
+    s+=`<path d="${se.p.map((p,k)=>`${k?'L':'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${GROS[i]??2.5}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last=se.p.at(-1);etq.push({v:se.v,col,x:Math.min(X(last.t)+10,W-Rm+4),y:Y(last.v)+5,val:last.v});});
+  series.forEach(se=>{if(!se.p.length)return;s+=se.p.slice(1).map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="${small?3:4}" fill="${p.w?'var(--up)':'var(--dn)'}"><title>Bot ${se.v}: ${esc(nf(p.v))} $ · ${esc(p.txt)}</title></circle>`).join('');});
+  // Etiquetas separadas para que no se pisen cuando los saldos coinciden
+  etq.sort((a,b)=>a.y-b.y);for(let k=1;k<etq.length;k++)if(etq[k].y-etq[k-1].y<16)etq[k].y=etq[k-1].y+16;
+  for(const e of etq)s+=`<text x="${e.x}" y="${e.y}" style="fill:${e.col};font-weight:800">${e.v}</text>`;
   eq.innerHTML=s;
 }
 const ro=new ResizeObserver(draw);ro.observe(eq);
