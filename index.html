@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reto 150 · Bot A vs B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: marcador de un duelo de un mes que se mira desde el móvil
+   IDEA tablero de una carrera de dos: cada bot un carril, la meta 1.000 $
+   PICTURE operación en curso de cada bot y curva de saldo A vs B con la línea de meta
+   COLOUR pizarra #0f1419 / blanco; A azul, B violeta, verde/rojo solo para resultados, meta amarilla
+   TYPE Manrope 800 + Manrope
+   LAYOUT tarjetas A y B, operaciones en curso, curva, desglose, historial, operaciones, actividad */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6672,#8f9bab);
+  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);
+  --up:light-dark(#11804a,#3ccf86);--dn:light-dark(#c8102e,#ff6b7a);--meta:#f2c230}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
+.sub{color:var(--mute);font-size:15px;margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:5px solid var(--c)}
+.bot .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.bot .t b{font-size:20px;font-weight:800;color:var(--c)}.bot .t span{color:var(--mute);font-size:14px}
+.bal{font-size:clamp(36px,5.5vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.chg{font-weight:700;white-space:nowrap}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:12px 0 6px}.prog i{display:block;height:100%;background:var(--c)}
+.need{color:var(--mute);font-size:14px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.mini div{background:var(--bg);padding:10px 12px}.mini b{display:block;font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.mini span{color:var(--mute);font-size:13px}
+.live{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:16px 18px}
+.live .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.live .px{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:4px}
+.live .pl{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:50px;margin:24px 8px 8px}
+.bar .tr{position:absolute;top:20px;left:0;right:0;height:6px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--dn) 45%,transparent),var(--line) 50%,color-mix(in srgb,var(--up) 45%,transparent))}
+.bar .mk{position:absolute;top:12px;width:2px;height:22px;transform:translateX(-1px)}
+.bar .mk i{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--mute);white-space:nowrap}
+.bar .mk em{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar .now{position:absolute;top:13px;width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid var(--bg);transform:translateX(-10px)}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.kv div{background:var(--panel);border-radius:8px;padding:8px 10px}.kv b{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}.kv span{font-size:12px;color:var(--mute)}
+.fig{position:relative;min-height:360px;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.box h3{font-size:16px;margin:0 0 10px;font-weight:800}
+.row{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.8em;gap:8px;align-items:center;padding:4px 0}
+.row .lab{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .trk{height:12px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}.row .trk i{position:absolute;top:0;bottom:0;left:0;border-radius:3px}
+.row .v{text-align:right;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pair small{display:block;font-weight:800;font-size:14px;margin:8px 0 2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap}
+td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--up);font-weight:700}.neg{color:var(--dn);font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;background:var(--panel)}
+.tA{color:var(--A)}.tB{color:var(--B)}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:600 15px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
+.act{list-style:none;margin:0;padding:0}
+.act li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.act .h{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.act li.note{display:block}
+.note{color:var(--mute);font-size:14px}
+.warn{color:var(--meta)}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}.mini,.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1 id="titulo">Bot A contra Bot B: el camino de 150 a 1.000 $</h1>
+  <div class="sub" id="sync">Cargando datos…</div>
+  <div class="sub">Laboratorio de diciembre en paper · mismas señales, distinta salida · riesgo 5 % por operación</div>
+  <div class="g2" id="bots" style="margin-top:18px"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Operaciones en curso</h2>
+  <div class="g2" id="live"></div>
+  <p class="note" id="pxNote"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Evolución del saldo</h2>
+  <div class="legend"><span style="color:var(--A)">Bot A · TP fijo 1,6 R</span><span style="color:var(--B)">Bot B · mitad en +1 R y el resto corre</span><span style="color:var(--meta)">Meta 1.000 $</span><span style="color:var(--mute)">Inicio 150 $</span></div>
+  <div class="fig"><svg id="eq" aria-label="Saldo de los bots A y B"></svg><div class="empty" id="eqEmpty">La curva aparece con la primera operación cerrada.</div></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Dónde ganan y dónde pierden</h2>
+  <div class="g3">
+    <div class="box"><h3>Cómo se cierran</h3><div class="pair" id="salidas"></div></div>
+    <div class="box"><h3>R medio por activo</h3><div class="pair" id="activos"></div></div>
+    <div class="box"><h3>R medio por franja</h3><div class="pair" id="franjas"></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Historial por día</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Día</th><th class="n">A · ops</th><th class="n">A · R</th><th class="n">A · $</th><th class="n">A · saldo</th><th class="n">B · ops</th><th class="n">B · R</th><th class="n">B · $</th><th class="n">B · saldo</th></tr></thead><tbody id="dias"></tbody></table></div>
+  <p class="note" id="diasEmpty"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2 style="margin:0">Operaciones</h2>
+    <div class="seg" id="filtro" role="group" aria-label="Filtrar por bot"><button type="button" data-v="" aria-pressed="true">Las dos</button><button type="button" data-v="A" aria-pressed="false">Bot A</button><button type="button" data-v="B" aria-pressed="false">Bot B</button></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Cierre</th><th>Bot</th><th>Activo</th><th>Dir.</th><th class="n">Entrada</th><th class="n">SL</th><th class="n">TP / parcial</th><th class="n">Salida</th><th>Resultado</th><th class="n">P&amp;L $</th><th class="n">R</th><th class="n">Duración</th><th class="n">Máx. a favor</th></tr></thead><tbody id="ops"></tbody></table></div>
+  <p class="note" id="opsEmpty"></p>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Actividad reciente</h2>
+  <ul class="act" id="act"></ul>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=2)=>Number.isFinite(+v)&&v!==''&&v!==null?(+v).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const np=v=>{v=+v;return Number.isFinite(v)?v.toLocaleString('es-ES',{maximumFractionDigits:v>=100?2:v>=1?4:6}):'—';};
+const sg=(v,d=2)=>Number.isFinite(+v)?(+v>0?'+':'')+nf(v,d):'—';
+const cl=v=>v>0?'pos':v<0?'neg':'';
+const META=1000, FIN=new Date('2026-12-31T23:59:59+01:00');
+const NOM={A:'Take profit fijo en 1,6 R',B:'Mitad en +1 R, el resto corre'};
+const SAL={TP:'Take profit',SL:'Stop loss',BE:'Stop en entrada',TRAIL:'Seguimiento'};
+// datos.json vive en la rama "datos" del mismo repositorio (no dispara compilaciones de Pages)
+const owner=location.hostname.split('.')[0], repo=location.pathname.split('/').filter(Boolean)[0]||'';
+const URL_DATOS=new URLSearchParams(location.search).get('datos')||`https://raw.githubusercontent.com/${owner}/${repo}/datos/datos.json`;
+let D=null, ops=[], filtro='', vivo={};
+
+function opsDe(v){const b=D?.bots?.[v];if(!b)return[];const ini=+b.config?.capital_inicial||150;let s=ini;
+  return (b.operaciones||[]).map(o=>{const t={...o,v,pnl:+o.pnl,R:+o.r_neto};s+=t.pnl;t._s=+o.saldo_despues||s;return t;});}
+function stats(v){const b=D?.bots?.[v],ini=+b?.config?.capital_inicial||150,l=opsDe(v);let pk=ini,dd=0;
+  for(const t of l){pk=Math.max(pk,t._s);dd=Math.min(dd,(t._s-pk)/pk);}
+  const n=l.length,w=l.filter(t=>t.pnl>0),lo=l.filter(t=>t.pnl<0),R=l.reduce((a,t)=>a+t.R,0);
+  const pf=lo.length?w.reduce((a,t)=>a+t.pnl,0)/Math.abs(lo.reduce((a,t)=>a+t.pnl,0)):(w.length?Infinity:NaN);
+  return {ini,s:+b?.estado?.saldo||ini,n,w:w.length,R,avg:n?R/n:NaN,dd,pf,best:n?Math.max(...l.map(t=>t.R)):NaN,fees:l.reduce((a,t)=>a+(+t.comisiones||0),0)};}
+function latido(v){const st=D?.bots?.[v]?.estado;if(!st?.latido)return null;return (new Date(D.generado)-new Date(st.latido))/1000;}
+
+function renderBots(){
+  const S={A:stats('A'),B:stats('B')}, dias=Math.max(1,Math.ceil((FIN-new Date())/864e5));
+  $('bots').innerHTML=['A','B'].map(v=>{const x=S[v],b=D?.bots?.[v],pr=Math.max(0,Math.min(100,(x.s-x.ini)/(META-x.ini)*100));
+    const lat=latido(v), ok=b&&lat!==null&&lat<180, ritmo=((META/x.s)**(1/dias)-1)*100;
+    return `<article class="bot" style="--c:var(--${v})"><div class="t"><b><span class="dot" style="background:${ok?'var(--up)':'var(--dn)'}"></span>Bot ${v}</b><span>${NOM[v]}</span></div>
+      <div class="bal">${nf(x.s)} $</div><div class="chg ${cl(x.s-x.ini)}">${sg(x.s-x.ini)} $ · ${sg((x.s/x.ini-1)*100,1)} %</div>
+      <div class="prog"><i style="width:${pr}%"></i></div>
+      <div class="need">${nf(pr,1)} % del camino a 1.000 $${x.s<META&&new Date()<FIN?` · necesita ${sg(ritmo,1)} % al día durante ${dias} días`:''}</div>
+      ${b?'':'<div class="need warn">Sin datos de este bot en la última subida.</div>'}
+      <div class="mini"><div><b>${x.n}</b><span>operaciones</span></div><div><b>${x.n?nf(x.w/x.n*100,0)+' %':'—'}</b><span>ganadoras</span></div>
+      <div><b class="${cl(x.avg)}">${x.n?sg(x.avg)+' R':'—'}</b><span>por operación</span></div><div><b class="${x.dd<0?'neg':''}">${x.n?nf(x.dd*100,1)+' %':'—'}</b><span>peor caída</span></div>
+      <div><b>${x.pf===Infinity?'∞':nf(x.pf)}</b><span>profit factor</span></div><div><b class="${cl(x.R)}">${x.n?sg(x.R,1)+' R':'—'}</b><span>R acumulado</span></div>
+      <div><b class="pos">${x.n?sg(x.best)+' R':'—'}</b><span>mejor operación</span></div><div><b>${x.n?nf(x.fees)+' $':'—'}</b><span>comisiones</span></div></div></article>`;}).join('');
+  const d=S.B.s-S.A.s;
+  $('titulo').textContent=!S.A.n&&!S.B.n?'Bot A contra Bot B: el camino de 150 a 1.000 $':Math.abs(d)<0.005?'Bot A y Bot B van empatados':`Bot ${d>0?'B':'A'} va ${nf(Math.abs(d))} $ por delante`;
+}
+
+function renderLive(){
+  $('live').innerHTML=['A','B'].map(v=>{const b=D?.bots?.[v],st=b?.estado,c=b?.config||{},p=st?.posicion,o=st?.orden;
+    if(!p&&!o)return `<div class="live" style="--c:var(--${v})"><div class="h"><b class="t${v}">Bot ${v}</b><span>${esc(b?.monitor?.estado||'Sin datos')}</span></div><p class="note" style="margin:10px 0 0">Nada abierto ahora mismo.</p></div>`;
+    const x=p||o,d=x.dir,px=vivo[x.simbolo]??b?.monitor?.activos?.[x.activo]?.precio, lado=d===1?'<span class="pos">largo</span>':'<span class="neg">corto</span>';
+    if(!p)return `<div class="live" style="--c:var(--${v})"><div class="h"><b class="t${v}">Bot ${v} · orden pendiente</b><span>${esc(x.activo)} ${lado}</span></div>
+      <div class="px">${np(px)}</div><div class="kv"><div><span>Entrada</span><b>${np(x.entrada)}</b></div><div><span>Stop loss</span><b class="neg">${np(x.sl)}</b></div><div><span>${c.salida==='parcial'?'Parcial':'Take profit'}</span><b class="pos">${np(x.tp)}</b></div><div><span>Riesgo</span><b>${nf(x.riesgo_usd)} $</b></div></div></div>`;
+    const q=p.parcial_hecho?p.cantidad_resto:p.cantidad, pnl=px?(p.parcial_hecho?(+p.pnl_parcial||0):0)+d*(px-p.entrada)*q-p.nominal*0.0002:NaN, R=pnl/p.riesgo_usd;
+    const slI=p.sl_inicial??p.sl, rD=p.r_dist??Math.abs(p.entrada-slI), pts=[slI,p.sl,p.entrada,p.tp,px].filter(Number.isFinite);
+    if(p.parcial_hecho)pts.push(p.entrada+d*rD*3);
+    let lo=Math.min(...pts),hi=Math.max(...pts);const pad=(hi-lo)*.06||1;lo-=pad;hi+=pad;
+    const pos=y=>((d===1?y-lo:hi-y)/(hi-lo)*100).toFixed(2), mk=(y,t,col)=>`<div class="mk" style="left:${pos(y)}%;background:${col}"><i>${t}</i><em style="color:${col}">${np(y)}</em></div>`;
+    const mins=Math.max(0,Math.round((Date.now()/1000-p.abierta)/60));
+    return `<div class="live" style="--c:var(--${v})"><div class="h"><b class="t${v}">Bot ${v} · ${esc(p.activo)} ${lado}</b><span>abierta hace ${mins<60?mins+' min':Math.floor(mins/60)+' h '+mins%60+' min'}${p.parcial_hecho?' · mitad cobrada':''}</span></div>
+      <div class="px">${Number.isFinite(+px)?np(px):'<span class="note">precio aún no disponible</span>'}</div><div class="pl ${cl(pnl)}">${Number.isFinite(pnl)?sg(pnl)+' $ · '+sg(R)+' R':'—'}</div>
+      <div class="bar"><div class="tr"></div>${mk(p.sl,p.parcial_hecho?(d*(p.sl-p.entrada)>0?'Stop siguiendo':'Stop en entrada'):'Stop loss','var(--dn)')}
+        ${p.parcial_hecho?mk(p.tp,'Parcial cobrado','var(--mute)'):mk(p.entrada,'Entrada','var(--mute)')}${p.parcial_hecho?'':mk(p.tp,c.salida==='parcial'?'Parcial +1 R':'Take profit','var(--up)')}
+        ${Number.isFinite(px)?`<div class="now" style="left:${pos(px)}%"></div>`:''}</div>
+      <div class="kv"><div><span>Entrada</span><b>${np(p.entrada)}</b></div><div><span>Stop</span><b class="neg">${np(p.sl)}</b></div>
+        <div><span>${p.parcial_hecho?'Parcial cobrado':c.salida==='parcial'?'Parcial (+1 R)':'Take profit'}</span><b class="pos">${p.parcial_hecho?sg(p.pnl_parcial)+' $':np(p.tp)}</b></div><div><span>Riesgo</span><b>${nf(p.riesgo_usd)} $</b></div></div></div>`;}).join('');
+}
+
+const eq=$('eq');
+function draw(){
+  if(!D){eq.innerHTML='';return;}
+  const W=eq.clientWidth,H=eq.clientHeight,small=W<520;
+  const series=['A','B'].map(v=>{const l=opsDe(v),ini=+D.bots?.[v]?.config?.capital_inicial||150;const p=l.length?[{t:+new Date(l[0].hora_entrada),v:ini}]:[];for(const t of l)p.push({t:+new Date(t.hora_salida),v:t._s,w:t.pnl>0,txt:`${t.activo} ${sg(t.R)} R`});return{v,p,ini};});
+  const all=series.flatMap(s=>s.p);$('eqEmpty').style.display=all.length?'none':'grid';if(!all.length||!W){eq.innerHTML='';return;}
+  const ini=series[0].ini,L=small?44:60,Rm=small?24:40,T=22,B=30,t0=Math.min(...all.map(p=>p.t)),t1=Math.max(...all.map(p=>p.t),t0+36e5);
+  let lo=Math.min(ini,...all.map(p=>p.v)),hi=Math.max(ini,...all.map(p=>p.v));const pad=Math.max((hi-lo)*.1,6);lo-=pad;hi+=pad;
+  const X=t=>L+(W-L-Rm)*(t-t0)/(t1-t0),Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+  let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${nf(v,0)}</text>`;}
+  s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(ini)}" y2="${Y(ini)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
+  if(META<=hi)s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(META)}" y2="${Y(META)}" stroke="var(--meta)" stroke-width="2.5"/><text x="${W-Rm}" y="${Y(META)-8}" text-anchor="end">meta 1.000 $</text>`;
+  const nt=small?2:4;for(let k=0;k<=nt;k++){const t=t0+(t1-t0)*k/nt;s+=`<text x="${X(t)}" y="${H-8}" text-anchor="${k===0?'start':k===nt?'end':'middle'}">${new Date(t).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'})}</text>`;}
+  for(const se of series){if(!se.p.length)continue;const col=`var(--${se.v})`;
+    s+=`<path d="${se.p.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+    s+=se.p.slice(1).map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="${small?3:4}" fill="${p.w?'var(--up)':'var(--dn)'}"><title>Bot ${se.v}: ${esc(nf(p.v))} $ · ${esc(p.txt)}</title></circle>`).join('');
+    const last=se.p.at(-1);s+=`<text x="${Math.min(X(last.t)+8,W-Rm+4)}" y="${Y(last.v)+5}" style="fill:${col};font-weight:800">${se.v}</text>`;}
+  eq.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(eq);
+
+function rows(map,val,col,txt){const e=Object.entries(map);if(!e.length)return'<p class="note">Sin datos todavía</p>';const mx=Math.max(...e.map(([,x])=>Math.abs(val(x))),1e-4);
+  return e.map(([k,x])=>`<div class="row"><div class="lab" title="${esc(k)}">${esc(k)}</div><div class="trk"><i style="width:${Math.abs(val(x))/mx*100}%;background:${col(val(x))}"></i></div><div class="v">${txt(x)}</div></div>`).join('');}
+function grp(v,key){const m={};for(const t of opsDe(v)){const k=key(t)||'—';(m[k]||={n:0,R:0});m[k].n++;m[k].R+=t.R;}return m;}
+function renderBreak(){
+  const pair=(id,key,modo)=>{$(id).innerHTML=['A','B'].map(v=>`<small class="t${v}">Bot ${v}</small>`+(modo==='n'
+    ?rows(grp(v,key),x=>x.n,()=>`var(--${v})`,x=>x.n+' · '+sg(x.R/x.n,1))
+    :rows(grp(v,key),x=>x.R/x.n,y=>y>=0?'var(--up)':'var(--dn)',x=>sg(x.R/x.n)))).join('');};
+  pair('salidas',t=>SAL[t.salida]||t.salida,'n');pair('activos',t=>t.activo,'r');pair('franjas',t=>t.franja,'r');
+}
+function renderDias(){
+  const d={};for(const v of ['A','B'])for(const t of opsDe(v)){const f=new Date(t.hora_salida),k=f.toLocaleDateString('es-ES',{weekday:'short',day:'2-digit',month:'2-digit'});
+    const x=(d[k]||={_t:t.hora_salida});const y=(x[v]||={n:0,R:0,p:0,s:0});y.n++;y.R+=t.R;y.p+=t.pnl;y.s=t._s;}
+  const ks=Object.entries(d).sort((a,b)=>a[1]._t<b[1]._t?1:-1);$('diasEmpty').textContent=ks.length?'':'Sin días con operaciones todavía.';
+  const c=y=>y?`<td class="n">${y.n}</td><td class="n ${cl(y.R)}">${sg(y.R)}</td><td class="n ${cl(y.p)}">${sg(y.p)}</td><td class="n">${nf(y.s)} $</td>`:'<td class="n">—</td><td></td><td></td><td></td>';
+  $('dias').innerHTML=ks.map(([k,x])=>`<tr><td>${esc(k)}</td>${c(x.A)}${c(x.B)}</tr>`).join('');
+}
+function renderOps(){
+  const l=[...opsDe('A'),...opsDe('B')].filter(t=>!filtro||t.v===filtro).sort((a,b)=>a.hora_salida<b.hora_salida?1:-1);
+  $('opsEmpty').textContent=l.length?'':'Aún no hay operaciones cerradas'+(filtro?' del Bot '+filtro:'')+'.';
+  $('ops').innerHTML=l.map(t=>{const m=+t.minutos||Math.round((new Date(t.hora_salida)-new Date(t.hora_entrada))/6e4);return `<tr><td>${esc(new Date(t.hora_salida).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td>
+    <td><span class="tag t${t.v}">Bot ${t.v}</span></td><td><b>${esc(t.activo)}</b></td><td class="${t.direccion==='Largo'?'pos':'neg'}">${t.direccion==='Largo'?'largo':'corto'}</td>
+    <td class="n">${np(t.entrada)}</td><td class="n neg">${np(t.sl)}</td><td class="n pos">${np(t.tp)}</td><td class="n">${np(t.salida_precio)}</td>
+    <td>${esc(SAL[t.salida]||t.salida)}${t.parcial==='si'?' · ½ en +1 R':''}</td><td class="n ${cl(t.pnl)}">${sg(t.pnl)}</td><td class="n ${cl(t.R)}">${sg(t.R)}</td>
+    <td class="n">${m>=60?Math.floor(m/60)+' h '+m%60+' min':m+' min'}</td><td class="n">${t.mfe_r?'+'+nf(t.mfe_r)+' R':'—'}</td></tr>`;}).join('');
+}
+function renderAct(){
+  const out=[];
+  for(const v of ['A','B'])for(const l of D?.bots?.[v]?.log||[]){const m=l.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}):\d{2}\s+(.*)$/);if(!m)continue;const t=m[3];let x,txt=null;
+    if((x=t.match(/^ORDEN (\w+) (LARGO|CORTO) limitada ([\d.]+) SL ([\d.]+) TP ([\d.]+)/)))txt=`Orden ${x[2].toLowerCase()} en <b>${x[1]}</b> a ${np(x[3])} · SL ${np(x[4])} · ${v==='B'?'parcial':'TP'} ${np(x[5])}`;
+    else if((x=t.match(/^ENTRADA llenada (\w+) (LARGO|CORTO) a ([\d.]+)/)))txt=`Entra en <b>${x[1]}</b> ${x[2].toLowerCase()} a ${np(x[3])}`;
+    else if((x=t.match(/^PARCIAL (\w+) en ([\d.]+): ([+-][\d.]+)/)))txt=`Cierra la mitad de <b>${x[1]}</b> en ${np(x[2])} (<span class="pos">${sg(x[3])} $</span>)`;
+    else if((x=t.match(/^Trailing (\w+): stop ([\d.]+) -> ([\d.]+)/)))txt=`Mueve el stop de <b>${x[1]}</b> a ${np(x[3])}`;
+    else if((x=t.match(/^SALIDA (\w+) (\w+): ([+-][\d.]+) \$ \(([+-][\d.]+) R\)/)))txt=`Cierra <b>${x[2]}</b> por ${(SAL[x[1]]||x[1]).toLowerCase()}: <span class="${cl(+x[4])}">${sg(x[3])} $ (${sg(x[4])} R)</span>`;
+    else if((x=t.match(/^Orden de (\w+) cancelada/)))txt=`Orden de <b>${x[1]}</b> cancelada`;
+    else if(/iniciado/.test(t))txt='Bot arrancado';else if(/^Parado/.test(t))txt='Bot parado';
+    if(txt)out.push({k:m[1]+' '+m[2],h:m[2],f:m[1].slice(8,10)+'/'+m[1].slice(5,7),v,txt});}
+  out.sort((a,b)=>a.k<b.k?1:-1);
+  $('act').innerHTML=out.length?out.slice(0,40).map(a=>`<li><span class="h">${a.f} ${a.h}</span><span><span class="tag t${a.v}">${a.v}</span> ${a.txt}</span></li>`).join(''):'<li class="note">Sin actividad todavía.</li>';
+}
+function renderAll(){if(!D)return;renderBots();renderLive();draw();renderBreak();renderDias();renderOps();renderAct();}
+
+$('filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filtro=b.dataset.v;for(const x of $('filtro').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);renderOps();});
+
+async function cargar(){
+  try{const r=await fetch(URL_DATOS+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);D=await r.json();
+    const hace=Math.round((Date.now()-new Date(D.generado))/6e4);
+    $('sync').innerHTML=`Datos subidos por el portátil hace ${hace<1?'menos de 1 min':hace+' min'} (${esc(new Date(D.generado).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))})`+(hace>20?' · <span class="warn">el portátil puede estar apagado o sin conexión</span>':'');
+    renderAll();
+  }catch(e){$('sync').textContent='No se pudieron cargar los datos todavía. Si acabas de montarlo, espera unos minutos.';}
+}
+async function precios(){ // precio en directo desde Kraken, si el navegador lo permite
+  const syms=['A','B'].map(v=>(D?.bots?.[v]?.estado?.posicion||D?.bots?.[v]?.estado?.orden)?.simbolo).filter(Boolean);
+  if(!syms.length){$('pxNote').textContent='';return;}
+  try{const r=await fetch('https://futures.kraken.com/derivatives/api/v3/tickers',{cache:'no-store'});const j=await r.json();
+    for(const t of j.tickers||[])if(syms.includes(t.symbol))vivo[t.symbol]=+(t.last||t.markPrice);
+    $('pxNote').textContent='Precio en directo de Kraken, se actualiza cada 10 s.';renderLive();
+  }catch(e){$('pxNote').textContent='Precio: último leído por el bot (cada minuto, con el retraso de la última subida).';}
+}
+cargar().then(precios);setInterval(cargar,60000);setInterval(precios,10000);
+}
+</script>
+</body>
+</html>
