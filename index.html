@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Reto 150 · Bot A vs B</title>
+<title>Reto 150 · Bots A, B y C</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,7 @@
    TYPE Manrope 800 + Manrope
    LAYOUT tarjetas A y B, operaciones en curso, curva, desglose, historial, operaciones, actividad */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6672,#8f9bab);
-  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);
+  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#c2560c,#f0883e);
   --up:light-dark(#11804a,#3ccf86);--dn:light-dark(#c8102e,#ff6b7a);--meta:#f2c230}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -26,7 +26,7 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
 h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
 .sub{color:var(--mute);font-size:15px;margin-top:6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .bot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:5px solid var(--c)}
 .bot .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .bot .t b{font-size:20px;font-weight:800;color:var(--c)}.bot .t span{color:var(--mute);font-size:14px}
@@ -68,7 +68,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pos{color:var(--up);font-weight:700}.neg{color:var(--dn);font-weight:700}
 .tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;background:var(--panel)}
-.tA{color:var(--A)}.tB{color:var(--B)}
+.tA{color:var(--A)}.tB{color:var(--B)}.tC{color:var(--C)}
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:10px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{font:600 15px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
@@ -88,9 +88,9 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 </head>
 <body>
 <section class="band"><div class="wrap">
-  <h1 id="titulo">Bot A contra Bot B: el camino de 150 a 1.000 $</h1>
+  <h1 id="titulo">Los bots en camino de 150 a 1.000 $</h1>
   <div class="sub" id="sync">Cargando datos…</div>
-  <div class="sub">Laboratorio de diciembre en paper · mismas señales, distinta salida · riesgo 5 % por operación</div>
+  <div class="sub">Laboratorio de diciembre en paper · riesgo 5 % por operación · A y B: misma entrada, distinta salida · C: como A pero con filtro de entrada más suave</div>
   <div class="g2" id="bots" style="margin-top:18px"></div>
 </div></section>
 
@@ -102,7 +102,7 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Evolución del saldo</h2>
-  <div class="legend"><span style="color:var(--A)">Bot A · TP fijo 1,6 R</span><span style="color:var(--B)">Bot B · mitad en +1 R y el resto corre</span><span style="color:var(--meta)">Meta 1.000 $</span><span style="color:var(--mute)">Inicio 150 $</span></div>
+  <div class="legend" id="leyenda"></div>
   <div class="fig"><svg id="eq" aria-label="Saldo de los bots A y B"></svg><div class="empty" id="eqEmpty">La curva aparece con la primera operación cerrada.</div></div>
 </div></section>
 
@@ -117,7 +117,7 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 
 <section class="band"><div class="wrap">
   <h2>Historial por día</h2>
-  <div class="scroll"><table class="stack"><thead><tr><th>Día</th><th class="n">A · ops</th><th class="n">A · R</th><th class="n">A · $</th><th class="n">A · saldo</th><th class="n">B · ops</th><th class="n">B · R</th><th class="n">B · $</th><th class="n">B · saldo</th></tr></thead><tbody id="dias"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead id="diasHead"></thead><tbody id="dias"></tbody></table></div>
   <p class="note" id="diasEmpty"></p>
 </div></section>
 
@@ -142,7 +142,8 @@ const np=v=>{v=+v;return Number.isFinite(v)?v.toLocaleString('es-ES',{maximumFra
 const sg=(v,d=2)=>Number.isFinite(+v)?(+v>0?'+':'')+nf(v,d):'—';
 const cl=v=>v>0?'pos':v<0?'neg':'';
 const META=1000, FIN=new Date('2026-12-31T23:59:59+01:00');
-const NOM={A:'Take profit fijo en 1,6 R',B:'Mitad en +1 R, el resto corre'};
+const NOM={A:'TP fijo 1,6 R · filtro 2,25',B:'Mitad en +1 R y el resto corre · filtro 2,25',C:'TP fijo 1,6 R · filtro suave 1,75'};
+const BOTS=()=>Object.keys(D?.bots||{}).sort();
 const SAL={TP:'Take profit',SL:'Stop loss',BE:'Stop en entrada',TRAIL:'Seguimiento'};
 // datos.json vive en la rama "datos" del mismo repositorio (no dispara compilaciones de Pages)
 const owner=location.hostname.split('.')[0], repo=location.pathname.split('/').filter(Boolean)[0]||'';
@@ -159,8 +160,8 @@ function stats(v){const b=D?.bots?.[v],ini=+b?.config?.capital_inicial||150,l=op
 function latido(v){const st=D?.bots?.[v]?.estado;if(!st?.latido)return null;return (new Date(D.generado)-new Date(st.latido))/1000;}
 
 function renderBots(){
-  const S={A:stats('A'),B:stats('B')}, dias=Math.max(1,Math.ceil((FIN-new Date())/864e5));
-  $('bots').innerHTML=['A','B'].map(v=>{const x=S[v],b=D?.bots?.[v],pr=Math.max(0,Math.min(100,(x.s-x.ini)/(META-x.ini)*100));
+  const S=Object.fromEntries(BOTS().map(v=>[v,stats(v)])), dias=Math.max(1,Math.ceil((FIN-new Date())/864e5));
+  $('bots').innerHTML=BOTS().map(v=>{const x=S[v],b=D?.bots?.[v],pr=Math.max(0,Math.min(100,(x.s-x.ini)/(META-x.ini)*100));
     const lat=latido(v), ok=b&&lat!==null&&lat<180, ritmo=((META/x.s)**(1/dias)-1)*100;
     return `<article class="bot" style="--c:var(--${v})"><div class="t"><b><span class="dot" style="background:${ok?'var(--up)':'var(--dn)'}"></span>Bot ${v}</b><span>${NOM[v]}</span></div>
       <div class="bal">${nf(x.s)} $</div><div class="chg ${cl(x.s-x.ini)}">${sg(x.s-x.ini)} $ · ${sg((x.s/x.ini-1)*100,1)} %</div>
@@ -171,12 +172,12 @@ function renderBots(){
       <div><b class="${cl(x.avg)}">${x.n?sg(x.avg)+' R':'—'}</b><span>por operación</span></div><div><b class="${x.dd<0?'neg':''}">${x.n?nf(x.dd*100,1)+' %':'—'}</b><span>peor caída</span></div>
       <div><b>${x.pf===Infinity?'∞':nf(x.pf)}</b><span>profit factor</span></div><div><b class="${cl(x.R)}">${x.n?sg(x.R,1)+' R':'—'}</b><span>R acumulado</span></div>
       <div><b class="pos">${x.n?sg(x.best)+' R':'—'}</b><span>mejor operación</span></div><div><b>${x.n?nf(x.fees)+' $':'—'}</b><span>comisiones</span></div></div></article>`;}).join('');
-  const d=S.B.s-S.A.s;
-  $('titulo').textContent=!S.A.n&&!S.B.n?'Bot A contra Bot B: el camino de 150 a 1.000 $':Math.abs(d)<0.005?'Bot A y Bot B van empatados':`Bot ${d>0?'B':'A'} va ${nf(Math.abs(d))} $ por delante`;
+  const orden=BOTS().sort((a,b)=>S[b].s-S[a].s), hay=BOTS().some(v=>S[v].n);
+  $('titulo').textContent=!hay||orden.length<2?'Los bots en camino de 150 a 1.000 $':Math.abs(S[orden[0]].s-S[orden[1]].s)<0.005?`Bot ${orden[0]} y Bot ${orden[1]} van empatados en cabeza`:`Bot ${orden[0]} va primero, ${nf(S[orden[0]].s-S[orden[1]].s)}\u00a0$ por delante del Bot ${orden[1]}`;
 }
 
 function renderLive(){
-  $('live').innerHTML=['A','B'].map(v=>{const b=D?.bots?.[v],st=b?.estado,c=b?.config||{},p=st?.posicion,o=st?.orden;
+  $('live').innerHTML=BOTS().map(v=>{const b=D?.bots?.[v],st=b?.estado,c=b?.config||{},p=st?.posicion,o=st?.orden;
     if(!p&&!o)return `<div class="live" style="--c:var(--${v})"><div class="h"><b class="t${v}">Bot ${v}</b><span>${esc(b?.monitor?.estado||'Sin datos')}</span></div><p class="note" style="margin:10px 0 0">Nada abierto ahora mismo.</p></div>`;
     const x=p||o,d=x.dir,px=vivo[x.simbolo]??b?.monitor?.activos?.[x.activo]?.precio, lado=d===1?'<span class="pos">largo</span>':'<span class="neg">corto</span>';
     if(!p)return `<div class="live" style="--c:var(--${v})"><div class="h"><b class="t${v}">Bot ${v} · orden pendiente</b><span>${esc(x.activo)} ${lado}</span></div>
@@ -189,8 +190,8 @@ function renderLive(){
     const mins=Math.max(0,Math.round((Date.now()/1000-p.abierta)/60));
     return `<div class="live" style="--c:var(--${v})"><div class="h"><b class="t${v}">Bot ${v} · ${esc(p.activo)} ${lado}</b><span>abierta hace ${mins<60?mins+' min':Math.floor(mins/60)+' h '+mins%60+' min'}${p.parcial_hecho?' · mitad cobrada':''}</span></div>
       <div class="px">${Number.isFinite(+px)?np(px):'<span class="note">precio aún no disponible</span>'}</div><div class="pl ${cl(pnl)}">${Number.isFinite(pnl)?sg(pnl)+' $ · '+sg(R)+' R':'—'}</div>
-      <div class="bar"><div class="tr"></div>${mk(p.sl,p.parcial_hecho?(d*(p.sl-p.entrada)>0?'Stop siguiendo':'Stop en entrada'):'Stop loss','var(--dn)')}
-        ${p.parcial_hecho?mk(p.tp,'Parcial cobrado','var(--mute)'):mk(p.entrada,'Entrada','var(--mute)')}${p.parcial_hecho?'':mk(p.tp,c.salida==='parcial'?'Parcial +1 R':'Take profit','var(--up)')}
+      <div class="bar"><div class="tr"></div>${mk(p.sl,p.parcial_hecho?(d*(p.sl-p.entrada)>0?'Stop sigue':'Stop entrada'):'Stop loss','var(--dn)')}
+        ${p.parcial_hecho?mk(p.tp,'Parcial','var(--mute)'):mk(p.entrada,'Entrada','var(--mute)')}${p.parcial_hecho?'':mk(p.tp,c.salida==='parcial'?'Parcial +1 R':'Take profit','var(--up)')}
         ${Number.isFinite(px)?`<div class="now" style="left:${pos(px)}%"></div>`:''}</div>
       <div class="kv"><div><span>Entrada</span><b>${np(p.entrada)}</b></div><div><span>Stop</span><b class="neg">${np(p.sl)}</b></div>
         <div><span>${p.parcial_hecho?'Parcial cobrado':c.salida==='parcial'?'Parcial (+1 R)':'Take profit'}</span><b class="pos">${p.parcial_hecho?sg(p.pnl_parcial)+' $':np(p.tp)}</b></div><div><span>Riesgo</span><b>${nf(p.riesgo_usd)} $</b></div></div></div>`;}).join('');
@@ -200,7 +201,7 @@ const eq=$('eq');
 function draw(){
   if(!D){eq.innerHTML='';return;}
   const W=eq.clientWidth,H=eq.clientHeight,small=W<520;
-  const series=['A','B'].map(v=>{const l=opsDe(v),ini=+D.bots?.[v]?.config?.capital_inicial||150;const p=l.length?[{t:+new Date(l[0].hora_entrada),v:ini}]:[];for(const t of l)p.push({t:+new Date(t.hora_salida),v:t._s,w:t.pnl>0,txt:`${t.activo} ${sg(t.R)} R`});return{v,p,ini};});
+  const series=BOTS().map(v=>{const l=opsDe(v),ini=+D.bots?.[v]?.config?.capital_inicial||150;const p=l.length?[{t:+new Date(l[0].hora_entrada),v:ini}]:[];for(const t of l)p.push({t:+new Date(t.hora_salida),v:t._s,w:t.pnl>0,txt:`${t.activo} ${sg(t.R)} R`});return{v,p,ini};});
   const all=series.flatMap(s=>s.p);$('eqEmpty').style.display=all.length?'none':'grid';if(!all.length||!W){eq.innerHTML='';return;}
   const ini=series[0].ini,L=small?44:60,Rm=small?24:40,T=22,B=30,t0=Math.min(...all.map(p=>p.t)),t1=Math.max(...all.map(p=>p.t),t0+36e5);
   let lo=Math.min(ini,...all.map(p=>p.v)),hi=Math.max(ini,...all.map(p=>p.v));const pad=Math.max((hi-lo)*.1,6);lo-=pad;hi+=pad;
@@ -221,17 +222,18 @@ function rows(map,val,col,txt){const e=Object.entries(map);if(!e.length)return'<
   return e.map(([k,x])=>`<div class="row"><div class="lab" title="${esc(k)}">${esc(k)}</div><div class="trk"><i style="width:${Math.abs(val(x))/mx*100}%;background:${col(val(x))}"></i></div><div class="v">${txt(x)}</div></div>`).join('');}
 function grp(v,key){const m={};for(const t of opsDe(v)){const k=key(t)||'—';(m[k]||={n:0,R:0});m[k].n++;m[k].R+=t.R;}return m;}
 function renderBreak(){
-  const pair=(id,key,modo)=>{$(id).innerHTML=['A','B'].map(v=>`<small class="t${v}">Bot ${v}</small>`+(modo==='n'
+  const pair=(id,key,modo)=>{$(id).innerHTML=BOTS().map(v=>`<small class="t${v}">Bot ${v}</small>`+(modo==='n'
     ?rows(grp(v,key),x=>x.n,()=>`var(--${v})`,x=>x.n+' · '+sg(x.R/x.n,1))
     :rows(grp(v,key),x=>x.R/x.n,y=>y>=0?'var(--up)':'var(--dn)',x=>sg(x.R/x.n)))).join('');};
   pair('salidas',t=>SAL[t.salida]||t.salida,'n');pair('activos',t=>t.activo,'r');pair('franjas',t=>t.franja,'r');
 }
 function renderDias(){
-  const d={};for(const v of ['A','B'])for(const t of opsDe(v)){const f=new Date(t.hora_salida),k=f.toLocaleDateString('es-ES',{weekday:'short',day:'2-digit',month:'2-digit'});
+  const d={};for(const v of BOTS())for(const t of opsDe(v)){const f=new Date(t.hora_salida),k=f.toLocaleDateString('es-ES',{weekday:'short',day:'2-digit',month:'2-digit'});
     const x=(d[k]||={_t:t.hora_salida});const y=(x[v]||={n:0,R:0,p:0,s:0});y.n++;y.R+=t.R;y.p+=t.pnl;y.s=t._s;}
   const ks=Object.entries(d).sort((a,b)=>a[1]._t<b[1]._t?1:-1);$('diasEmpty').textContent=ks.length?'':'Sin días con operaciones todavía.';
   const c=y=>y?`<td class="n">${y.n}</td><td class="n ${cl(y.R)}">${sg(y.R)}</td><td class="n ${cl(y.p)}">${sg(y.p)}</td><td class="n">${nf(y.s)} $</td>`:'<td class="n">—</td><td></td><td></td><td></td>';
-  $('dias').innerHTML=ks.map(([k,x])=>`<tr><td>${esc(k)}</td>${c(x.A)}${c(x.B)}</tr>`).join('');
+  $('diasHead').innerHTML='<tr><th>Día</th>'+BOTS().map(v=>`<th class="n">${v} · ops</th><th class="n">${v} · R</th><th class="n">${v} · $</th><th class="n">${v} · saldo</th>`).join('')+'</tr>';
+  $('dias').innerHTML=ks.map(([k,x])=>`<tr><td>${esc(k)}</td>${BOTS().map(v=>c(x[v])).join('')}</tr>`).join('');
 }
 function renderOps(){
   const l=[...opsDe('A'),...opsDe('B')].filter(t=>!filtro||t.v===filtro).sort((a,b)=>a.hora_salida<b.hora_salida?1:-1);
@@ -244,7 +246,7 @@ function renderOps(){
 }
 function renderAct(){
   const out=[];
-  for(const v of ['A','B'])for(const l of D?.bots?.[v]?.log||[]){const m=l.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}):\d{2}\s+(.*)$/);if(!m)continue;const t=m[3];let x,txt=null;
+  for(const v of BOTS())for(const l of D?.bots?.[v]?.log||[]){const m=l.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}):\d{2}\s+(.*)$/);if(!m)continue;const t=m[3];let x,txt=null;
     if((x=t.match(/^ORDEN (\w+) (LARGO|CORTO) limitada ([\d.]+) SL ([\d.]+) TP ([\d.]+)/)))txt=`Orden ${x[2].toLowerCase()} en <b>${x[1]}</b> a ${np(x[3])} · SL ${np(x[4])} · ${v==='B'?'parcial':'TP'} ${np(x[5])}`;
     else if((x=t.match(/^ENTRADA llenada (\w+) (LARGO|CORTO) a ([\d.]+)/)))txt=`Entra en <b>${x[1]}</b> ${x[2].toLowerCase()} a ${np(x[3])}`;
     else if((x=t.match(/^PARCIAL (\w+) en ([\d.]+): ([+-][\d.]+)/)))txt=`Cierra la mitad de <b>${x[1]}</b> en ${np(x[2])} (<span class="pos">${sg(x[3])} $</span>)`;
@@ -256,7 +258,9 @@ function renderAct(){
   out.sort((a,b)=>a.k<b.k?1:-1);
   $('act').innerHTML=out.length?out.slice(0,40).map(a=>`<li><span class="h">${a.f} ${a.h}</span><span><span class="tag t${a.v}">${a.v}</span> ${a.txt}</span></li>`).join(''):'<li class="note">Sin actividad todavía.</li>';
 }
-function renderAll(){if(!D)return;renderBots();renderLive();draw();renderBreak();renderDias();renderOps();renderAct();}
+function renderLeyenda(){$('leyenda').innerHTML=BOTS().map(v=>`<span style="color:var(--${v})">Bot ${v} · ${esc(NOM[v]||'')}</span>`).join('')+'<span style="color:var(--meta)">Meta 1.000 $</span><span style="color:var(--mute)">Inicio 150 $</span>';
+  const f=$('filtro');if(f.children.length!==BOTS().length+1){f.innerHTML='<button type="button" data-v="" aria-pressed="true">Todos</button>'+BOTS().map(v=>`<button type="button" data-v="${v}" aria-pressed="false">Bot ${v}</button>`).join('');filtro='';}}
+function renderAll(){if(!D)return;renderLeyenda();renderBots();renderLive();draw();renderBreak();renderDias();renderOps();renderAct();}
 
 $('filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filtro=b.dataset.v;for(const x of $('filtro').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);renderOps();});
 
@@ -268,7 +272,7 @@ async function cargar(){
   }catch(e){$('sync').textContent='No se pudieron cargar los datos todavía. Si acabas de montarlo, espera unos minutos.';}
 }
 async function precios(){ // precio en directo desde Kraken, si el navegador lo permite
-  const syms=['A','B'].map(v=>(D?.bots?.[v]?.estado?.posicion||D?.bots?.[v]?.estado?.orden)?.simbolo).filter(Boolean);
+  const syms=BOTS().map(v=>(D?.bots?.[v]?.estado?.posicion||D?.bots?.[v]?.estado?.orden)?.simbolo).filter(Boolean);
   if(!syms.length){$('pxNote').textContent='';return;}
   try{const r=await fetch('https://futures.kraken.com/derivatives/api/v3/tickers',{cache:'no-store'});const j=await r.json();
     for(const t of j.tickers||[])if(syms.includes(t.symbol))vivo[t.symbol]=+(t.last||t.markPrice);
