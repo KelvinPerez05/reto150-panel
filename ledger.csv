@@ -1,0 +1,8 @@
+timestamp,mode,asset,ticker,side,quantity,est_price,est_value,est_pnl,order_id,status,note
+2026-12-03T10:34:41+00:00,dry_run,ABBV,SIM:ABBV,BUY,0.167,263.573,44.02,0.0,,dry_run,"nota 0.75 (puesto 3/65); momentum 12m +42%, 6m +37%; volatilidad 22%; calidad/valoración p53; Salud"
+2026-12-03T10:34:41+00:00,dry_run,CVX,SIM:CVX,BUY,0.222,198.6191,44.09,0.0,,dry_run,"nota 0.71 (puesto 5/65); momentum 12m +56%, 6m +23%; volatilidad 25%; calidad/valoración p60; Energía"
+2026-12-03T10:34:41+00:00,dry_run,DB1.DE,SIM:DB1.DE,BUY,0.14,312.8,43.79,0.0,,dry_run,"nota 0.77 (puesto 2/65); momentum 12m +51%, 6m +27%; volatilidad 20%; calidad/valoración p52; Finanzas"
+2026-12-03T10:34:41+00:00,dry_run,KO,SIM:KO,BUY,0.506,87.1025,44.07,0.0,,dry_run,"nota 0.72 (puesto 4/65); momentum 12m +45%, 6m +22%; volatilidad 18%; calidad/valoración p51; Consumo básico"
+2026-12-03T10:34:41+00:00,dry_run,LLY,SIM:LLY,BUY,0.033,1299.0319,42.87,0.0,,dry_run,"nota 0.71 (puesto 6/65); momentum 12m +45%, 6m +32%; volatilidad 30%; calidad/valoración p51; Salud"
+2026-12-03T10:34:41+00:00,dry_run,V,SIM:V,BUY,0.11,398.8683,43.88,0.0,,dry_run,"nota 0.78 (puesto 1/65); momentum 12m +32%, 6m +43%; volatilidad 23%; calidad/valoración p66; Finanzas"
+2026-12-03T10:34:41+00:00,dry_run,XEON.DE,SIM:XEON.DE,BUY,0.194,150.982,29.29,0.0,,dry_run,parte defensiva 10% por régimen alcista: monetario (los bonos no están en tendencia) (incluye 5% que no se invierte en bolsa porque solo 6 valores pasan los filtros o topan en su límite)
