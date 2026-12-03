@@ -266,11 +266,30 @@ def test_live_requires_unlock(monkeypatch):
 
 
 def test_backtest_runs():
-    from backtest import simulate
-    closes, vols, assets = market(days=600)
-    eq, log = simulate(closes, vols, assets, cfg_small(), "BENCH",
-                       pd.Series(15.0, index=closes.index))
-    assert len(log) >= 10 and eq.iloc[-1] > 0.9
+    from backtest import run_all, simulate, summarize
+    closes, vols, assets = market(days=700)
+    vix = pd.Series(15.0, index=closes.index)
+    out, meses, start = run_all(closes, vols, vix, assets, cfg_small(), "BENCH", 300, 50, 10, 15)
+    assert set(out) == {"Bot completo (ETFs + acciones)", "Bot solo ETFs",
+                        "Solo régimen (MSCI World / defensivo)", "MSCI World cada mes (sin bot)"}
+    for v in out.values():
+        r = v["resumen"]
+        assert r["aportado"] > 300 and r["valor_final"] > 0 and r["tir_anual"] == r["tir_anual"]
+    assert out["MSCI World cada mes (sin bot)"]["resumen"]["ventas"] == 0
+
+
+def test_backtest_contributions_math():
+    from backtest import simulate, summarize
+    idx = pd.bdate_range("2024-01-01", periods=300)
+    flat = pd.DataFrame({"X": 100.0}, index=idx)                       # precio constante
+    res = simulate(flat, lambda d, h: {"X": 1.0}, 0, pd.Series({"X": 0.0}), 300, 50)
+    s = summarize(res)
+    months = res["serie"].index.to_period("M").nunique()
+    assert s["aportado"] == 300 + 50 * (months - 1)
+    assert abs(s["valor_final"] - s["aportado"]) < 1e-6 and abs(s["tir_anual"]) < 1e-3
+    up = pd.DataFrame({"X": 100 * 1.0004 ** np.arange(300)}, index=idx)
+    s2 = summarize(simulate(up, lambda d, h: {"X": 1.0}, 0, pd.Series({"X": 0.0}), 300, 50))
+    assert 0.09 < s2["tir_anual"] < 0.12                                # ~10,6 % anual
 
 
 def test_defensive_assets_skip_per_asset_cap():
