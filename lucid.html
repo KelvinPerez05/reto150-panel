@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reto Lucid MNQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: marcador diario de dos cuentas de prop firm en paper, hermano del Reto 150
+   IDEA hoja de examen de la prop firm: cada bot es una cuenta con su casilla de reglas y su suelo de pérdida
+   PICTURE curva de saldo de A y B con meta +3.000, línea de 50K y el suelo (MLL) de cada bot
+   COLOUR pizarra nocturna #0f1419 / blanco; A azul, B violeta, verde/rojo solo resultados, meta amarilla
+   TYPE Manrope 800 + Manrope · LAYOUT tarjetas A y B, curva ancha, eventos, días, operaciones, reglas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6672,#8f9bab);
+  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#0e7490,#22b8cf);--D:light-dark(#c2410c,#fb8c4a);--E:light-dark(#be185d,#f06aa6);--F:light-dark(#92400e,#d9a066);--G:light-dark(#475569,#9fb3c8);--H:light-dark(#4338ca,#8b93ff);
+  --up:light-dark(#11804a,#3ccf86);--dn:light-dark(#c8102e,#ff6b7a);--meta:#f2c230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px;font-weight:800}
+.sub{color:var(--mute);font-size:15px;margin-top:6px}.note{color:var(--mute);font-size:14px}
+.pos{color:var(--up);font-weight:700}.neg{color:var(--dn);font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,14px)}
+.tabs .wrap{display:flex;gap:18px;overflow-x:auto}
+.tabs a:first-child{margin-inline-start:0}
+.tabs a{font:700 15px Manrope,sans-serif;color:var(--mute);text-decoration:none;padding:14px 2px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="tabs" aria-label="Paneles"><div class="wrap"><a href="index.html">Cripto + inversión</a><a href="lucid.html" aria-current="page">Reto Lucid MNQ</a></div></nav>
+<style>
+.bots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.bot{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:5px solid var(--c)}
+.bot .t{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.bot .t b{font-size:20px;font-weight:800;color:var(--c)}.bot .t span{color:var(--mute);font-size:14px}
+.fase{display:inline-block;border-radius:6px;padding:3px 10px;font-size:13px;font-weight:800;background:var(--bg);border:1px solid var(--line)}
+.fase.f-fondeada{color:var(--up);border-color:currentColor}.fase.f-retiro{background:var(--meta);color:#101418;border-color:var(--meta)}
+.bal{font-size:clamp(38px,5.5vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.chg{font-weight:700;white-space:nowrap}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:12px 0 6px}.prog i{display:block;height:100%;background:var(--c);transition:width .8s ease}
+.need{color:var(--mute);font-size:14px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.mini div{background:var(--bg);padding:10px 12px}.mini b{display:block;font-size:19px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.mini span{color:var(--mute);font-size:13px}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:14px}
+.checks li::before{content:"○";display:inline-block;width:1.4em;color:var(--mute);font-weight:800}
+.checks li.ok::before{content:"✓";color:var(--up)}.checks li.ko::before{content:"✕";color:var(--dn)}
+.fig{position:relative;min-height:360px;border:1px solid var(--line);border-radius:12px;margin-top:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Manrope,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:currentColor}
+.legend span.dash::before{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:24px}
+@media(max-width:700px){.bots{grid-template-columns:minmax(0,1fr)}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <h1 id="titulo">Ocho bots contra la LucidFlex 50K</h1>
+  <div class="sub" id="sync">Cargando datos…</div>
+  <div class="sub">Paper trading en MNQ con reglas LucidFlex 50K (consistencia del 50 %) · A, B y C operan la sesión de NY con QQQ convertido a puntos de NQ · D a H operan con MNQ real de Yahoo</div>
+  <div class="bots" id="bots"></div>
+  <div class="legend"><span style="color:var(--A)">Bot A · ORB NY</span><span style="color:var(--B)">Bot B · VWAP</span><span style="color:var(--C)">Bot C · ORB + VWAP</span><span style="color:var(--D)">Bot D · todas las sesiones</span><span style="color:var(--E)">Bot E · eval segura</span><span style="color:var(--F)">Bot F · IFVG de Fede</span><span style="color:var(--G)">Bot G · ORB o IFVG</span><span style="color:var(--H)">Bot H · gap + ORB</span><span style="color:var(--meta)">Meta de la evaluación 53.000 $</span><span class="dash" style="color:var(--mute)">Suelo (MLL) de cada bot</span></div>
+  <div class="fig"><svg id="eq" aria-label="Saldo al cierre de cada día de los cuatro bots"></svg><div class="empty" id="eqEmpty">La curva aparece con el primer día cerrado.</div></div>
+</div></section>
+
+<style>
+.ver{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--c)}
+.vc h3{margin:0;font-size:17px;font-weight:800;color:var(--c)}
+.vt{display:inline-block;margin:6px 0 8px;border-radius:6px;padding:2px 10px;font-size:13px;font-weight:800;border:1px solid var(--line)}
+.vt.ok{background:var(--up);color:var(--bg);border-color:var(--up)}.vt.ko{color:var(--dn);border-color:currentColor}
+.vc ul{list-style:none;margin:0;padding:0;font-size:14px}.vc li{padding:4px 0;border-top:1px solid var(--line)}
+.vc li::before{content:"○";display:inline-block;width:1.3em;color:var(--mute);font-weight:800}
+.vc li.ok::before{content:"✓";color:var(--up)}.vc li.ko::before{content:"✕";color:var(--dn)}
+@media(max-width:560px){.ver{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Veredicto: ¿algún bot merece pasar a real?</h2>
+  <p class="note" style="margin-top:-6px">Un bot «funciona» solo si cumple las cuatro condiciones. Hasta tener muestra suficiente está «en prueba», aunque vaya ganando.</p>
+  <div class="ver" id="veredicto"></div>
+</div></section>
+
+<style>
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ev time{color:var(--mute);font-size:14px;white-space:nowrap}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:800;background:var(--bg)}
+.tA{color:var(--A)}.tB{color:var(--B)}.tC{color:var(--C)}.tD{color:var(--D)}.tE{color:var(--E)}.tF{color:var(--F)}.tG{color:var(--G)}.tH{color:var(--H)}
+@media(max-width:800px){.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--panel)"><div class="wrap g2">
+  <div><h2>Eventos de las cuentas</h2><ul class="ev" id="eventos"></ul><p class="note" id="evEmpty"></p></div>
+  <div><h2>Intentos</h2><div class="scroll"><table class="stack"><thead><tr><th>Bot</th><th>Intento</th><th>Fase</th><th>Resultado</th><th class="n">Días</th><th class="n">Saldo final</th></tr></thead><tbody id="intentos"></tbody></table></div><p class="note" id="inEmpty"></p></div>
+</div></section>
+
+<style>
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;border-bottom:1px solid var(--line);padding:8px 6px;white-space:nowrap}
+td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button,.btn{font:600 15px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Historial por día</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Día</th><th class="n">Bot A</th><th class="n">Bot B</th><th class="n">Bot C</th><th class="n">Bot D</th><th class="n">Bot E</th><th class="n">Bot F</th><th class="n">Bot G</th><th class="n">Bot H</th><th>Eventos</th></tr></thead><tbody id="dias"></tbody></table></div>
+  <p class="note" id="diasEmpty"></p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="top"><h2 style="margin:0">Operaciones</h2>
+    <div class="seg" id="filtro" role="group" aria-label="Filtrar por bot"><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="B" aria-pressed="false">B</button><button type="button" data-v="C" aria-pressed="false">C</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="E" aria-pressed="false">E</button><button type="button" data-v="F" aria-pressed="false">F</button><button type="button" data-v="G" aria-pressed="false">G</button><button type="button" data-v="H" aria-pressed="false">H</button><button class="btn" id="copy" type="button">Copiar CSV</button></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Entrada</th><th>Bot</th><th>Setup</th><th>Fase</th><th>Dir.</th><th class="n">Micros</th><th class="n">Entrada</th><th class="n">SL</th><th class="n">TP</th><th class="n">Salida</th><th>Resultado</th><th class="n">P&amp;L $</th><th class="n">R</th><th class="n">Duración</th><th class="n">Saldo</th></tr></thead><tbody id="ops"></tbody></table></div>
+  <p class="note" id="opsEmpty"></p>
+</div></section>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.rules h3{font-size:16px;margin:0 0 6px;font-weight:800}.rules ul{margin:0;padding-left:1.1em;color:var(--mute);font-size:15px}
+@media(max-width:800px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Reglas que aplica la simulación</h2>
+  <div class="rules">
+    <div><h3>Evaluación</h3><ul><li>Objetivo +3.000 $ (53.000 $)</li><li>Pérdida máxima 2.000 $, sube con el mejor saldo de cierre</li><li>Mejor día ≤ 50 % del beneficio, mínimo 2 días</li><li>Límite diario 1.200 $; el bot para en +1.500 $ o −800 $</li></ul></div>
+    <div><h3>Fondeada</h3><ul><li>Empieza en 50.000 $ con suelo en 48.000 $</li><li>El suelo se fija en 50.100 $ al llegar a 52.100 $</li><li>Meta 54.000 $ y 5 días de +150 $: retiro máximo de 2.000 $</li><li>El bot para en +900 $ o −800 $ al día</li></ul></div>
+    <div><h3>Los bots</h3><ul><li>A, B y C: máximo 4 operaciones al día, una a la vez, todo cerrado a las 12:00 de NY</li><li>C toma la primera señal de A o de B que salte; si una no da entrada, usa la otra</li><li>E, F y G están pensados para aprobar evaluaciones, con una operación al día como máximo. E: ORB filtrado con 500 $. F: estrategia de Fede Esses (de 9:30 a 11:00, toma de liquidez de la hora previa, IFVG, stop tras la toma, 2R) con 400 $. G: ORB filtrado y, si no da entrada, la IFVG de Fede, con 400 $. H: cierre del gap (apertura con hueco de 0,15–0,6 % frente al cierre de ayer: entrada a las 9:35 hacia ese cierre, stop a la misma distancia, salida a las 11:00) más el ORB filtrado, con 500 $</li><li>ORB filtrado (Alex Ruiz): rango de 9:30 a 9:45; solo la primera rotura, si el volumen relativo es ≥ 1,3 y el VWAP acompaña; stop en la mitad del rango, objetivo 2R</li><li>D: barrida + giro en Asia (riesgo 200 $) y Londres (300 $) más el combinado en NY (400 $); su día va de las 18:00 a las 16:00 de NY</li><li>Comisión 1,04 $ por micro y 1 tick de deslizamiento; si se quema la cuenta, empieza un intento nuevo; en «Retiro listo» el bot se detiene</li></ul></div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const sg=(v,d=2)=>Number.isFinite(v)?(v>0?'+':'')+nf(v,d):'—';
+const cl=v=>v>0?'pos':v<0?'neg':'';
+const START=50000,OBJ=3000,META_F=4000,CONS=.5;
+const BOTS={A:{n:'ORB de la apertura de NY'},B:{n:'VWAP + EMA9 + RSI(7)'},C:{n:'Combinado: la primera señal de ORB o VWAP'},D:{n:'Asia, Londres y NY con MNQ real'},E:{n:'Eval segura: ORB filtrado, riesgo 500 $'},F:{n:'Fede Esses: toma de liquidez + IFVG, riesgo 400 $'},G:{n:'ORB filtrado y, si no hay entrada, IFVG de Fede, 400 $'},H:{n:'Cierre del gap + ORB filtrado, 500 $'}};
+const FASE={eval:'Evaluación',fondeada:'Fondeada',retiro:'Retiro listo'};
+let cuentas={},dias=[],ops=[],eventos=[],filtro='';
+const fecha=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d);};
+const fFecha=s=>fecha(s).toLocaleDateString('es-ES',{weekday:'short',day:'2-digit',month:'2-digit'});
+
+function renderBots(){
+  $('bots').innerHTML=Object.entries(BOTS).map(([v,b])=>{
+    const e=cuentas[v];const c=`var(--${v})`;
+    if(!e)return `<article class="bot" style="--c:${c}"><div class="t"><b>Bot ${v}</b><span>${esc(b.n)}</span></div><div class="bal">50.000,00 $</div><div class="need">Esperando el primer día cerrado.</div></article>`;
+    const fase=e.fase,ben=e.saldo-START,meta=fase==='eval'?OBJ:META_F;
+    const pr=fase==='retiro'?100:Math.max(0,Math.min(100,ben/meta*100));
+    const dp=Object.values(e.dias_pnl||{}).map(Number),best=dp.length?Math.max(...dp):0;
+    const consPct=ben>0?best/ben*100:NaN,colchon=e.saldo-e.suelo;
+    const mine=ops.filter(t=>t.bot===v&&t.intento===e.intento&&t.fase===fase);
+    const w=mine.filter(t=>t.pnl>0),lo=mine.filter(t=>t.pnl<0);
+    const pf=lo.length?w.reduce((a,t)=>a+t.pnl,0)/Math.abs(lo.reduce((a,t)=>a+t.pnl,0)):(w.length?Infinity:NaN);
+    let checks;
+    if(fase==='eval')checks=[[ben>=OBJ,`Beneficio ${sg(ben,0)} de +3.000 $`],[dp.length>=2,`Días operados: ${dp.length} (mín. 2)`],
+      [ben>0&&consPct<=CONS*100?true:(ben>0?false:null),`Mejor día ${nf(best,0)} $${Number.isFinite(consPct)?' · '+nf(consPct,0)+' %':''} (≤ 50 %)`],[colchon>0,`Por encima del suelo: ${nf(colchon,0)} $`]];
+    else checks=[[ben>=META_F,`Beneficio ${sg(ben,0)} de +4.000 $`],[e.dias_ok>=5,`Días de +150 $: ${e.dias_ok} de 5`],
+      [e.bloqueado,e.bloqueado?'Suelo bloqueado en 50.100 $':'Suelo aún móvil (se fija en 52.100 $)'],[colchon>0,`Por encima del suelo: ${nf(colchon,0)} $`]];
+    const need=fase==='retiro'?'Condiciones de retiro cumplidas: el bot está detenido.':fase==='eval'?`${nf(pr,1)} % del objetivo · faltan ${nf(Math.max(0,OBJ-ben),0)} $`:`${nf(pr,1)} % hasta 54.000 $ · faltan ${nf(Math.max(0,META_F-ben),0)} $`;
+    return `<article class="bot" style="--c:${c}"><div class="t"><b>Bot ${v}</b><span>${esc(b.n)}</span><span class="fase f-${esc(fase)}">${esc(FASE[fase]||fase)} · intento ${esc(e.intento)}</span></div>
+      <div class="bal">${nf(e.saldo)} $</div><div class="chg ${cl(ben)}">${sg(ben)} $ en esta fase</div>
+      <div class="prog"><i style="width:${pr}%"></i></div><div class="need">${esc(need)}</div>
+      <ul class="checks">${checks.map(([ok,t])=>`<li class="${ok===true?'ok':ok===false?'ko':''}">${esc(t)}</li>`).join('')}</ul>
+      <div class="mini"><div><b>${nf(e.suelo,0)} $</b><span>suelo (MLL)</span></div><div><b class="${colchon<600?'neg':''}">${nf(colchon,0)} $</b><span>margen al suelo</span></div>
+      <div><b>${mine.length}</b><span>operaciones</span></div><div><b>${mine.length?nf(w.length/mine.length*100,0)+' %':'—'}</b><span>ganadoras</span></div>
+      <div><b>${pf===Infinity?'∞':nf(pf)}</b><span>profit factor</span></div><div><b class="${cl(best)}">${dp.length?sg(best,0)+' $':'—'}</b><span>mejor día</span></div>
+      <div><b>${dp.length}</b><span>días operados</span></div><div><b>${(e.historial||[]).filter(h=>h.resultado==='quemada').length}</b><span>cuentas quemadas</span></div></div></article>`;}).join('');
+  const rank=e=>({eval:0,fondeada:1,retiro:2}[e.fase]*1e6+(e.saldo-START));
+  const vivos=Object.values(cuentas).filter(e=>e&&e.bot&&BOTS[e.bot]&&e.ultimo_dia&&Object.keys(e.dias_pnl||{}).length+(e.historial||[]).length>0);
+  if(!vivos.length)return;
+  vivos.sort((x,y)=>rank(y)-rank(x));const l=vivos[0];
+  $('titulo').textContent=l.fase==='retiro'?`Bot ${l.bot} tiene el retiro listo`:l.fase==='fondeada'?`Bot ${l.bot} ya está en la cuenta fondeada`:`Bot ${l.bot} va en cabeza: ${sg(l.saldo-START,0)} $ en la evaluación`;
+}
+
+const eq=$('eq');
+function draw(){
+  const W=eq.clientWidth,H=eq.clientHeight,small=W<520;
+  const fechas=[...new Set(dias.map(d=>d.fecha))].sort();
+  $('eqEmpty').style.display=fechas.length?'none':'grid';if(!fechas.length||!W){eq.innerHTML='';return;}
+  const series=Object.keys(BOTS).map(v=>{const l=dias.filter(d=>d.bot===v).sort((x,y)=>x.fecha<y.fecha?-1:1);const segs=[];let cur=null,prev=START,reset=false;
+    for(const d of l){const key=d.intento+'-'+d.fase;if(!cur||cur.key!==key||reset){cur={key,p:[]};segs.push(cur);if(reset)prev=START;reset=false;}
+      const s=Number.isFinite(d.saldo)?d.saldo:prev;cur.p.push({x:fechas.indexOf(d.fecha),v:s,f:d.suelo,ev:d.evento});prev=s;
+      if(d.evento&&/aprobada|quemada/.test(d.evento))reset=true;}
+    return{v,segs};});
+  const vals=series.flatMap(s=>s.segs.flatMap(g=>g.p.flatMap(p=>[p.v,p.f]))).filter(Number.isFinite);
+  let lo=Math.min(START-2000,...vals),hi=Math.max(START+OBJ,...vals);const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const L=small?52:66,R=small?20:36,T=20,B=30,n=Math.max(1,fechas.length-1);
+  const X=i=>L+(W-L-R)*(fechas.length===1?.5:i/n),Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+  let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${nf(v/1000,1)}k</text>`;}
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(START)}" y2="${Y(START)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
+  s+=`<line x1="${L}" x2="${W-R}" y1="${Y(START+OBJ)}" y2="${Y(START+OBJ)}" stroke="var(--meta)" stroke-width="2.5"/><text x="${W-R}" y="${Y(START+OBJ)-8}" text-anchor="end">meta eval 53.000 $</text>`;
+  const step=Math.max(1,Math.ceil(fechas.length/(small?3:7)));
+  fechas.forEach((f,i)=>{if(i%step===0||i===fechas.length-1)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(fecha(f).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'}))}</text>`;});
+  for(const se of series){const col=`var(--${se.v})`;
+    for(const g of se.segs){
+      s+=`<path d="${g.p.map((p,i)=>`${i?'L':'M'}${X(p.x).toFixed(1)},${Y(p.f).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>`;
+      s+=`<path d="${g.p.map((p,i)=>`${i?'L':'M'}${X(p.x).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+      s+=g.p.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.v)}" r="${p.ev?6:3.5}" fill="${p.ev?(/quemada/.test(p.ev)?'var(--dn)':'var(--meta)'):col}"><title>Bot ${se.v}: ${esc(nf(p.v))} $${p.ev?' · '+esc(p.ev):''}</title></circle>`).join('');}
+    const lg=se.segs.at(-1)?.p.at(-1);if(lg)s+=`<text x="${Math.min(X(lg.x)+10,W-R+2)}" y="${Y(lg.v)+5}" style="fill:${col};font-weight:800">${se.v}</text>`;}
+  eq.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(eq);
+
+function renderEventos(){
+  const l=eventos.slice().sort((a,b)=>a.fecha<b.fecha?1:-1);
+  $('evEmpty').textContent=l.length?'':'Sin eventos todavía: aquí aparecerán las evaluaciones aprobadas, las cuentas quemadas y el retiro.';
+  $('eventos').innerHTML=l.map(e=>`<li><time>${esc(fFecha(e.fecha))}</time><div><span class="tag t${esc(e.bot)}">Bot ${esc(e.bot)}</span> ${esc(e.texto)}</div></li>`).join('');
+  const h=Object.values(cuentas).flatMap(c=>(c.historial||[]).map(x=>({...x,bot:c.bot})));
+  for(const c of Object.values(cuentas))if(c.fase!=='retiro')h.push({bot:c.bot,intento:c.intento,fase:c.fase,resultado:'en curso',dias:Object.keys(c.dias_pnl||{}).length,saldo_final:c.saldo});
+  h.sort((a,b)=>a.bot===b.bot?a.intento-b.intento||(a.fase==='eval'?-1:1):a.bot<b.bot?-1:1);
+  $('inEmpty').textContent=h.length?'':'Sin intentos todavía.';
+  $('intentos').innerHTML=h.map(x=>`<tr><td><span class="tag t${esc(x.bot)}">Bot ${esc(x.bot)}</span></td><td>${esc(x.intento)}</td><td>${esc(FASE[x.fase]||x.fase)}</td>
+    <td class="${x.resultado==='quemada'?'neg':x.resultado==='en curso'?'':'pos'}">${esc(x.resultado)}</td><td class="n">${esc(x.dias)}</td><td class="n">${nf(+x.saldo_final)} $</td></tr>`).join('');
+}
+function renderDias(){
+  const m={};for(const d of dias){(m[d.fecha]||={})[d.bot]=d;}
+  const ks=Object.keys(m).sort().reverse();
+  $('diasEmpty').textContent=ks.length?'':'Sin días procesados todavía.';
+  const c=d=>d?`<td class="n"><span class="${cl(d.pnl)}">${d.trades?sg(d.pnl,0):'0'}</span><br><small class="note">${Number.isFinite(d.saldo)?nf(d.saldo,0)+' $ · ':''}${d.trades} ops</small></td>`:'<td class="n note">—</td>';
+  $('dias').innerHTML=ks.map(k=>{const ev=Object.keys(BOTS).map(b=>m[k][b]?.evento?`<b class="t${b}">${b}</b> ${esc(m[k][b].evento)}`:'').filter(Boolean).join('<br>');
+    return `<tr><td>${esc(fFecha(k))}</td>${Object.keys(BOTS).map(b=>c(m[k][b])).join('')}<td style="white-space:normal">${ev}</td></tr>`;}).join('');
+}
+function renderOps(){
+  const l=ops.filter(t=>!filtro||t.bot===filtro).slice().reverse();
+  $('opsEmpty').textContent=l.length?'':'Aún no hay operaciones'+(filtro?' del Bot '+filtro:'')+'.';
+  $('ops').innerHTML=l.map(t=>{const m=+t.minutos;return `<tr><td>${esc(new Date(t.ts).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</td>
+    <td><span class="tag t${esc(t.bot)}">Bot ${esc(t.bot)}</span></td><td>${esc(t.setup||'')}</td><td>${esc(FASE[t.fase]||t.fase)} ${esc(t.intento)}</td><td class="${+t.dir===1?'pos':'neg'}">${+t.dir===1?'largo':'corto'}</td>
+    <td class="n">${esc(t.contratos)}</td><td class="n">${nf(+t.entry)}</td><td class="n neg">${nf(+t.sl)}</td><td class="n pos">${nf(+t.tp)}</td><td class="n">${nf(+t.exit)}</td>
+    <td>${esc(t.salida)}</td><td class="n ${cl(t.pnl)}">${sg(t.pnl)}</td><td class="n ${cl(t.R)}">${sg(+t.R)}</td>
+    <td class="n">${Number.isFinite(m)?(m>=60?Math.floor(m/60)+' h '+m%60+' min':m+' min'):'—'}</td><td class="n">${nf(+t.saldo)} $</td></tr>`;}).join('');
+}
+function renderVeredicto(){
+  const semana=s=>{const d=new Date(s+'T12:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10);};
+  $('veredicto').innerHTML=Object.entries(BOTS).map(([v,b])=>{
+    const l=ops.filter(t=>t.bot===v),n=l.length;
+    const w=l.filter(t=>t.pnl>0).reduce((a,t)=>a+t.pnl,0),lo=Math.abs(l.filter(t=>t.pnl<0).reduce((a,t)=>a+t.pnl,0));
+    const pf=lo?w/lo:(w?Infinity:NaN),media=n?l.reduce((a,t)=>a+t.pnl,0)/n:NaN;
+    const ds=dias.filter(d=>d.bot===v).map(d=>d.fecha).sort();
+    const sem=ds.length?Math.floor((new Date(ds.at(-1))-new Date(ds[0]))/6048e5)+1:0;
+    const ws={};for(const t of l){const k=semana(t.fecha);ws[k]=(ws[k]||0)+t.pnl;}
+    const wv=Object.values(ws),wpos=wv.filter(x=>x>0).length;
+    const ev=eventos.filter(e=>e.bot===v).map(e=>e.texto);
+    const apr=ev.some(t=>/aprobada/.test(t)),ret=ev.some(t=>/Retiro/.test(t)),q=ev.filter(t=>/quemada/.test(t)).length;
+    const muestra=n>=50||sem>=6;
+    const c=[[muestra,`Muestra: ${n} de 50 operaciones · ${sem} de 6 semanas`],
+      [muestra?(pf>=1.3&&media>0):(n?null:null),`Ventaja: profit factor ${pf===Infinity?'∞':nf(pf)} (mín. 1,30) · media ${sg(media,0)} $`],
+      [q>1?false:(apr&&ret?true:null),`Lucid: ${apr?'eval aprobada':'sin aprobar'} · ${ret?'retiro listo':'sin retiro'} · ${q} quemada${q===1?'':'s'} (máx. 1)`],
+      [wv.length>=4?wpos/wv.length>=.6:null,`Estable: ${wpos} de ${wv.length} semanas en positivo (mín. 60 %)`]];
+    const ok=c.every(x=>x[0]===true),ko=c.some(x=>x[0]===false)&&muestra||q>1;
+    const st=ok?['ok','Funciona']:ko?['ko','No funciona']:['','En prueba'];
+    return `<article class="vc" style="--c:var(--${v})"><h3>Bot ${v}</h3><span class="vt ${st[0]}">${st[1]}</span>
+      <ul>${c.map(([o,t])=>`<li class="${o===true?'ok':o===false?'ko':''}">${esc(t)}</li>`).join('')}</ul></article>`;}).join('');
+}
+function renderAll(){renderBots();draw();renderVeredicto();renderEventos();renderDias();renderOps();}
+
+$('filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filtro=b.dataset.v;for(const x of $('filtro').querySelectorAll('button[data-v]'))x.setAttribute('aria-pressed',x===b);renderOps();});
+$('copy').addEventListener('click',async()=>{
+  const h=['bot','setup','fase','intento','entrada_ts','salida_ts','direccion','micros','entrada','sl','tp','salida_precio','resultado','pnl','r','minutos','saldo'];
+  const r=ops.filter(t=>!filtro||t.bot===filtro).map(t=>[t.bot,t.setup||'',t.fase,t.intento,t.ts,t.tsSalida,+t.dir===1?'Largo':'Corto',t.contratos,t.entry,t.sl,t.tp,t.exit,'"'+String(t.salida||'').replace(/"/g,'""')+'"',(+t.pnl).toFixed(2),(+t.R).toFixed(3),t.minutos,(+t.saldo).toFixed(2)].join(','));
+  try{await navigator.clipboard.writeText([h.join(','),...r].join('\n'));$('copy').textContent='Copiado';}catch{$('copy').textContent='No se pudo copiar';}
+  setTimeout(()=>{$('copy').textContent='Copiar CSV';},2500);});
+
+renderAll();
+// lucid.json vive en la rama "datos-lucid" del mismo repositorio (lo publican las tareas diarias)
+const [owner,repo]=[location.hostname.split('.')[0]||'kelvinperez05',location.pathname.split('/').filter(Boolean)[0]||'reto150-panel'];
+const URL_LUCID=new URLSearchParams(location.search).get('datos')||`https://raw.githubusercontent.com/${owner}/${repo}/datos-lucid/lucid.json`;
+async function cargar(){
+  try{
+    const r=await fetch(URL_LUCID+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const J=await r.json();
+    const v=c=>Object.values(J[c]||{});
+    cuentas={};for(const c of v('cuentas'))if(c&&c.bot&&BOTS[c.bot])cuentas[c.bot]=c;
+    dias=v('dias').filter(d=>d&&d.bot&&d.fecha).map(d=>({...d,pnl:+d.pnl,saldo:d.saldo===null||d.saldo===undefined?NaN:+d.saldo,suelo:+d.suelo,trades:+d.trades}));
+    ops=v('trades').filter(t=>t&&t.bot).map(t=>({...t,pnl:+t.pnl,R:+t.R,intento:+t.intento})).sort((a,b)=>a.ts<b.ts?-1:1);
+    eventos=v('eventos').filter(e=>e&&e.bot);
+    const f=dias.length?dias.map(d=>d.fecha).sort().at(-1):null;
+    $('sync').textContent=(f?`Último día procesado: ${fFecha(f)} · ${ops.length} operaciones`:'Sin días procesados todavía')+' · se actualiza de lunes a viernes al cierre de Nueva York';
+    renderAll();
+  }catch(e){$('sync').textContent='No se pudieron cargar los datos ('+esc(e.message)+'). Prueba a recargar dentro de un rato.';}
+}
+cargar();setInterval(cargar,10*60*1000);
+}
+</script>
+</body>
+</html>

@@ -90,10 +90,17 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 @media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}.mini,.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,14px)}
+.tabs .wrap{display:flex;gap:18px;overflow-x:auto}
+.tabs a:first-child{margin-inline-start:0}
+.tabs a{font:700 15px Manrope,sans-serif;color:var(--mute);text-decoration:none;padding:14px 2px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<nav class="tabs" aria-label="Paneles"><div class="wrap"><a href="index.html" aria-current="page">Cripto + inversión</a><a href="lucid.html">Reto Lucid MNQ</a></div></nav>
 <section class="band"><div class="wrap">
   <h1 id="titulo">Los bots en camino de 150 a 1.000 $</h1>
   <div class="sub" id="sync">Cargando datos…</div>
