@@ -1,0 +1,19 @@
+name: lucid-telegram
+on:
+  push:
+    branches: [datos-lucid]
+    paths: [lucid.json]
+  workflow_dispatch:
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Avisar por Telegram
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PRUEBA: ${{ github.event_name }}
+        run: python3 aviso_telegram.py
