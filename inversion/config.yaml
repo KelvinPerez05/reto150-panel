@@ -1,0 +1,77 @@
+# Configuración del bot. Todo lo ajustable sin tocar código está aquí.
+
+# Modo: dry_run (no envía nada) | demo (cuenta de práctica) | live (real, exige ALLOW_LIVE=yes)
+# La variable BOT_MODE de GitHub tiene prioridad sobre este valor.
+mode: dry_run
+
+# Solo para dry_run sin claves de Trading 212: cartera simulada de partida (EUR)
+dry_run_cash: 1000
+
+# Lista de candidatos: universe.csv (ETFs + acciones UE y EE. UU.).
+# Ahí se añaden o quitan valores. Los que no tengan datos o no estén en
+# Trading 212 se descartan solos y aparecen en el informe.
+universe_file: universe.csv
+
+# Referencias de mercado (Yahoo Finance)
+market:
+  benchmark: EUNL.DE   # MSCI World en EUR: el "termómetro" de la bolsa global
+  vix: ^VIX            # índice de volatilidad (miedo) del S&P 500
+  eurusd: EURUSD=X     # para pasar a euros los precios en dólares
+
+# 1) LECTURA DEL MERCADO (régimen)
+# Señales: tendencia del benchmark, amplitud (% de valores sobre su media de 200),
+# VIX y momentum de 6 meses. Cada una suma +1, 0 o -1.
+regime:
+  breadth_bull: 0.60     # amplitud por encima de esto = +1
+  breadth_bear: 0.40     # por debajo = -1
+  vix_calm: 20           # VIX por debajo = +1
+  vix_stress: 28         # VIX por encima = -1
+  bull_min_score: 2      # puntuación >= 2 -> alcista
+  bear_max_score: -1     # puntuación <= -1 -> riesgo
+  exposure:              # % de la cartera en renta variable según régimen
+    alcista: 0.95
+    neutral: 0.60
+    riesgo: 0.25
+
+# 2) PUNTUACIÓN MULTIFACTOR (pesos del componente de precio; suman 1)
+scoring:
+  weights:
+    mom_12_1: 0.35        # momentum 12 meses sin el último mes
+    mom_6: 0.20           # momentum 6 meses
+    rel_strength: 0.15    # fuerza relativa frente al benchmark (6 meses)
+    trend_quality: 0.10   # distancia y pendiente sobre la media de 200
+    low_vol: 0.10         # menor volatilidad = mejor
+    low_drawdown: 0.10    # menor caída reciente = mejor
+  fundamental_weight: 0.25   # acciones: peso de calidad/valoración en la nota final
+  require_uptrend: true      # solo compra valores por encima de su media de 200 sesiones
+  min_history_days: 273
+  max_stale_days: 7          # descarta datos viejos
+  min_turnover_eur:          # liquidez media diaria mínima (precio x volumen, 20 sesiones)
+    etf: 50000
+    stock: 5000000
+  earnings_blackout_days: 5  # no abre posición nueva si presenta resultados en estos días
+
+# 3) CONSTRUCCIÓN DE CARTERA
+portfolio:
+  n_positions: 6             # nº de posiciones de renta variable (con poco capital, pocas)
+  keep_rank_multiple: 2.0    # freno de rotación: mantiene lo que ya tiene si sigue en el top 2xN
+  max_weight_stock: 0.15
+  max_weight_etf: 0.30
+  max_per_sector: 2          # máximo de posiciones del mismo sector
+  max_correlation: 0.85      # no mete dos valores que se mueven casi igual
+  usd_score_penalty: 0.02    # resta a la nota de lo que cotiza en USD (Trading 212 cobra 0,15 % de cambio)
+
+# Rebalanceo: completo una vez al mes; entre medias solo si el régimen empeora (para reducir riesgo)
+rebalance:
+  monthly: true
+  on_regime_downgrade: true
+
+# 4) RIESGO (manda sobre todo lo anterior)
+risk:
+  max_weight_per_asset: 0.30
+  cash_buffer: 0.02
+  min_order_eur: 10
+  rebalance_tolerance: 0.03
+  max_orders_per_run: 12
+  max_drawdown_pct: 0.25
+  two_month_rule: block      # regla de los dos meses (art. 33.5 LIRPF): block | warn

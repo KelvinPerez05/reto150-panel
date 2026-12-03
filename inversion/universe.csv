@@ -1,0 +1,92 @@
+yahoo,name,kind,region,sector,currency,isin,t212_symbol,role
+SXR8.DE,iShares Core S&P 500,etf,EE. UU.,Amplio,EUR,IE00B5BMR087,,equity
+EUNL.DE,iShares Core MSCI World,etf,Mundo,Amplio,EUR,IE00B4L5Y983,,equity
+VWCE.DE,Vanguard FTSE All-World,etf,Mundo,Amplio,EUR,IE00BK5BQT80,,equity
+SXRV.DE,iShares Nasdaq 100,etf,EE. UU.,Tecnología,EUR,IE00B53SL322,,equity
+QDVE.DE,iShares S&P 500 Information Technology,etf,EE. UU.,Tecnología,EUR,IE00B3WJKG14,,equity
+EUNK.DE,iShares Core MSCI Europe,etf,Europa,Amplio,EUR,IE00B4K48X80,,equity
+EXS1.DE,iShares Core DAX,etf,Europa,Amplio,EUR,DE0005933931,,equity
+EXV1.DE,iShares STOXX Europe 600 Banks,etf,Europa,Bancos,EUR,DE000A0F5UJ7,,equity
+IS3N.DE,iShares Core MSCI EM IMI,etf,Emergentes,Amplio,EUR,IE00BKM4GZ66,,equity
+IUSN.DE,iShares MSCI World Small Cap,etf,Mundo,Pequeñas empresas,EUR,IE00BF4RFH31,,equity
+IS3Q.DE,iShares MSCI World Quality Factor,etf,Mundo,Factor calidad,EUR,IE00BP3QZ601,,equity
+IS3R.DE,iShares MSCI World Momentum Factor,etf,Mundo,Factor momentum,EUR,IE00BP3QZ825,,equity
+4GLD.DE,Xetra-Gold,etf,Global,Oro,EUR,DE000A0S9GB0,,equity
+EUNH.DE,iShares Core Euro Government Bond,etf,Europa,Bonos,EUR,IE00B4WXJJ64,,bond
+XEON.DE,Xtrackers EUR Overnight Rate Swap,etf,Europa,Monetario,EUR,LU0290358497,,cash
+ASML.AS,ASML,stock,Europa,Tecnología,EUR,NL0010273215,ASML,equity
+SAP.DE,SAP,stock,Europa,Tecnología,EUR,DE0007164600,SAP,equity
+IFX.DE,Infineon,stock,Europa,Tecnología,EUR,,IFX,equity
+MC.PA,LVMH,stock,Europa,Consumo,EUR,FR0000121014,MC,equity
+OR.PA,L'Oréal,stock,Europa,Consumo,EUR,,OR,equity
+RMS.PA,Hermès,stock,Europa,Consumo,EUR,,RMS,equity
+ITX.MC,Inditex,stock,Europa,Consumo,EUR,,ITX,equity
+SIE.DE,Siemens,stock,Europa,Industria,EUR,,SIE,equity
+AIR.PA,Airbus,stock,Europa,Industria,EUR,,AIR,equity
+SU.PA,Schneider Electric,stock,Europa,Industria,EUR,,SU,equity
+SAF.PA,Safran,stock,Europa,Industria,EUR,,SAF,equity
+RHM.DE,Rheinmetall,stock,Europa,Industria,EUR,,RHM,equity
+DG.PA,Vinci,stock,Europa,Industria,EUR,,DG,equity
+ALV.DE,Allianz,stock,Europa,Finanzas,EUR,,ALV,equity
+MUV2.DE,Munich Re,stock,Europa,Finanzas,EUR,,MUV2,equity
+CS.PA,AXA,stock,Europa,Finanzas,EUR,,CS,equity
+BNP.PA,BNP Paribas,stock,Europa,Finanzas,EUR,,BNP,equity
+SAN.MC,Banco Santander,stock,Europa,Finanzas,EUR,ES0113900J37,SAN,equity
+BBVA.MC,BBVA,stock,Europa,Finanzas,EUR,,BBVA,equity
+INGA.AS,ING,stock,Europa,Finanzas,EUR,,INGA,equity
+UCG.MI,UniCredit,stock,Europa,Finanzas,EUR,,UCG,equity
+ISP.MI,Intesa Sanpaolo,stock,Europa,Finanzas,EUR,,ISP,equity
+DB1.DE,Deutsche Börse,stock,Europa,Finanzas,EUR,,DB1,equity
+SAN.PA,Sanofi,stock,Europa,Salud,EUR,FR0000120578,SAN,equity
+EL.PA,EssilorLuxottica,stock,Europa,Salud,EUR,,EL,equity
+TTE.PA,TotalEnergies,stock,Europa,Energía,EUR,,TTE,equity
+ENI.MI,Eni,stock,Europa,Energía,EUR,,ENI,equity
+IBE.MC,Iberdrola,stock,Europa,Utilities,EUR,,IBE,equity
+ENEL.MI,Enel,stock,Europa,Utilities,EUR,,ENEL,equity
+AI.PA,Air Liquide,stock,Europa,Materiales,EUR,,AI,equity
+BAS.DE,BASF,stock,Europa,Materiales,EUR,,BAS,equity
+DTE.DE,Deutsche Telekom,stock,Europa,Telecom,EUR,,DTE,equity
+BMW.DE,BMW,stock,Europa,Automoción,EUR,,BMW,equity
+ABI.BR,AB InBev,stock,Europa,Consumo básico,EUR,,ABI,equity
+AAPL,Apple,stock,EE. UU.,Tecnología,USD,,AAPL,equity
+MSFT,Microsoft,stock,EE. UU.,Tecnología,USD,,MSFT,equity
+NVDA,NVIDIA,stock,EE. UU.,Tecnología,USD,,NVDA,equity
+AVGO,Broadcom,stock,EE. UU.,Tecnología,USD,,AVGO,equity
+AMD,AMD,stock,EE. UU.,Tecnología,USD,,AMD,equity
+ORCL,Oracle,stock,EE. UU.,Tecnología,USD,,ORCL,equity
+CRM,Salesforce,stock,EE. UU.,Tecnología,USD,,CRM,equity
+ADBE,Adobe,stock,EE. UU.,Tecnología,USD,,ADBE,equity
+CSCO,Cisco,stock,EE. UU.,Tecnología,USD,,CSCO,equity
+QCOM,Qualcomm,stock,EE. UU.,Tecnología,USD,,QCOM,equity
+TXN,Texas Instruments,stock,EE. UU.,Tecnología,USD,,TXN,equity
+INTU,Intuit,stock,EE. UU.,Tecnología,USD,,INTU,equity
+GOOGL,Alphabet,stock,EE. UU.,Comunicación,USD,,GOOGL,equity
+META,Meta Platforms,stock,EE. UU.,Comunicación,USD,,META,equity
+NFLX,Netflix,stock,EE. UU.,Comunicación,USD,,NFLX,equity
+AMZN,Amazon,stock,EE. UU.,Consumo,USD,,AMZN,equity
+TSLA,Tesla,stock,EE. UU.,Automoción,USD,,TSLA,equity
+HD,Home Depot,stock,EE. UU.,Consumo,USD,,HD,equity
+MCD,McDonald's,stock,EE. UU.,Consumo,USD,,MCD,equity
+COST,Costco,stock,EE. UU.,Consumo básico,USD,,COST,equity
+WMT,Walmart,stock,EE. UU.,Consumo básico,USD,,WMT,equity
+PG,Procter & Gamble,stock,EE. UU.,Consumo básico,USD,,PG,equity
+KO,Coca-Cola,stock,EE. UU.,Consumo básico,USD,,KO,equity
+PEP,PepsiCo,stock,EE. UU.,Consumo básico,USD,,PEP,equity
+JPM,JPMorgan Chase,stock,EE. UU.,Finanzas,USD,,JPM,equity
+BAC,Bank of America,stock,EE. UU.,Finanzas,USD,,BAC,equity
+V,Visa,stock,EE. UU.,Finanzas,USD,,V,equity
+MA,Mastercard,stock,EE. UU.,Finanzas,USD,,MA,equity
+BRK-B,Berkshire Hathaway B,stock,EE. UU.,Finanzas,USD,,BRK.B,equity
+LLY,Eli Lilly,stock,EE. UU.,Salud,USD,,LLY,equity
+UNH,UnitedHealth,stock,EE. UU.,Salud,USD,,UNH,equity
+JNJ,Johnson & Johnson,stock,EE. UU.,Salud,USD,,JNJ,equity
+ABBV,AbbVie,stock,EE. UU.,Salud,USD,,ABBV,equity
+MRK,Merck,stock,EE. UU.,Salud,USD,,MRK,equity
+TMO,Thermo Fisher,stock,EE. UU.,Salud,USD,,TMO,equity
+ABT,Abbott,stock,EE. UU.,Salud,USD,,ABT,equity
+XOM,Exxon Mobil,stock,EE. UU.,Energía,USD,,XOM,equity
+CVX,Chevron,stock,EE. UU.,Energía,USD,,CVX,equity
+LIN,Linde,stock,EE. UU.,Materiales,USD,,LIN,equity
+GE,GE Aerospace,stock,EE. UU.,Industria,USD,,GE,equity
+CAT,Caterpillar,stock,EE. UU.,Industria,USD,,CAT,equity
+ACN,Accenture,stock,EE. UU.,Tecnología,USD,,ACN,equity
