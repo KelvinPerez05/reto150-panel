@@ -111,7 +111,15 @@ def run() -> str:
     elif mode == "dry_run":
         sim_mode = True
         if "sim" not in state:
-            state["sim"] = {"cash": float(cfg.get("dry_run_cash", 1000)), "positions": {}}
+            state["sim"] = {"cash": float(cfg.get("dry_run_cash", 300)), "positions": {}}
+            state["aportado"] = float(cfg.get("dry_run_cash", 300))
+            state["aportacion_mes"] = today.strftime("%Y-%m")
+        monthly = float(cfg.get("aportacion_mensual", 0) or 0)
+        if monthly > 0 and state.get("aportacion_mes") != today.strftime("%Y-%m"):
+            state["sim"]["cash"] = round(state["sim"]["cash"] + monthly, 2)
+            state["aportado"] = round(state.get("aportado", 0) + monthly, 2)
+            state["aportacion_mes"] = today.strftime("%Y-%m")
+            notes.append(f"Aportación mensual simulada: +{monthly:.0f} € (total aportado {state['aportado']:.0f} €)")
         cash, positions = _sim_positions(state, prices)
         tickers = {a.id: f"SIM:{a.id}" for a in assets}
         tradable = None
@@ -119,7 +127,17 @@ def run() -> str:
         raise RuntimeError("Faltan T212_API_KEY / T212_API_SECRET")
 
     total = cash + sum(p.value for p in positions.values())
-    initial = state.setdefault("initial", round(float(cfg.get("dry_run_cash", 1000)) if sim_mode else total, 2))
+    initial = state.setdefault("initial", round(float(cfg.get("dry_run_cash", 300)) if sim_mode else total, 2))
+    state.setdefault("aportado", initial)
+    # Aportación extra registrada a mano desde GitHub (en real: para llevar la cuenta de lo ingresado)
+    extra = float(os.getenv("APORTACION_EXTRA", "0") or 0)
+    if extra:
+        state["aportado"] = round(state["aportado"] + extra, 2)
+        if sim_mode:
+            state["sim"]["cash"] = round(state["sim"]["cash"] + extra, 2)
+            cash += extra
+            total += extra
+        notes.append(f"Aportación extra registrada: +{extra:.0f} € (total aportado {state['aportado']:.0f} €)")
 
     # ---------- Cerebro ----------
     decision = decide(closes_eur, volumes, assets, cfg, mk["benchmark"], vix=vix,
@@ -129,7 +147,8 @@ def run() -> str:
     lines = [f"Bot ETF · {today.isoformat()} · {mode.upper()}{' (simulación propia)' if sim_mode else ''}",
              decision.regime_text,
              f"Renta variable objetivo: {decision.exposure:.0%}",
-             f"Cartera: {total:,.2f} € (liquidez {cash:,.2f} €)"]
+             f"Cartera: {total:,.2f} € (liquidez {cash:,.2f} €) · aportado {state['aportado']:,.0f} € · "
+             f"resultado {total - state['aportado']:+,.2f} €"]
 
     def finish(rebalanced: str | None = None) -> str:
         """Guarda estado, curva de valor y el JSON del panel; devuelve el resumen."""
@@ -137,12 +156,13 @@ def run() -> str:
         if sim_mode:
             cash, positions = _sim_positions(state, prices)
         value = cash + sum(p.value for p in positions.values())
-        panel.update_history(state, today, value)
+        panel.update_history(state, today, value, state.get("aportado", initial))
         text = "\n".join(lines)
         data = panel.build(mode=mode, sim_mode=sim_mode, today=today, decision=decision,
                            regime_row=decision.signals, meta=meta, positions=positions, cash=cash,
                            total=value, initial=initial, state=state, ledger_rows=ledger.rows(),
-                           summary=text, rebalanced=rebalanced)
+                           summary=text, rebalanced=rebalanced,
+                           aportacion=float(cfg.get("aportacion_mensual", 0) or 0) if sim_mode else 0)
         panel.write(STATE_DIR / "inversion.json", data)
         ledger.save_state(state)
         return text

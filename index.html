@@ -116,6 +116,7 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
     <article class="bot" style="--c:var(--E);background:var(--bg)" id="invReg"></article>
   </div>
   <h3>Evolución del valor</h3>
+  <div class="legend" id="invLey"></div>
   <div class="fig" style="min-height:260px;background:var(--bg)"><svg id="invEq" aria-label="Valor de la cartera del bot de inversión"></svg><div class="empty" id="invEqEmpty">La curva aparece tras el primer día.</div></div>
   <h3>Cartera ahora</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Valor</th><th>Tipo</th><th>Peso</th><th class="n">Importe €</th><th class="n">Resultado €</th><th>Por qué está</th></tr></thead><tbody id="invPos"></tbody></table></div>
@@ -333,9 +334,10 @@ const MODO={dry_run:'simulación',demo:'cuenta demo',live:'dinero real'};
 const REG={alcista:'var(--up)',neutral:'var(--meta)',riesgo:'var(--dn)'};
 let I=null, todas=false;
 
-function card(){const c=I.cartera,ch=c.valor-c.inicial,n=c.posiciones.length;
+function card(){const c=I.cartera,ap=c.aportado??c.inicial,res=c.valor-ap,n=c.posiciones.length;
   $('invCard').innerHTML=`<div class="t"><b>Cartera</b><span>${esc(I.simulacion?'simulación propia (paper)':MODO[I.modo]||I.modo)}</span></div>
-    <div class="bal">${nf(c.valor)} €</div><div class="chg ${cl(ch)}">${sg(ch)} € · ${pc(c.valor/c.inicial-1,1)} desde ${nf(c.inicial,0)} €</div>
+    <div class="bal">${nf(c.valor)} €</div><div class="chg ${cl(res)}">${sg(res)} € · ${pc(ap?res/ap:0,1)} sobre ${nf(ap,0)} € aportados</div>
+    <div class="need">${nf(c.inicial,0)} € iniciales${c.aportacion_mensual?` + ${nf(c.aportacion_mensual,0)} € cada mes`:''}</div>
     ${I.detenido?'<div class="need warn">Bot detenido por caída máxima: revisar antes de reactivarlo.</div>':''}
     <div class="mini"><div><b>${n}</b><span>posiciones</span></div><div><b>${nf(c.liquidez)} €</b><span>liquidez</span></div>
     <div><b>${esc(I.ultimo_rebalanceo||'—')}</b><span>último rebalanceo</span></div><div><b>${I.excluidos}</b><span>descartados hoy</span></div></div>`;}
@@ -365,17 +367,19 @@ function tablas(){
 
 const eq=$('invEq');
 function curva(){
-  const h=(I?.historial||[]).map(([d,v])=>({t:+new Date(d+'T12:00:00'),v:+v}));
-  $('invEqEmpty').style.display=h.length>1?'none':'grid';const W=eq.clientWidth,H=eq.clientHeight;if(h.length<2||!W){eq.innerHTML='';return;}
-  const ini=+I.cartera.inicial,small=W<520,L=small?48:62,Rm=small?16:30,T=18,B=28,t0=h[0].t,t1=h.at(-1).t;
-  let lo=Math.min(ini,...h.map(p=>p.v)),hi=Math.max(ini,...h.map(p=>p.v));const pad=Math.max((hi-lo)*.1,ini*.01);lo-=pad;hi+=pad;
+  const h=(I?.historial||[]).map(([d,v,a])=>({t:+new Date(d+'T12:00:00'),v:+v,a:a==null?NaN:+a}));
+  $('invEqEmpty').style.display=h.length>1?'none':'grid';const W=eq.clientWidth,H=eq.clientHeight;if(h.length<2||!W){eq.innerHTML='';$('invLey').innerHTML='';return;}
+  const hasA=h.some(p=>Number.isFinite(p.a)),small=W<520,L=small?48:62,Rm=small?16:30,T=18,B=28,t0=h[0].t,t1=h.at(-1).t;
+  const vals=h.flatMap(p=>Number.isFinite(p.a)?[p.v,p.a]:[p.v]);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max((hi-lo)*.1,hi*.01);lo-=pad;hi+=pad;
   const X=t=>L+(W-L-Rm)*(t-t0)/(t1-t0||1),Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
   let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${nf(v,0)}</text>`;}
-  s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(ini)}" y2="${Y(ini)}" stroke="var(--mute)" stroke-dasharray="5 5"/>`;
   const nt=small?2:4;for(let k=0;k<=nt;k++){const t=t0+(t1-t0)*k/nt;s+=`<text x="${X(t)}" y="${H-8}" text-anchor="${k===0?'start':k===nt?'end':'middle'}">${new Date(t).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'})}</text>`;}
+  if(hasA){const a=h.filter(p=>Number.isFinite(p.a));let d='';a.forEach((p,k)=>{d+=k?`H${X(p.t).toFixed(1)}V${Y(p.a).toFixed(1)}`:`M${X(p.t).toFixed(1)},${Y(p.a).toFixed(1)}`;});
+    s+=`<path d="${d}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>`;}
   s+=`<path d="${h.map((p,k)=>`${k?'L':'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="var(--E)" stroke-width="3" stroke-linejoin="round"/>`;
   const l=h.at(-1);s+=`<circle cx="${X(l.t)}" cy="${Y(l.v)}" r="4.5" fill="var(--E)"><title>${esc(nf(l.v))} €</title></circle>`;
-  eq.innerHTML=s;}
+  eq.innerHTML=s;
+  $('invLey').innerHTML='<span style="color:var(--E)">Valor de la cartera</span>'+(hasA?'<span style="color:var(--mute)">Dinero aportado (si la línea rosa va por encima, el bot está ganando)</span>':'');}
 new ResizeObserver(curva).observe(eq);
 
 async function cargarInv(){

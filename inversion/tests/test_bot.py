@@ -236,7 +236,7 @@ def test_main_dry_run_simulation(monkeypatch, tmp_path):
     monkeypatch.setattr(m, "Ledger", lambda: Ledger(tmp_path))
     monkeypatch.setattr(m, "STATE_DIR", tmp_path)
     monkeypatch.setenv("BOT_MODE", "dry_run")
-    for v in ("T212_API_KEY", "T212_API_SECRET", "TELEGRAM_TOKEN", "FORCE_REBALANCE"):
+    for v in ("T212_API_KEY", "T212_API_SECRET", "TELEGRAM_TOKEN", "FORCE_REBALANCE", "APORTACION_EXTRA"):
         monkeypatch.delenv(v, raising=False)
     monkeypatch.setattr("bot.main.load_config",
                         lambda: {**cfg_small(), "mode": "dry_run", "dry_run_cash": 1000})
@@ -278,3 +278,54 @@ def test_defensive_assets_skip_per_asset_cap():
                       {"BOND": "B_EQ", "A": "A_EQ"}, RISK, uncapped={"BOND"})
     bond = next(o for o in plan.orders if o.asset == "BOND")
     assert bond.est_value > 0.55 * 980
+
+
+def test_monthly_contributions_are_added_and_invested(monkeypatch, tmp_path):
+    import json
+    import bot.main as m
+    from bot.ledger import Ledger
+
+    closes, vols, assets = market(days=440)
+    closes = closes.rename(columns={"BENCH": "EUNL.DE"})
+    vols = vols.rename(columns={"BENCH": "EUNL.DE"})
+    assets = [Asset("EUNL.DE", "World", "etf", "Mundo", "Amplio", "EUR", "", "", "equity")] + assets[1:]
+    closes["^VIX"] = 15.0
+    closes["EURUSD=X"] = 1.1
+    monkeypatch.setattr(m, "load_universe", lambda *_: assets)
+    monkeypatch.setattr(m, "fetch_fundamentals", lambda *a, **k: {})
+    monkeypatch.setattr(m, "Ledger", lambda: Ledger(tmp_path))
+    monkeypatch.setattr(m, "STATE_DIR", tmp_path)
+    monkeypatch.setenv("BOT_MODE", "dry_run")
+    for v in ("T212_API_KEY", "T212_API_SECRET", "TELEGRAM_TOKEN", "FORCE_REBALANCE", "APORTACION_EXTRA"):
+        monkeypatch.delenv(v, raising=False)
+    cfg = {**cfg_small(), "mode": "dry_run", "dry_run_cash": 300, "aportacion_mensual": 50}
+    monkeypatch.setattr("bot.main.load_config", lambda: cfg)
+
+    def run_on(day):
+        class FD(date):
+            @classmethod
+            def today(cls):
+                return day
+        monkeypatch.setattr(m, "date", FD)
+        sl = closes.loc[:pd.Timestamp(day)]
+        monkeypatch.setattr(m, "fetch_market", lambda *a, **k: (sl.copy(), vols.loc[sl.index]))
+        return m.run()
+
+    days = [d.date() for d in closes.index[-30:]]
+    first, nxt = days[0], next(d for d in days if d.month != days[0].month)
+    run_on(first)
+    s1 = Ledger(tmp_path).load_state()
+    assert s1["aportado"] == 300 and s1["sim"]["cash"] < 300          # invierte los 300
+    out = run_on(nxt)
+    s2 = Ledger(tmp_path).load_state()
+    assert s2["aportado"] == 350 and "Aportación mensual simulada: +50" in out
+    assert "REBALANCEO (mensual)" in out                                  # se invierte ese mismo día
+    run_on(nxt)                                                           # mismo mes: no se duplica
+    assert Ledger(tmp_path).load_state()["aportado"] == 350
+    pj = json.loads((tmp_path / "inversion.json").read_text())
+    assert pj["cartera"]["aportado"] == 350 and pj["cartera"]["aportacion_mensual"] == 50
+    assert pj["historial"][-1][2] == 350 and pj["historial"][0][2] == 300
+
+    monkeypatch.setenv("APORTACION_EXTRA", "25")                        # aportación extra a mano
+    run_on(nxt)
+    assert Ledger(tmp_path).load_state()["aportado"] == 375

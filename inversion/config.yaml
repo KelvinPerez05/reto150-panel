@@ -4,8 +4,9 @@
 # La variable BOT_MODE de GitHub tiene prioridad sobre este valor.
 mode: dry_run
 
-# Solo para dry_run sin claves de Trading 212: cartera simulada de partida (EUR)
-dry_run_cash: 1000
+# Simulación propia (dry_run sin claves de Trading 212)
+dry_run_cash: 300          # capital inicial simulado (EUR)
+aportacion_mensual: 50     # se suma a la simulación cada mes nuevo y se invierte en el rebalanceo
 
 # Lista de candidatos: universe.csv (ETFs + acciones UE y EE. UU.).
 # Ahí se añaden o quitan valores. Los que no tengan datos o no estén en

@@ -13,6 +13,9 @@ on:
       force_rebalance:
         description: "Forzar rebalanceo aunque ya se haya hecho este mes (yes/no)"
         default: "no"
+      aportacion_extra:
+        description: "Aportación extra en € (simulación: se añade a la cartera; real: solo se anota)"
+        default: "0"
 
 permissions:
   contents: write
@@ -61,6 +64,7 @@ jobs:
           BOT_STATE_DIR: ${{ github.workspace }}/_estado
           BOT_MODE: ${{ vars.BOT_MODE || 'dry_run' }}
           FORCE_REBALANCE: ${{ github.event.inputs.force_rebalance || 'no' }}
+          APORTACION_EXTRA: ${{ github.event.inputs.aportacion_extra || '0' }}
           T212_API_KEY: ${{ secrets.T212_API_KEY }}
           T212_API_SECRET: ${{ secrets.T212_API_SECRET }}
           ALLOW_LIVE: ${{ secrets.ALLOW_LIVE }}

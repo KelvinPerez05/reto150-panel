@@ -15,17 +15,19 @@ def _num(x, d=4):
     return None if math.isnan(x) or math.isinf(x) else round(x, d)
 
 
-def update_history(state: dict, today: date, value: float, keep: int = 800) -> list:
-    """Un punto por día con el valor de la cartera (curva del panel)."""
+def update_history(state: dict, today: date, value: float, contributed: float,
+                   keep: int = 800) -> list:
+    """Un punto por día: [fecha, valor de la cartera, total aportado hasta ese día]."""
     hist = [h for h in state.get("historial", []) if h[0] != today.isoformat()]
-    hist.append([today.isoformat(), round(value, 2)])
+    hist.append([today.isoformat(), round(value, 2), round(contributed, 2)])
     state["historial"] = hist[-keep:]
     return state["historial"]
 
 
 def build(*, mode: str, sim_mode: bool, today: date, decision, regime_row, meta: dict,
           positions: dict, cash: float, total: float, initial: float, state: dict,
-          ledger_rows: list[dict], summary: str, rebalanced: str | None) -> dict:
+          ledger_rows: list[dict], summary: str, rebalanced: str | None,
+          aportacion: float = 0) -> dict:
     pos = []
     for aid, p in sorted(positions.items(), key=lambda kv: -kv[1].value):
         a = meta.get(aid)
@@ -64,6 +66,8 @@ def build(*, mode: str, sim_mode: bool, today: date, decision, regime_row, meta:
         "regimen": {"nombre": decision.regime, "texto": decision.regime_text,
                     "exposicion": decision.exposure, "senales": señales},
         "cartera": {"valor": _num(total, 2), "liquidez": _num(cash, 2), "inicial": _num(initial, 2),
+                    "aportado": _num(state.get("aportado", initial), 2),
+                    "aportacion_mensual": _num(aportacion, 2),
                     "posiciones": pos},
         "objetivo": objetivo,
         "top": top,
