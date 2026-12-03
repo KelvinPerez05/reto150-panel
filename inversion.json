@@ -1,0 +1,365 @@
+{
+ "generado": "2026-12-03T10:21:12+00:00",
+ "fecha": "2026-12-03",
+ "modo": "dry_run",
+ "simulacion": true,
+ "regimen": {
+  "nombre": "alcista",
+  "texto": "Régimen ALCISTA (puntuación +3) · tendencia + · amplitud 72% + · VIX 20.2 = · momentum 6m +7.8% +",
+  "exposicion": 0.95,
+  "senales": {
+   "trend": 1.0,
+   "breadth": 0.7159,
+   "breadth_sig": 1.0,
+   "vix": 20.25,
+   "vix_sig": 0.0,
+   "mom6": 0.0783,
+   "mom_sig": 1.0,
+   "score": 3.0
+  }
+ },
+ "cartera": {
+  "valor": 999.01,
+  "liquidez": 19.74,
+  "inicial": 1000.0,
+  "posiciones": [
+   {
+    "id": "CVX",
+    "nombre": "Chevron",
+    "tipo": "stock",
+    "sector": "Energía",
+    "region": "EE. UU.",
+    "divisa": "USD",
+    "valor": 146.98,
+    "peso": 0.1471,
+    "pnl": -0.15,
+    "pnl_pct": -0.001,
+    "motivo": "nota 0.71 (puesto 5/63); momentum 12m +56%, 6m +23%; volatilidad 25%; calidad/valoración p60; Energía"
+   },
+   {
+    "id": "DB1.DE",
+    "nombre": "Deutsche Börse",
+    "tipo": "stock",
+    "sector": "Finanzas",
+    "region": "Europa",
+    "divisa": "EUR",
+    "valor": 146.98,
+    "peso": 0.1471,
+    "pnl": -0.15,
+    "pnl_pct": -0.001,
+    "motivo": "nota 0.77 (puesto 2/63); momentum 12m +51%, 6m +28%; volatilidad 20%; calidad/valoración p52; Finanzas"
+   },
+   {
+    "id": "KO",
+    "nombre": "Coca-Cola",
+    "tipo": "stock",
+    "sector": "Consumo básico",
+    "region": "EE. UU.",
+    "divisa": "USD",
+    "valor": 146.94,
+    "peso": 0.1471,
+    "pnl": -0.15,
+    "pnl_pct": -0.001,
+    "motivo": "nota 0.72 (puesto 4/63); momentum 12m +45%, 6m +22%; volatilidad 18%; calidad/valoración p51; Consumo básico"
+   },
+   {
+    "id": "ABBV",
+    "nombre": "AbbVie",
+    "tipo": "stock",
+    "sector": "Salud",
+    "region": "EE. UU.",
+    "divisa": "USD",
+    "valor": 146.81,
+    "peso": 0.147,
+    "pnl": -0.15,
+    "pnl_pct": -0.001,
+    "motivo": "nota 0.75 (puesto 3/63); momentum 12m +42%, 6m +37%; volatilidad 22%; calidad/valoración p53; Salud"
+   },
+   {
+    "id": "LLY",
+    "nombre": "Eli Lilly",
+    "tipo": "stock",
+    "sector": "Salud",
+    "region": "EE. UU.",
+    "divisa": "USD",
+    "valor": 146.79,
+    "peso": 0.1469,
+    "pnl": -0.15,
+    "pnl_pct": -0.001,
+    "motivo": "nota 0.70 (puesto 6/63); momentum 12m +45%, 6m +32%; volatilidad 30%; calidad/valoración p51; Salud"
+   },
+   {
+    "id": "V",
+    "nombre": "Visa",
+    "tipo": "stock",
+    "sector": "Finanzas",
+    "region": "EE. UU.",
+    "divisa": "USD",
+    "valor": 146.78,
+    "peso": 0.1469,
+    "pnl": -0.15,
+    "pnl_pct": -0.001,
+    "motivo": "nota 0.78 (puesto 1/63); momentum 12m +32%, 6m +43%; volatilidad 23%; calidad/valoración p66; Finanzas"
+   },
+   {
+    "id": "XEON.DE",
+    "nombre": "Xtrackers EUR Overnight Rate Swap",
+    "tipo": "etf",
+    "sector": "Monetario",
+    "region": "Europa",
+    "divisa": "EUR",
+    "valor": 97.99,
+    "peso": 0.0981,
+    "pnl": -0.1,
+    "pnl_pct": -0.001,
+    "motivo": "parte defensiva 10% por régimen alcista: monetario (los bonos no están en tendencia) (incluye 5% que no se invierte en bolsa porque solo 6 valores pasan los filtros o topan en su límite)"
+   }
+  ]
+ },
+ "objetivo": [
+  {
+   "id": "V",
+   "nombre": "Visa",
+   "peso": 0.15,
+   "motivo": "nota 0.78 (puesto 1/63); momentum 12m +32%, 6m +43%; volatilidad 23%; calidad/valoración p66; Finanzas"
+  },
+  {
+   "id": "DB1.DE",
+   "nombre": "Deutsche Börse",
+   "peso": 0.15,
+   "motivo": "nota 0.77 (puesto 2/63); momentum 12m +51%, 6m +28%; volatilidad 20%; calidad/valoración p52; Finanzas"
+  },
+  {
+   "id": "ABBV",
+   "nombre": "AbbVie",
+   "peso": 0.15,
+   "motivo": "nota 0.75 (puesto 3/63); momentum 12m +42%, 6m +37%; volatilidad 22%; calidad/valoración p53; Salud"
+  },
+  {
+   "id": "KO",
+   "nombre": "Coca-Cola",
+   "peso": 0.15,
+   "motivo": "nota 0.72 (puesto 4/63); momentum 12m +45%, 6m +22%; volatilidad 18%; calidad/valoración p51; Consumo básico"
+  },
+  {
+   "id": "CVX",
+   "nombre": "Chevron",
+   "peso": 0.15,
+   "motivo": "nota 0.71 (puesto 5/63); momentum 12m +56%, 6m +23%; volatilidad 25%; calidad/valoración p60; Energía"
+  },
+  {
+   "id": "LLY",
+   "nombre": "Eli Lilly",
+   "peso": 0.15,
+   "motivo": "nota 0.70 (puesto 6/63); momentum 12m +45%, 6m +32%; volatilidad 30%; calidad/valoración p51; Salud"
+  },
+  {
+   "id": "XEON.DE",
+   "nombre": "Xtrackers EUR Overnight Rate Swap",
+   "peso": 0.1,
+   "motivo": "parte defensiva 10% por régimen alcista: monetario (los bonos no están en tendencia) (incluye 5% que no se invierte en bolsa porque solo 6 valores pasan los filtros o topan en su límite)"
+  }
+ ],
+ "top": [
+  {
+   "id": "V",
+   "nombre": "Visa",
+   "tipo": "stock",
+   "sector": "Finanzas",
+   "puesto": 1,
+   "nota": 0.78,
+   "mom12": 0.3226,
+   "mom6": 0.43,
+   "vol": 0.2265
+  },
+  {
+   "id": "DB1.DE",
+   "nombre": "Deutsche Börse",
+   "tipo": "stock",
+   "sector": "Finanzas",
+   "puesto": 2,
+   "nota": 0.773,
+   "mom12": 0.511,
+   "mom6": 0.278,
+   "vol": 0.1985
+  },
+  {
+   "id": "ABBV",
+   "nombre": "AbbVie",
+   "tipo": "stock",
+   "sector": "Salud",
+   "puesto": 3,
+   "nota": 0.753,
+   "mom12": 0.4243,
+   "mom6": 0.3696,
+   "vol": 0.2202
+  },
+  {
+   "id": "KO",
+   "nombre": "Coca-Cola",
+   "tipo": "stock",
+   "sector": "Consumo básico",
+   "puesto": 4,
+   "nota": 0.722,
+   "mom12": 0.4506,
+   "mom6": 0.2237,
+   "vol": 0.1798
+  },
+  {
+   "id": "CVX",
+   "nombre": "Chevron",
+   "tipo": "stock",
+   "sector": "Energía",
+   "puesto": 5,
+   "nota": 0.709,
+   "mom12": 0.5575,
+   "mom6": 0.2278,
+   "vol": 0.2473
+  },
+  {
+   "id": "LLY",
+   "nombre": "Eli Lilly",
+   "tipo": "stock",
+   "sector": "Salud",
+   "puesto": 6,
+   "nota": 0.705,
+   "mom12": 0.4525,
+   "mom6": 0.3221,
+   "vol": 0.2975
+  },
+  {
+   "id": "MA",
+   "nombre": "Mastercard",
+   "tipo": "stock",
+   "sector": "Finanzas",
+   "puesto": 7,
+   "nota": 0.702,
+   "mom12": 0.2399,
+   "mom6": 0.4647,
+   "vol": 0.2271
+  },
+  {
+   "id": "AAPL",
+   "nombre": "Apple",
+   "tipo": "stock",
+   "sector": "Tecnología",
+   "puesto": 8,
+   "nota": 0.688,
+   "mom12": 0.3192,
+   "mom6": 0.2807,
+   "vol": 0.2227
+  },
+  {
+   "id": "TMO",
+   "nombre": "Thermo Fisher",
+   "tipo": "stock",
+   "sector": "Salud",
+   "puesto": 9,
+   "nota": 0.666,
+   "mom12": 0.2971,
+   "mom6": 0.5509,
+   "vol": 0.2971
+  },
+  {
+   "id": "MSFT",
+   "nombre": "Microsoft",
+   "tipo": "stock",
+   "sector": "Tecnología",
+   "puesto": 10,
+   "nota": 0.655,
+   "mom12": 0.2243,
+   "mom6": 0.2789,
+   "vol": 0.2818
+  }
+ ],
+ "excluidos": 26,
+ "historial": [
+  [
+   "2026-12-03",
+   999.01
+  ]
+ ],
+ "operaciones": [
+  {
+   "fecha": "2026-12-03T10:21:12+00:00",
+   "lado": "BUY",
+   "nombre": "Xtrackers EUR Overnight Rate Swap",
+   "id": "XEON.DE",
+   "cantidad": 0.649,
+   "importe": 97.99,
+   "pnl": 0.0,
+   "estado": "dry_run",
+   "motivo": "parte defensiva 10% por régimen alcista: monetario (los bonos no están en tendencia) (incluye 5% que no se invierte en bolsa porque solo 6 valores pasan los filtros o topan en su límite)"
+  },
+  {
+   "fecha": "2026-12-03T10:21:12+00:00",
+   "lado": "BUY",
+   "nombre": "Visa",
+   "id": "V",
+   "cantidad": 0.368,
+   "importe": 146.78,
+   "pnl": 0.0,
+   "estado": "dry_run",
+   "motivo": "nota 0.78 (puesto 1/63); momentum 12m +32%, 6m +43%; volatilidad 23%; calidad/valoración p66; Finanzas"
+  },
+  {
+   "fecha": "2026-12-03T10:21:12+00:00",
+   "lado": "BUY",
+   "nombre": "Eli Lilly",
+   "id": "LLY",
+   "cantidad": 0.113,
+   "importe": 146.79,
+   "pnl": 0.0,
+   "estado": "dry_run",
+   "motivo": "nota 0.70 (puesto 6/63); momentum 12m +45%, 6m +32%; volatilidad 30%; calidad/valoración p51; Salud"
+  },
+  {
+   "fecha": "2026-12-03T10:21:12+00:00",
+   "lado": "BUY",
+   "nombre": "Coca-Cola",
+   "id": "KO",
+   "cantidad": 1.687,
+   "importe": 146.94,
+   "pnl": 0.0,
+   "estado": "dry_run",
+   "motivo": "nota 0.72 (puesto 4/63); momentum 12m +45%, 6m +22%; volatilidad 18%; calidad/valoración p51; Consumo básico"
+  },
+  {
+   "fecha": "2026-12-03T10:21:12+00:00",
+   "lado": "BUY",
+   "nombre": "Deutsche Börse",
+   "id": "DB1.DE",
+   "cantidad": 0.466,
+   "importe": 146.98,
+   "pnl": 0.0,
+   "estado": "dry_run",
+   "motivo": "nota 0.77 (puesto 2/63); momentum 12m +51%, 6m +28%; volatilidad 20%; calidad/valoración p52; Finanzas"
+  },
+  {
+   "fecha": "2026-12-03T10:21:12+00:00",
+   "lado": "BUY",
+   "nombre": "Chevron",
+   "id": "CVX",
+   "cantidad": 0.74,
+   "importe": 146.98,
+   "pnl": 0.0,
+   "estado": "dry_run",
+   "motivo": "nota 0.71 (puesto 5/63); momentum 12m +56%, 6m +23%; volatilidad 25%; calidad/valoración p60; Energía"
+  },
+  {
+   "fecha": "2026-12-03T10:21:12+00:00",
+   "lado": "BUY",
+   "nombre": "AbbVie",
+   "id": "ABBV",
+   "cantidad": 0.557,
+   "importe": 146.81,
+   "pnl": 0.0,
+   "estado": "dry_run",
+   "motivo": "nota 0.75 (puesto 3/63); momentum 12m +42%, 6m +37%; volatilidad 22%; calidad/valoración p53; Salud"
+  }
+ ],
+ "ultimo_rebalanceo": "2026-12",
+ "rebalanceo_hoy": "mensual",
+ "detenido": false,
+ "resumen": "Bot ETF · 2026-12-03 · DRY_RUN (simulación propia)\nRégimen ALCISTA (puntuación +3) · tendencia + · amplitud 72% + · VIX 20.2 = · momentum 6m +7.8% +\nRenta variable objetivo: 95%\nCartera: 1,000.00 € (liquidez 1,000.00 €)\nObjetivo: Visa 15%, Deutsche Börse 15%, AbbVie 15%, Coca-Cola 15%, Chevron 15%, Eli Lilly 15%, Xtrackers EUR Overnight Rate Swap 10%\nTop 5 hoy: Visa (0.78), Deutsche Börse (0.77), AbbVie (0.75), Coca-Cola (0.72), Chevron (0.71)\nREBALANCEO (mensual):\n[simulada] COMPRA AbbVie ~147 € — nota 0.75 (puesto 3/63); momentum 12m +42%, 6m +37%; volatilidad 22%; calidad/valoración p53; Salud\n[simulada] COMPRA Chevron ~147 € — nota 0.71 (puesto 5/63); momentum 12m +56%, 6m +23%; volatilidad 25%; calidad/valoración p60; Energía\n[simulada] COMPRA Deutsche Börse ~147 € — nota 0.77 (puesto 2/63); momentum 12m +51%, 6m +28%; volatilidad 20%; calidad/valoración p52; Finanzas\n[simulada] COMPRA Coca-Cola ~147 € — nota 0.72 (puesto 4/63); momentum 12m +45%, 6m +22%; volatilidad 18%; calidad/valoración p51; Consumo básico\n[simulada] COMPRA Eli Lilly ~147 € — nota 0.70 (puesto 6/63); momentum 12m +45%, 6m +32%; volatilidad 30%; calidad/valoración p51; Salud\n[simulada] COMPRA Visa ~147 € — nota 0.78 (puesto 1/63); momentum 12m +32%, 6m +43%; volatilidad 23%; calidad/valoración p66; Finanzas\n[simulada] COMPRA Xtrackers EUR Overnight Rate Swap ~98 € — parte defensiva 10% por régimen alcista: monetario (los bonos no están en tendencia) (incluye 5% que no se invierte en bolsa porque solo 6 valores pasan los filtros o topan en su límite)"
+}

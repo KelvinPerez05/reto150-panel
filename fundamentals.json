@@ -1,0 +1,537 @@
+{
+ "_fetched_at": "2026-12-03T10:21:11+00:00",
+ "data": {
+  "ASML.AS": {
+   "returnOnEquity": 0.65636003,
+   "profitMargins": 0.34135,
+   "debtToEquity": 8.897,
+   "forwardPE": 21.427715,
+   "earnings_date": "2027-01-27"
+  },
+  "SAP.DE": {
+   "returnOnEquity": 0.18178,
+   "profitMargins": 0.20413,
+   "debtToEquity": 22.789,
+   "forwardPE": 22.144579,
+   "earnings_date": "2027-01-28"
+  },
+  "IFX.DE": {
+   "returnOnEquity": 0.08483,
+   "profitMargins": 0.09246001,
+   "debtToEquity": 39.435,
+   "forwardPE": 11.801604,
+   "earnings_date": "2027-02-03"
+  },
+  "MC.PA": {
+   "returnOnEquity": 0.16586,
+   "profitMargins": 0.13658,
+   "debtToEquity": 53.306,
+   "forwardPE": 16.93516,
+   "earnings_date": "2027-01-26"
+  },
+  "OR.PA": {
+   "returnOnEquity": 0.19409001,
+   "profitMargins": 0.13904001,
+   "debtToEquity": 49.316,
+   "forwardPE": 30.046045,
+   "earnings_date": "2027-02-11"
+  },
+  "RMS.PA": {
+   "returnOnEquity": 0.25452,
+   "profitMargins": 0.27996,
+   "debtToEquity": 11.984,
+   "forwardPE": 27.116196,
+   "earnings_date": "2027-02-12"
+  },
+  "ITX.MC": {
+   "returnOnEquity": 0.33995998,
+   "profitMargins": 0.15586,
+   "debtToEquity": 31.317,
+   "forwardPE": 25.259491,
+   "earnings_date": "2026-12-02"
+  },
+  "SIE.DE": {
+   "returnOnEquity": 0.12983,
+   "profitMargins": 0.10181,
+   "debtToEquity": 61.777,
+   "forwardPE": 19.845764,
+   "earnings_date": "2027-02-11"
+  },
+  "AIR.PA": {
+   "returnOnEquity": 0.23534,
+   "profitMargins": 0.08048,
+   "debtToEquity": 51.538,
+   "forwardPE": 23.594378,
+   "earnings_date": "2027-02-18"
+  },
+  "SU.PA": {
+   "returnOnEquity": 0.18620001,
+   "profitMargins": 0.11270001,
+   "debtToEquity": 84.124,
+   "forwardPE": 18.5219,
+   "earnings_date": "2027-02-18"
+  },
+  "SAF.PA": {
+   "returnOnEquity": 0.2749,
+   "profitMargins": 0.11564,
+   "debtToEquity": 33.745,
+   "forwardPE": 25.070099,
+   "earnings_date": "2027-02-09"
+  },
+  "RHM.DE": {
+   "returnOnEquity": 0.26709,
+   "profitMargins": 0.07018,
+   "debtToEquity": 57.465,
+   "forwardPE": 16.78246,
+   "earnings_date": "2027-03-10"
+  },
+  "DG.PA": {
+   "returnOnEquity": 0.16318001,
+   "profitMargins": 0.06713,
+   "debtToEquity": 120.742,
+   "forwardPE": 12.161,
+   "earnings_date": "2027-02-05"
+  },
+  "ALV.DE": {
+   "returnOnEquity": 0.19393998,
+   "profitMargins": 0.098120004,
+   "debtToEquity": null,
+   "forwardPE": 13.95982,
+   "earnings_date": "2027-02-24"
+  },
+  "MUV2.DE": {
+   "returnOnEquity": 0.20106001,
+   "profitMargins": 0.10441,
+   "debtToEquity": 22.366,
+   "forwardPE": 11.289154,
+   "earnings_date": "2027-02-25"
+  },
+  "CS.PA": {
+   "returnOnEquity": 0.14881,
+   "profitMargins": 0.10379,
+   "debtToEquity": 119.437,
+   "forwardPE": 10.389963,
+   "earnings_date": "2027-02-25"
+  },
+  "BNP.PA": {
+   "returnOnEquity": 0.109139994,
+   "profitMargins": 0.26556,
+   "debtToEquity": null,
+   "forwardPE": 7.1968884,
+   "earnings_date": "2027-02-02"
+  },
+  "SAN.MC": {
+   "returnOnEquity": 0.13063,
+   "profitMargins": 0.32578,
+   "debtToEquity": null,
+   "forwardPE": 8.651269,
+   "earnings_date": "2027-02-03"
+  },
+  "BBVA.MC": {
+   "returnOnEquity": 0.19838,
+   "profitMargins": 0.32616,
+   "debtToEquity": null,
+   "forwardPE": 9.356049,
+   "earnings_date": "2027-02-04"
+  },
+  "INGA.AS": {
+   "returnOnEquity": 0.17757,
+   "profitMargins": 0.34398997,
+   "debtToEquity": null,
+   "forwardPE": 9.276761,
+   "earnings_date": "2027-01-28"
+  },
+  "UCG.MI": {
+   "returnOnEquity": 0.16136,
+   "profitMargins": 0.45068002,
+   "debtToEquity": null,
+   "forwardPE": 8.875847,
+   "earnings_date": "2027-02-09"
+  },
+  "ISP.MI": {
+   "returnOnEquity": 0.14694001,
+   "profitMargins": 0.37522,
+   "debtToEquity": null,
+   "forwardPE": 8.800025,
+   "earnings_date": "2027-02-02"
+  },
+  "DB1.DE": {
+   "returnOnEquity": 0.20336,
+   "profitMargins": 0.27392998,
+   "debtToEquity": 72.225,
+   "forwardPE": 22.794176,
+   "earnings_date": "2027-02-10"
+  },
+  "SAN.PA": {
+   "returnOnEquity": 0.057150003,
+   "profitMargins": 0.081949994,
+   "debtToEquity": 27.095,
+   "forwardPE": 10.773728,
+   "earnings_date": "2027-01-28"
+  },
+  "EL.PA": {
+   "returnOnEquity": 0.06723,
+   "profitMargins": 0.085159995,
+   "debtToEquity": 38.359,
+   "forwardPE": 21.370821,
+   "earnings_date": "2027-02-11"
+  },
+  "TTE.PA": {
+   "returnOnEquity": 0.17828,
+   "profitMargins": 0.10456,
+   "debtToEquity": 46.122,
+   "forwardPE": 7.812362,
+   "earnings_date": "2027-02-10"
+  },
+  "ENI.MI": {
+   "returnOnEquity": 0.1314,
+   "profitMargins": 0.079,
+   "debtToEquity": 69.219,
+   "forwardPE": 8.681143,
+   "earnings_date": "2027-02-25"
+  },
+  "IBE.MC": {
+   "returnOnEquity": 0.09493,
+   "profitMargins": 0.14744,
+   "debtToEquity": 101.846,
+   "forwardPE": 21.199986,
+   "earnings_date": "2027-02-24"
+  },
+  "ENEL.MI": {
+   "returnOnEquity": 0.12385,
+   "profitMargins": 0.054569997,
+   "debtToEquity": 153.812,
+   "forwardPE": 12.9183,
+   "earnings_date": "2027-03-18"
+  },
+  "AI.PA": {
+   "returnOnEquity": 0.13967,
+   "profitMargins": 0.13087,
+   "debtToEquity": 63.307,
+   "forwardPE": 27.09637,
+   "earnings_date": "2027-02-19"
+  },
+  "BAS.DE": {
+   "returnOnEquity": 0.060939997,
+   "profitMargins": 0.090959996,
+   "debtToEquity": 59.925,
+   "forwardPE": 16.191622,
+   "earnings_date": "2027-02-26"
+  },
+  "DTE.DE": {
+   "returnOnEquity": 0.15404001,
+   "profitMargins": 0.073189996,
+   "debtToEquity": 160.346,
+   "forwardPE": 10.725126,
+   "earnings_date": "2027-02-25"
+  },
+  "BMW.DE": {
+   "returnOnEquity": 0.06252,
+   "profitMargins": 0.048270002,
+   "debtToEquity": 120.725,
+   "forwardPE": 7.068584,
+   "earnings_date": "2027-03-11"
+  },
+  "ABI.BR": {
+   "returnOnEquity": null,
+   "profitMargins": 0.15422,
+   "debtToEquity": 71.88,
+   "forwardPE": 16.822119,
+   "earnings_date": "2027-02-18"
+  },
+  "AAPL": {
+   "returnOnEquity": 1.42257,
+   "profitMargins": 0.27604,
+   "debtToEquity": 84.286,
+   "forwardPE": 33.193886,
+   "earnings_date": "2027-01-28"
+  },
+  "MSFT": {
+   "returnOnEquity": 0.34221,
+   "profitMargins": 0.41169998,
+   "debtToEquity": 28.465,
+   "forwardPE": 19.669132,
+   "earnings_date": "2027-01-27"
+  },
+  "NVDA": {
+   "returnOnEquity": 1.17364,
+   "profitMargins": 0.62535,
+   "debtToEquity": 14.306,
+   "forwardPE": 9.136853,
+   "earnings_date": "2027-02-24"
+  },
+  "AVGO": {
+   "returnOnEquity": 0.44245,
+   "profitMargins": 0.42944,
+   "debtToEquity": 59.604,
+   "forwardPE": 17.629642,
+   "earnings_date": "2026-12-09"
+  },
+  "AMD": {
+   "returnOnEquity": 0.1196,
+   "profitMargins": 0.16769,
+   "debtToEquity": 13.469,
+   "forwardPE": 25.95212,
+   "earnings_date": "2027-02-02"
+  },
+  "ORCL": {
+   "returnOnEquity": 0.41192,
+   "profitMargins": 0.2636,
+   "debtToEquity": 251.716,
+   "forwardPE": 9.692724,
+   "earnings_date": "2026-12-14"
+  },
+  "CRM": {
+   "returnOnEquity": 0.19381,
+   "profitMargins": 0.2199,
+   "debtToEquity": 110.417,
+   "forwardPE": 11.998744,
+   "earnings_date": "2026-12-02"
+  },
+  "ADBE": {
+   "returnOnEquity": 0.61902,
+   "profitMargins": 0.28048,
+   "debtToEquity": 57.693,
+   "forwardPE": 8.1296215,
+   "earnings_date": "2026-12-09"
+  },
+  "CSCO": {
+   "returnOnEquity": 0.3038,
+   "profitMargins": 0.22341,
+   "debtToEquity": 60.965,
+   "forwardPE": 16.74798,
+   "earnings_date": "2027-02-10"
+  },
+  "QCOM": {
+   "returnOnEquity": 0.52814996,
+   "profitMargins": 0.31605,
+   "debtToEquity": 52.604,
+   "forwardPE": 13.676253,
+   "earnings_date": "2027-02-03"
+  },
+  "TXN": {
+   "returnOnEquity": 0.39723998,
+   "profitMargins": 0.34252998,
+   "debtToEquity": 70.654,
+   "forwardPE": 24.220064,
+   "earnings_date": "2027-01-26"
+  },
+  "INTU": {
+   "returnOnEquity": 0.25641,
+   "profitMargins": 0.21969,
+   "debtToEquity": 42.287,
+   "forwardPE": 10.676273,
+   "earnings_date": "2027-02-25"
+  },
+  "GOOGL": {
+   "returnOnEquity": 0.44286,
+   "profitMargins": 0.50031,
+   "debtToEquity": 22.187,
+   "forwardPE": 19.064049,
+   "earnings_date": "2027-02-03"
+  },
+  "META": {
+   "returnOnEquity": 0.32264,
+   "profitMargins": 0.31145,
+   "debtToEquity": 42.161,
+   "forwardPE": 18.175947,
+   "earnings_date": "2027-01-27"
+  },
+  "NFLX": {
+   "returnOnEquity": 0.53463,
+   "profitMargins": 0.29691,
+   "debtToEquity": 59.857,
+   "forwardPE": 15.973126,
+   "earnings_date": "2027-01-19"
+  },
+  "AMZN": {
+   "returnOnEquity": 0.27416,
+   "profitMargins": 0.16900998,
+   "debtToEquity": 49.681,
+   "forwardPE": 24.02234,
+   "earnings_date": "2027-02-04"
+  },
+  "TSLA": {
+   "returnOnEquity": 0.03844,
+   "profitMargins": 0.031070001,
+   "debtToEquity": 18.295,
+   "forwardPE": 196.64046,
+   "earnings_date": "2027-01-27"
+  },
+  "HD": {
+   "returnOnEquity": 0.94803,
+   "profitMargins": 0.08375,
+   "debtToEquity": 341.739,
+   "forwardPE": 22.728561,
+   "earnings_date": "2027-02-23"
+  },
+  "MCD": {
+   "returnOnEquity": null,
+   "profitMargins": 0.32377,
+   "debtToEquity": null,
+   "forwardPE": 20.424158,
+   "earnings_date": "2027-02-11"
+  },
+  "COST": {
+   "returnOnEquity": 0.28402,
+   "profitMargins": 0.03043,
+   "debtToEquity": 28.436,
+   "forwardPE": 43.507187,
+   "earnings_date": "2026-12-10"
+  },
+  "WMT": {
+   "returnOnEquity": 0.20552999,
+   "profitMargins": 0.02802,
+   "debtToEquity": 77.307,
+   "forwardPE": 39.228077,
+   "earnings_date": "2027-02-18"
+  },
+  "PG": {
+   "returnOnEquity": 0.29609,
+   "profitMargins": 0.18229,
+   "debtToEquity": 70.343,
+   "forwardPE": 23.460001,
+   "earnings_date": "2027-01-22"
+  },
+  "KO": {
+   "returnOnEquity": 0.40592998,
+   "profitMargins": 0.28654,
+   "debtToEquity": 107.449,
+   "forwardPE": 26.765602,
+   "earnings_date": "2027-02-09"
+  },
+  "PEP": {
+   "returnOnEquity": 0.52187,
+   "profitMargins": 0.11091,
+   "debtToEquity": 230.716,
+   "forwardPE": 16.450117,
+   "earnings_date": "2027-02-02"
+  },
+  "JPM": {
+   "returnOnEquity": 0.18013,
+   "profitMargins": 0.34592,
+   "debtToEquity": null,
+   "forwardPE": 12.659475,
+   "earnings_date": "2027-01-14"
+  },
+  "BAC": {
+   "returnOnEquity": 0.1073,
+   "profitMargins": 0.28064,
+   "debtToEquity": null,
+   "forwardPE": 9.366912,
+   "earnings_date": "2027-01-15"
+  },
+  "V": {
+   "returnOnEquity": 0.63507,
+   "profitMargins": 0.51203996,
+   "debtToEquity": 63.568,
+   "forwardPE": 25.268372,
+   "earnings_date": "2027-01-26"
+  },
+  "MA": {
+   "returnOnEquity": 2.31366,
+   "profitMargins": 0.46732,
+   "debtToEquity": 355.163,
+   "forwardPE": 29.022558,
+   "earnings_date": "2027-01-28"
+  },
+  "BRK-B": {
+   "returnOnEquity": 0.10574,
+   "profitMargins": 0.19497,
+   "debtToEquity": 17.127,
+   "forwardPE": 25.243004,
+   "earnings_date": "2027-03-01"
+  },
+  "LLY": {
+   "returnOnEquity": 0.86024004,
+   "profitMargins": 0.31898,
+   "debtToEquity": 122.925,
+   "forwardPE": 27.615839,
+   "earnings_date": "2027-02-03"
+  },
+  "UNH": {
+   "returnOnEquity": 0.15773,
+   "profitMargins": 0.03529,
+   "debtToEquity": 70.426,
+   "forwardPE": 15.308823,
+   "earnings_date": "2027-01-12"
+  },
+  "JNJ": {
+   "returnOnEquity": 0.20018,
+   "profitMargins": 0.16203,
+   "debtToEquity": 54.767,
+   "forwardPE": 23.132708,
+   "earnings_date": "2027-01-26"
+  },
+  "ABBV": {
+   "returnOnEquity": null,
+   "profitMargins": 0.15666,
+   "debtToEquity": null,
+   "forwardPE": 17.647331,
+   "earnings_date": "2027-02-03"
+  },
+  "MRK": {
+   "returnOnEquity": 0.05057,
+   "profitMargins": 0.03641,
+   "debtToEquity": 119.928,
+   "forwardPE": 15.919742,
+   "earnings_date": "2027-02-02"
+  },
+  "TMO": {
+   "returnOnEquity": 0.13379,
+   "profitMargins": 0.14935,
+   "debtToEquity": 75.362,
+   "forwardPE": 25.28208,
+   "earnings_date": "2027-01-28"
+  },
+  "ABT": {
+   "returnOnEquity": 0.09137999,
+   "profitMargins": 0.09747,
+   "debtToEquity": 60.899,
+   "forwardPE": 17.887796,
+   "earnings_date": "2027-01-28"
+  },
+  "XOM": {
+   "returnOnEquity": 0.15528,
+   "profitMargins": 0.10463,
+   "debtToEquity": 12.568,
+   "forwardPE": 13.060222,
+   "earnings_date": "2027-01-29"
+  },
+  "CVX": {
+   "returnOnEquity": 0.13853,
+   "profitMargins": 0.11923,
+   "debtToEquity": 16.769,
+   "forwardPE": 13.091848,
+   "earnings_date": "2027-01-29"
+  },
+  "LIN": {
+   "returnOnEquity": 0.17723,
+   "profitMargins": 0.19336,
+   "debtToEquity": 65.135,
+   "forwardPE": 26.734312,
+   "earnings_date": "2027-02-04"
+  },
+  "GE": {
+   "returnOnEquity": 0.50165004,
+   "profitMargins": 0.17313999,
+   "debtToEquity": 115.989,
+   "forwardPE": 36.352146,
+   "earnings_date": "2027-01-21"
+  },
+  "CAT": {
+   "returnOnEquity": 0.56135,
+   "profitMargins": 0.15212,
+   "debtToEquity": 210.413,
+   "forwardPE": 18.226046,
+   "earnings_date": "2027-02-02"
+  },
+  "ACN": {
+   "returnOnEquity": 0.26025,
+   "profitMargins": 0.11279,
+   "debtToEquity": 40.283,
+   "forwardPE": 14.827789,
+   "earnings_date": "2026-12-17"
+  }
+ }
+}
