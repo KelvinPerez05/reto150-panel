@@ -50,7 +50,10 @@ def mensaje(antes, ahora):
 
 
 def main():
-    texto = mensaje(leer("HEAD~1"), leer("HEAD"))
+    prueba = os.environ.get("PRUEBA") == "workflow_dispatch"
+    texto = mensaje({} if prueba else leer("HEAD~1"), leer("HEAD"))
+    if prueba and texto:
+        texto = "🧪 Prueba del aviso\n" + texto
     if not texto:
         print("Sin días nuevos: no se avisa.")
         return
