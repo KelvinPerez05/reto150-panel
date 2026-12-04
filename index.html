@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Reto 150 · Bots cripto + bot de inversión</title>
+<title>Reto 150 · Bots cripto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +15,7 @@
    TYPE Manrope 800 + Manrope
    LAYOUT tarjetas A y B, operaciones en curso, curva, desglose, historial, operaciones, actividad */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6672,#8f9bab);
-  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#c2560c,#f0883e);--D:light-dark(#0f8a78,#2bb5a0);--E:light-dark(#b0287a,#e86fb3);
+  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#c2560c,#f0883e);--D:light-dark(#0f8a78,#2bb5a0);
   --up:light-dark(#11804a,#3ccf86);--dn:light-dark(#c8102e,#ff6b7a);--meta:#f2c230}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -68,14 +68,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pos{color:var(--up);font-weight:700}.neg{color:var(--dn);font-weight:700}
 .tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;background:var(--panel)}
-.tA{color:var(--A)}.tB{color:var(--B)}.tC{color:var(--C)}.tD{color:var(--D)}.tE{color:var(--E)}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
-.chip.p{color:var(--up)}.chip.m{color:var(--dn)}.chip.z{color:var(--mute)}
-.reg{font-size:26px;font-weight:800;letter-spacing:-.01em;text-transform:capitalize}
-.sig{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-td.mot{white-space:normal;min-width:16em;max-width:34em;color:var(--mute);font-size:13px;line-height:1.35}
-.wbar{display:inline-block;width:70px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:8px}.wbar i{display:block;height:100%;background:var(--E)}
-.inv h3{font-size:16px;margin:22px 0 8px;font-weight:800}
+.tA{color:var(--A)}.tB{color:var(--B)}.tC{color:var(--C)}.tD{color:var(--D)}
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:10px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{font:600 15px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
@@ -100,7 +93,7 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="tabs" aria-label="Paneles"><div class="wrap"><a href="index.html" aria-current="page">Cripto + inversión</a><a href="lucid.html">Reto Lucid MNQ</a></div></nav>
+<nav class="tabs" aria-label="Paneles"><div class="wrap"><a href="index.html" aria-current="page">Bots cripto</a><a href="lucid.html">Reto Lucid MNQ</a></div></nav>
 <section class="band"><div class="wrap">
   <h1 id="titulo">Los bots en camino de 150 a 1.000 $</h1>
   <div class="sub" id="sync">Cargando datos…</div>
@@ -112,28 +105,6 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
   <h2>Operaciones en curso</h2>
   <div class="g2" id="live"></div>
   <p class="note" id="pxNote"></p>
-</div></section>
-
-<section class="band inv" id="inv" style="background:var(--panel)"><div class="wrap">
-  <h2><span class="tE">Bot de inversión</span> · ETFs y acciones a medio plazo</h2>
-  <div class="sub" id="invSync">Cargando datos del bot de inversión…</div>
-  <div class="sub">Lee el mercado cada día laborable, puntúa ~90 ETFs y acciones de Europa y EE. UU. y rebalancea una vez al mes (o antes si el mercado empeora). Cada operación lleva su motivo.</div>
-  <div class="g2" style="margin-top:16px">
-    <article class="bot" style="--c:var(--E);background:var(--bg)" id="invCard"></article>
-    <article class="bot" style="--c:var(--E);background:var(--bg)" id="invReg"></article>
-  </div>
-  <h3>Evolución del valor</h3>
-  <div class="legend" id="invLey"></div>
-  <div class="fig" style="min-height:260px;background:var(--bg)"><svg id="invEq" aria-label="Valor de la cartera del bot de inversión"></svg><div class="empty" id="invEqEmpty">La curva aparece tras el primer día.</div></div>
-  <h3>Cartera ahora</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Valor</th><th>Tipo</th><th>Peso</th><th class="n">Importe €</th><th class="n">Resultado €</th><th>Por qué está</th></tr></thead><tbody id="invPos"></tbody></table></div>
-  <p class="note" id="invPosEmpty"></p>
-  <h3>Lo mejor puntuado hoy</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th class="n">Puesto</th><th>Valor</th><th>Sector</th><th class="n">Nota</th><th class="n">Mom. 12 m</th><th class="n">Mom. 6 m</th><th class="n">Volatilidad</th></tr></thead><tbody id="invTop"></tbody></table></div>
-  <h3>Operaciones</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Operación</th><th>Valor</th><th class="n">Importe €</th><th class="n">Resultado €</th><th>Motivo</th></tr></thead><tbody id="invOps"></tbody></table></div>
-  <p class="note" id="invOpsEmpty"></p>
-  <div class="seg" style="margin-top:10px"><button type="button" id="invMas" hidden>Ver todas</button></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -324,81 +295,6 @@ async function precios(){ // precio en directo desde Kraken, si el navegador lo 
   }catch(e){$('pxNote').textContent='Precio: último leído por el bot (cada minuto, con el retraso de la última subida).';}
 }
 cargar().then(precios);setInterval(cargar,60000);setInterval(precios,10000);
-}
-</script>
-<script>
-{
-// Bot de inversión: sus datos viven en la rama "datos-inversion" (los sube GitHub Actions)
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=(v,d=2)=>v!==null&&v!==''&&Number.isFinite(+v)?(+v).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const sg=(v,d=2)=>v!==null&&Number.isFinite(+v)?(+v>0?'+':'')+nf(v,d):'—';
-const pc=(v,d=0)=>v!==null&&Number.isFinite(+v)?sg(v*100,d)+' %':'—';
-const cl=v=>v>0?'pos':v<0?'neg':'';
-const owner=location.hostname.split('.')[0], repo=location.pathname.split('/').filter(Boolean)[0]||'';
-const URL_INV=new URLSearchParams(location.search).get('inversion')||`https://raw.githubusercontent.com/${owner}/${repo}/datos-inversion/inversion.json`;
-const MODO={dry_run:'simulación',demo:'cuenta demo',live:'dinero real'};
-const REG={alcista:'var(--up)',neutral:'var(--meta)',riesgo:'var(--dn)'};
-let I=null, todas=false;
-
-function card(){const c=I.cartera,ap=c.aportado??c.inicial,res=c.valor-ap,n=c.posiciones.length;
-  $('invCard').innerHTML=`<div class="t"><b>Cartera</b><span>${esc(I.simulacion?'simulación propia (paper)':MODO[I.modo]||I.modo)}</span></div>
-    <div class="bal">${nf(c.valor)} €</div><div class="chg ${cl(res)}">${sg(res)} € · ${pc(ap?res/ap:0,1)} sobre ${nf(ap,0)} € aportados</div>
-    <div class="need">${nf(c.inicial,0)} € iniciales${c.aportacion_mensual?` + ${nf(c.aportacion_mensual,0)} € cada mes`:''}</div>
-    ${I.detenido?'<div class="need warn">Bot detenido por caída máxima: revisar antes de reactivarlo.</div>':''}
-    <div class="mini"><div><b>${n}</b><span>posiciones</span></div><div><b>${nf(c.liquidez)} €</b><span>liquidez</span></div>
-    <div><b>${esc(I.ultimo_rebalanceo||'—')}</b><span>último rebalanceo</span></div><div><b>${I.excluidos}</b><span>descartados hoy</span></div></div>`;}
-
-function regimen(){const r=I.regimen,s=r.senales||{},col=REG[r.nombre]||'var(--mute)';
-  const chip=(v,txt)=>`<span class="chip ${v>0?'p':v<0?'m':'z'}">${v>0?'+':v<0?'−':'='} ${txt}</span>`;
-  $('invReg').innerHTML=`<div class="t"><b>Lectura del mercado</b><span>puntuación ${sg(s.score,0)}</span></div>
-    <div class="reg" style="color:${col};margin-top:8px">${esc(r.nombre)}</div>
-    <div class="need">${nf(r.exposicion*100,0)} % en bolsa · el resto en bonos o monetario</div>
-    <div class="prog"><i style="width:${r.exposicion*100}%;background:${col}"></i></div>
-    <div class="sig">${chip(s.trend,'tendencia MSCI World')}${chip(s.breadth_sig,`amplitud ${s.breadth!=null?nf(s.breadth*100,0)+' %':'—'}`)}
-      ${chip(s.vix_sig,`VIX ${nf(s.vix,1)}`)}${chip(s.mom_sig,`momentum 6 m ${pc(s.mom6,1)}`)}</div>
-    ${I.rebalanceo_hoy?`<p class="note" style="margin:12px 0 0">Hoy ha rebalanceado: ${esc(I.rebalanceo_hoy)}.</p>`:''}`;}
-
-function tablas(){
-  const P=I.cartera.posiciones;$('invPosEmpty').textContent=P.length?'':'Todo en liquidez ahora mismo.';
-  $('invPos').innerHTML=P.map(p=>`<tr><td><b>${esc(p.nombre)}</b></td><td>${p.tipo==='etf'?'ETF':'Acción'} · ${esc(p.sector)}${p.divisa==='USD'?' · USD':''}</td>
-    <td><span class="wbar"><i style="width:${Math.min(100,p.peso*100)}%"></i></span>${nf(p.peso*100,1)} %</td><td class="n">${nf(p.valor)}</td>
-    <td class="n ${cl(p.pnl)}">${sg(p.pnl)}</td><td class="mot">${esc(p.motivo)}</td></tr>`).join('');
-  $('invTop').innerHTML=(I.top||[]).map(t=>`<tr><td class="n">${t.puesto}</td><td><b>${esc(t.nombre)}</b>${I.cartera.posiciones.some(p=>p.id===t.id)?' <span class="tag tE">en cartera</span>':''}</td>
-    <td>${esc(t.sector)}</td><td class="n">${nf(t.nota)}</td><td class="n ${cl(t.mom12)}">${pc(t.mom12)}</td><td class="n ${cl(t.mom6)}">${pc(t.mom6)}</td><td class="n">${nf(t.vol*100,0)} %</td></tr>`).join('');
-  const T=I.operaciones||[],O=todas?T:T.slice(0,12);$('invOpsEmpty').textContent=T.length?'':'Aún no hay operaciones.';
-  $('invMas').hidden=T.length<=12;$('invMas').textContent=todas?'Ver solo las últimas':`Ver todas (${T.length})`;
-  $('invOps').innerHTML=O.map(o=>`<tr><td>${esc(new Date(o.fecha).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'2-digit'}))}</td>
-    <td class="${o.lado==='BUY'?'pos':'neg'}">${o.lado==='BUY'?'compra':'venta'}${o.estado==='dry_run'?' <span class="note">(simulada)</span>':o.estado==='error'?' <span class="warn">(error)</span>':''}</td>
-    <td><b>${esc(o.nombre)}</b></td><td class="n">${nf(o.importe)}</td><td class="n ${cl(o.pnl)}">${o.lado==='SELL'?sg(o.pnl):''}</td><td class="mot">${esc(o.motivo)}</td></tr>`).join('');}
-
-const eq=$('invEq');
-function curva(){
-  const h=(I?.historial||[]).map(([d,v,a])=>({t:+new Date(d+'T12:00:00'),v:+v,a:a==null?NaN:+a}));
-  $('invEqEmpty').style.display=h.length>1?'none':'grid';const W=eq.clientWidth,H=eq.clientHeight;if(h.length<2||!W){eq.innerHTML='';$('invLey').innerHTML='';return;}
-  const hasA=h.some(p=>Number.isFinite(p.a)),small=W<520,L=small?48:62,Rm=small?16:30,T=18,B=28,t0=h[0].t,t1=h.at(-1).t;
-  const vals=h.flatMap(p=>Number.isFinite(p.a)?[p.v,p.a]:[p.v]);let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max((hi-lo)*.1,hi*.01);lo-=pad;hi+=pad;
-  const X=t=>L+(W-L-Rm)*(t-t0)/(t1-t0||1),Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
-  let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${nf(v,0)}</text>`;}
-  const nt=small?2:4;for(let k=0;k<=nt;k++){const t=t0+(t1-t0)*k/nt;s+=`<text x="${X(t)}" y="${H-8}" text-anchor="${k===0?'start':k===nt?'end':'middle'}">${new Date(t).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'})}</text>`;}
-  if(hasA){const a=h.filter(p=>Number.isFinite(p.a));let d='';a.forEach((p,k)=>{d+=k?`H${X(p.t).toFixed(1)}V${Y(p.a).toFixed(1)}`:`M${X(p.t).toFixed(1)},${Y(p.a).toFixed(1)}`;});
-    s+=`<path d="${d}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>`;}
-  s+=`<path d="${h.map((p,k)=>`${k?'L':'M'}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}" fill="none" stroke="var(--E)" stroke-width="3" stroke-linejoin="round"/>`;
-  const l=h.at(-1);s+=`<circle cx="${X(l.t)}" cy="${Y(l.v)}" r="4.5" fill="var(--E)"><title>${esc(nf(l.v))} €</title></circle>`;
-  eq.innerHTML=s;
-  $('invLey').innerHTML='<span style="color:var(--E)">Valor de la cartera</span>'+(hasA?'<span style="color:var(--mute)">Dinero aportado (si la línea rosa va por encima, el bot está ganando)</span>':'');}
-new ResizeObserver(curva).observe(eq);
-
-async function cargarInv(){
-  try{const r=await fetch(URL_INV+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);I=await r.json();
-    const hace=(Date.now()-new Date(I.generado))/36e5;
-    $('invSync').innerHTML=`Última pasada: ${esc(new Date(I.generado).toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))} · ${esc(I.simulacion?'simulación propia':MODO[I.modo]||I.modo)}`
-      +(hace>80?' · <span class="warn">lleva más de 3 días sin ejecutarse: revisa GitHub Actions</span>':'');
-    card();regimen();tablas();curva();
-  }catch(e){$('invSync').textContent='El bot de inversión todavía no ha publicado datos (aparecerán tras su primera ejecución en GitHub Actions).';}
-}
-$('invMas').addEventListener('click',()=>{todas=!todas;tablas();});
-cargarInv();setInterval(cargarInv,300000);
 }
 </script>
 </body>
