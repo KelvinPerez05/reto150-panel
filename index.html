@@ -15,7 +15,7 @@
    TYPE Manrope 800 + Manrope
    LAYOUT tarjetas A y B, operaciones en curso, curva, desglose, historial, operaciones, actividad */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6672,#8f9bab);
-  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#c2560c,#f0883e);--D:light-dark(#0f8a78,#2bb5a0);--E:light-dark(#c22d78,#e0559b);
+  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#c2560c,#f0883e);--D:light-dark(#0f8a78,#2bb5a0);--E:light-dark(#c22d78,#e0559b);--F:light-dark(#8a6a00,#d4a72c);
   --up:light-dark(#11804a,#3ccf86);--dn:light-dark(#c8102e,#ff6b7a);--meta:#f2c230}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -68,7 +68,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pos{color:var(--up);font-weight:700}.neg{color:var(--dn);font-weight:700}
 .tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;background:var(--panel)}
-.tA{color:var(--A)}.tB{color:var(--B)}.tC{color:var(--C)}.tD{color:var(--D)}.tE{color:var(--E)}
+.tA{color:var(--A)}.tB{color:var(--B)}.tC{color:var(--C)}.tD{color:var(--D)}.tE{color:var(--E)}.tF{color:var(--F)}
 .top{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:10px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{font:600 15px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
@@ -97,7 +97,7 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 <section class="band"><div class="wrap">
   <h1 id="titulo">Los bots en camino de 150 a 1.000 $</h1>
   <div class="sub" id="sync">Cargando datos…</div>
-  <div class="sub">Laboratorio de diciembre en paper · riesgo 5 % por operación · A y B: misma entrada, distinta salida · C: como A pero con filtro de entrada más exigente (2,5 × ATR) · D: entrada de C, sin TP, deja correr las ganadoras · E: como D pero solo en memes (DOGE, PEPE, WIF)</div>
+  <div class="sub">Laboratorio de diciembre en paper · riesgo 5 % por operación · A y B: misma entrada, distinta salida · C: como A pero con filtro de entrada más exigente (2,5 × ATR) · D: entrada de C, sin TP, deja correr las ganadoras · E: como D pero solo en memes (DOGE, PEPE, WIF) · F: como D en ETH y DOGE, filtro 2,25 × ATR, sin abrir de 16 a 24 UTC</div>
   <div class="g2" id="bots" style="margin-top:18px"></div>
 </div></section>
 
@@ -130,7 +130,7 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="top"><h2 style="margin:0">Operaciones</h2>
-    <div class="seg" id="filtro" role="group" aria-label="Filtrar por bot"><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="A" aria-pressed="false">Bot A</button><button type="button" data-v="B" aria-pressed="false">Bot B</button><button type="button" data-v="C" aria-pressed="false">Bot C</button><button type="button" data-v="D" aria-pressed="false">Bot D</button><button type="button" data-v="E" aria-pressed="false">Bot E</button></div></div>
+    <div class="seg" id="filtro" role="group" aria-label="Filtrar por bot"><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="A" aria-pressed="false">Bot A</button><button type="button" data-v="B" aria-pressed="false">Bot B</button><button type="button" data-v="C" aria-pressed="false">Bot C</button><button type="button" data-v="D" aria-pressed="false">Bot D</button><button type="button" data-v="E" aria-pressed="false">Bot E</button><button type="button" data-v="F" aria-pressed="false">Bot F</button></div></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Cierre</th><th>Bot</th><th>Activo</th><th>Dir.</th><th class="n">Entrada</th><th class="n">SL</th><th class="n">TP / parcial</th><th class="n">Salida</th><th>Resultado</th><th class="n">P&amp;L $</th><th class="n">R</th><th class="n">Duración</th><th class="n">Máx. a favor</th></tr></thead><tbody id="ops"></tbody></table></div>
   <p class="note" id="opsEmpty"></p>
 </div></section>
@@ -262,7 +262,7 @@ function renderOps(){
 function renderAct(){
   const out=[];
   for(const v of BOTS())for(const l of D?.bots?.[v]?.log||[]){const m=l.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}):\d{2}\s+(.*)$/);if(!m)continue;const t=m[3];let x,txt=null;
-    if((x=t.match(/^ORDEN (\w+) (LARGO|CORTO) limitada ([\d.]+) SL ([\d.]+) TP ([\d.]+)/)))txt=`Orden ${x[2].toLowerCase()} en <b>${x[1]}</b> a ${np(x[3])} · SL ${np(x[4])} · ${v==='B'?'parcial':(v==='D'||v==='E')?'stop a entrada en':'TP'} ${np(x[5])}`;
+    if((x=t.match(/^ORDEN (\w+) (LARGO|CORTO) limitada ([\d.]+) SL ([\d.]+) TP ([\d.]+)/)))txt=`Orden ${x[2].toLowerCase()} en <b>${x[1]}</b> a ${np(x[3])} · SL ${np(x[4])} · ${v==='B'?'parcial':(v==='D'||v==='E'||v==='F')?'stop a entrada en':'TP'} ${np(x[5])}`;
     else if((x=t.match(/^ENTRADA llenada (\w+) (LARGO|CORTO) a ([\d.]+)/)))txt=`Entra en <b>${x[1]}</b> ${x[2].toLowerCase()} a ${np(x[3])}`;
     else if((x=t.match(/^PARCIAL (\w+) en ([\d.]+): ([+-][\d.]+)/)))txt=`Cierra la mitad de <b>${x[1]}</b> en ${np(x[2])} (<span class="pos">${sg(x[3])} $</span>)`;
     else if((x=t.match(/^Trailing (\w+): stop ([\d.]+) -> ([\d.]+)/)))txt=`Mueve el stop de <b>${x[1]}</b> a ${np(x[3])}`;
