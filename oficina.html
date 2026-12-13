@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reto 150 · Oficina de bots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* Oficina pixel-art: cada bot del laboratorio es un robot en su escritorio.
+   Arte original dibujado a mano en un lienzo de 400 × 300 píxeles y ampliado sin suavizar. */
+:root{color-scheme:dark;--bg:#07070f;--ink:#e8ecf1;--mute:#8f9bab;--line:#20222f;--panel:#10111b;--up:#3ccf86;--dn:#ff6b7a;
+  --A:#5b95f7;--B:#ad82f6;--C:#f0883e;--D:#2bb5a0;--E:#e0559b;--F:#d4a72c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,14px)}
+.tabs .wrap{display:flex;gap:18px;overflow-x:auto;max-width:1240px;margin:0 auto}
+.tabs a{font:700 15px Manrope,sans-serif;color:var(--mute);text-decoration:none;padding:14px 2px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,32px) max(3vw,10px)}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.sala{position:relative;border-radius:14px;overflow:hidden;border:1px solid #2a2350;box-shadow:0 0 0 1px #000,0 0 40px #8b5cf622}
+.sala canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.px{position:absolute;transform:translate(-50%,-50%);font-family:"Press Start 2P",monospace;font-size:clamp(5px,1vw,10px);line-height:1;white-space:nowrap;pointer-events:none;text-shadow:0 1px 0 #000}
+.tag{padding:.45em .55em;border-radius:2px;background:#0b0a18;border:1px solid currentColor}
+.mon{font-size:clamp(4px,.75vw,7px);color:#cfe3ff;opacity:.9}
+.estado{font-size:clamp(4px,.8vw,8px);color:#7df9ff;letter-spacing:.05em}
+.zz{color:#9aa4c7;font-size:clamp(5px,1vw,9px)}
+.dir{font-size:clamp(4px,.8vw,8px);padding:.4em .5em;border-radius:2px;background:#0b0a18}
+.hit{position:absolute;background:none;border:0;padding:0;cursor:pointer;border-radius:6px}
+.hit:hover,.hit:focus-visible,.hit[aria-expanded=true]{outline:2px solid color-mix(in srgb,var(--c) 70%,transparent);outline-offset:-2px;background:color-mix(in srgb,var(--c) 8%,transparent)}
+.ficha{position:absolute;z-index:3;width:min(300px,86%);background:#0c0b17f2;border:1px solid var(--c);border-radius:10px;padding:14px 16px;box-shadow:0 10px 30px #000a;font-size:14px}
+.ficha[hidden]{display:none}
+.escena{position:relative}
+@media(max-width:700px){.ficha{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto;margin-top:10px}}
+.ficha h2{margin:0;font-size:18px;font-weight:800;color:var(--c);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ficha h2 small{font-size:12px;color:var(--mute);font-weight:600}
+.ficha .d{color:var(--mute);font-size:12.5px;margin:2px 0 10px;line-height:1.35}
+.ficha .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ficha .g div{background:#ffffff08;border-radius:6px;padding:6px 8px}
+.ficha .g b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}.ficha .g span{font-size:11px;color:var(--mute)}
+.ficha .e{margin-top:10px;font-size:13px}
+.ficha .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer;line-height:1}
+.pos{color:var(--up)}.neg{color:var(--dn)}
+.nota{color:var(--mute);font-size:13px;margin-top:12px}
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="Paneles"><div class="wrap"><a href="index.html">Bots cripto</a><a href="oficina.html" aria-current="page">Oficina</a><a href="lucid.html">Reto Lucid MNQ</a></div></nav>
+<main>
+  <h1>La oficina de los bots</h1>
+  <div class="sub" id="sync">Cargando datos…</div>
+  <div class="escena"><div class="sala" id="sala"><canvas id="cv" width="400" height="300" aria-label="Oficina pixel-art con un robot por bot"></canvas></div><div class="ficha" id="ficha" hidden></div></div>
+  <p class="nota">Pasa el ratón o pulsa un escritorio para ver los datos de ese bot. Monitor izquierdo: su saldo desde el 1/12. Central: resultado en R de sus últimas 12 operaciones. Luz verde en la antena: funcionando; roja: sin señal del portátil; el robot duerme si el bot está parado. La pantalla grande muestra el saldo de todos.</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=2)=>Number.isFinite(+v)?(+v).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const sg=(v,d=2)=>Number.isFinite(+v)?(+v>0?'+':'')+nf(v,d):'—';
+const cl=v=>v>0?'pos':v<0?'neg':'';
+const owner=location.hostname.split('.')[0], repo=location.pathname.split('/').filter(Boolean)[0]||'';
+const URL_DATOS=new URLSearchParams(location.search).get('datos')||`https://raw.githubusercontent.com/${owner}/${repo}/datos/datos.json`;
+const COL={A:'#5b95f7',B:'#ad82f6',C:'#f0883e',D:'#2bb5a0',E:'#e0559b',F:'#d4a72c'};
+const W=400,H=300,cv=$('cv'),cx=cv.getContext('2d'),sala=$('sala');
+let D=null,t=0;
+
+// ---------- datos ----------
+const BOTS=()=>Object.keys(D?.bots||{}).sort().slice(0,6);
+function opsDe(v){const b=D?.bots?.[v];const ini=+b?.config?.capital_inicial||150;let s=ini;
+  return (b?.operaciones||[]).map(o=>{s+=+o.pnl;return {...o,R:+o.r_neto,pnl:+o.pnl,_s:+o.saldo_despues||s};});}
+function stats(v){const b=D.bots[v],ini=+b.config?.capital_inicial||150,l=opsDe(v);let pk=ini,dd=0;
+  for(const o of l){pk=Math.max(pk,o._s);dd=Math.min(dd,(o._s-pk)/pk);}
+  const n=l.length,R=l.reduce((a,o)=>a+o.R,0);
+  return {ini,s:+b.estado?.saldo||ini,n,avg:n?R/n:NaN,w:l.filter(o=>o.pnl>0).length,dd,l};}
+function vivo(v){const st=D?.bots?.[v]?.estado;if(!st?.latido)return false;return (new Date(D.generado)-new Date(st.latido))/1000<180;}
+function parado(v){return !!D?.bots?.[v]?.estado?.parando||!vivo(v);}
+function desc(v){const c=D?.bots?.[v]?.config||{};const f=c.cuerpo_min_atr?` · filtro ${String(c.cuerpo_min_atr).replace('.',',')}`:'';
+  return (c.salida==='parcial'?`Mitad en +${String(c.parcial_r??1).replace('.',',')} R y el resto corre`:c.salida==='correr'?`Sin TP: stop a entrada en +${String(c.be_r??1.5).replace('.',',')} R y deja correr`:`TP fijo ${String(c.rr??1.6).replace('.',',')} R`)+f;}
+
+// ---------- utilidades de dibujo ----------
+const r=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(x|0,y|0,w|0,h|0);};
+function sh(hex,a){const n=parseInt(hex.slice(1),16);let R=n>>16,G=n>>8&255,B=n&255;
+  const f=a<0?0:255,k=Math.abs(a);R=Math.round(R+(f-R)*k);G=Math.round(G+(f-G)*k);B=Math.round(B+(f-B)*k);return `rgb(${R},${G},${B})`;}
+function ln(x0,y0,x1,y1,c){x0|=0;y0|=0;x1|=0;y1|=0;const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;
+  cx.fillStyle=c;for(;;){cx.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}}
+function serie(pts,x,y,w,h,c,base){if(pts.length<2)return;const lo=Math.min(...pts,base??Infinity),hi=Math.max(...pts,base??-Infinity),rg=hi-lo||1;
+  const X=k=>x+k/(pts.length-1)*(w-1),Y=v=>y+h-1-(v-lo)/rg*(h-1);
+  if(base!==undefined)for(let k=x;k<x+w;k+=2)r(k,Y(base),1,1,'#3a3f5c');
+  for(let k=1;k<pts.length;k++)ln(X(k-1),Y(pts[k-1]),X(k),Y(pts[k]),c);}
+
+// ---------- escenario fijo (pared, suelo, pantalla, muebles) ----------
+function planta(x,y){r(x+1,y+10,9,8,'#5b4534');r(x,y+9,11,2,'#6e5541');r(x+2,y+17,7,1,'#3e2f24');
+  const g=['#1f6b3a','#2c8a4b','#3fae5f'];[[4,0,3,10],[0,3,4,3],[7,2,4,3],[1,6,3,4],[7,6,3,4],[2,1,2,3],[8,0,2,3],[5,-2,1,3]].forEach(([a,b,c,d],i)=>r(x+a,y+b,c,d,g[i%3]));}
+function banderola(x){r(x+8,12,2,2,'#9aa1c9');r(x,14,18,1,'#2a2d48');r(x+1,15,16,34,'#151735');r(x+1,15,1,34,'#2a2f66');r(x+16,15,1,34,'#2a2f66');
+  for(let k=0;k<8;k++){r(x+1+k,49+k,16-2*k,1,'#151735');}
+  // emblema propio: una moneda con una flecha hacia arriba
+  r(x+5,24,8,8,'#d4a72c');r(x+6,23,6,1,'#d4a72c');r(x+6,32,6,1,'#d4a72c');r(x+4,25,1,6,'#d4a72c');r(x+13,25,1,6,'#d4a72c');
+  r(x+8,25,2,6,'#7a5a00');r(x+7,26,4,1,'#7a5a00');r(x+6,27,6,1,'#7a5a00');}
+function escenario(){
+  r(0,0,W,H,'#07070f');
+  // pared
+  r(0,0,W,80,'#0f0d22');for(let k=0;k<W;k+=25)r(k,6,1,72,'#16143a');
+  r(0,3,W,1,'#ff3fbf');r(0,4,W,1,'#5a1f52');r(0,77,W,1,'#8b5cf6');r(0,78,W,2,'#2b1f5a');
+  // suelo de baldosas
+  for(let y=80;y<H;y+=16)for(let x=0;x<W;x+=16)r(x,y,16,16,((x+y)/16)%2?'#16153a':'#191842');
+  for(let y=80;y<H;y+=16)r(0,y,W,1,'#1f1d4c');for(let x=0;x<W;x+=16)r(x,80,1,H-80,'#1f1d4c');
+  banderola(58);banderola(324);planta(10,56);planta(379,56);
+  // pantalla grande
+  r(128,9,144,56,'#22233a');r(130,11,140,52,'#04050b');r(198,65,4,6,'#22233a');r(186,71,28,2,'#22233a');
+  // salón: alfombra, sofás, mesa
+  r(132,252,136,46,'#231c46');r(134,254,132,42,'#2b2356');for(let k=0;k<132;k+=6)r(134+k,254,3,1,'#3a2f6e');
+  r(150,276,100,10,'#5c3a3f');r(150,276,100,2,'#6d474c');r(150,286,100,10,'#4a2f33');r(146,282,6,16,'#3b2528');r(248,282,6,16,'#3b2528');
+  r(136,258,18,16,'#5c3a3f');r(136,256,18,4,'#6d474c');r(246,258,18,16,'#5c3a3f');r(246,256,18,4,'#6d474c');
+  r(176,262,48,12,'#1b1e2e');r(176,262,48,2,'#2c3149');
+  planta(118,262);planta(272,262);
+  // caja fuerte y armario a la izquierda
+  r(8,262,56,34,'#1d2033');r(8,262,56,2,'#2c3149');r(12,268,22,22,'#2a2e44');r(21,276,4,4,'#8a93b8');r(40,268,20,22,'#24283c');r(50,278,4,1,'#8a93b8');
+  // rack de servidores a la derecha
+  r(366,232,28,66,'#12141f');r(366,232,28,2,'#2c3149');for(let k=0;k<7;k++)r(369,238+k*8,22,6,'#1b1e2e');
+}
+
+// ---------- puestos ----------
+const PUESTOS=[[72,116],[200,116],[328,116],[72,190],[200,190],[328,190]];
+function escritorio(x,y){ // x = centro, y = tablero
+  r(x-46,y,92,6,'#2d3142');r(x-46,y,92,1,'#454b63');r(x-44,y+6,88,22,'#1c1f2c');
+  r(x+18,y+8,22,18,'#232737');r(x+20,y+12,18,1,'#3a3f57');r(x+20,y+19,18,1,'#3a3f57');
+  r(x-40,y+8,10,18,'#232737');
+  // teclado y ratón
+  r(x-10,y+1,20,3,'#11131d');r(x+14,y+2,3,2,'#11131d');}
+function monitor(x,y,w,h){r(x-1,y-1,w+2,h+2,'#0b0c12');r(x,y,w,h,'#05070d');r(x+(w>>1)-1,y+h+1,2,3,'#0b0c12');r(x+(w>>1)-4,y+h+3,8,1,'#0b0c12');}
+function robot(v,x,y,dormido,led){const c=COL[v],cs=sh(c,-.35),cl2=sh(c,.35),bob=dormido?0:(Math.floor(t/4+x)%8===0?1:0),y0=y+12+bob;
+  // silla
+  r(x-11,y+8,22,16,'#191829');r(x-10,y+9,20,1,'#26243d');r(x-9,y+30,18,3,'#26243d');r(x-1,y+33,2,4,'#141320');r(x-8,y+37,16,1,'#141320');r(x-8,y+37,1,2,'#0c0b14');r(x+7,y+37,1,2,'#0c0b14');
+  // antena
+  r(x,y0-6,1,5,'#9aa3c2');r(x-1,y0-8,3,2,led);
+  // cabeza
+  r(x-8,y0-1,16,12,c);r(x-8,y0-1,16,1,cl2);r(x-8,y0+10,16,1,cs);r(x-10,y0+2,2,5,cs);r(x+8,y0+2,2,5,cs);
+  // visor y ojos
+  r(x-6,y0+2,12,5,'#0b1020');
+  if(dormido){r(x-4,y0+5,3,1,'#7df9ff');r(x+1,y0+5,3,1,'#7df9ff');}
+  else if(Math.floor(t/3+x)%23===0){r(x-4,y0+4,3,1,'#7df9ff');r(x+1,y0+4,3,1,'#7df9ff');}
+  else{r(x-4,y0+3,2,3,'#7df9ff');r(x+2,y0+3,2,3,'#7df9ff');}
+  r(x-2,y0+8,4,1,cs);
+  // complemento de cada bot
+  if(v==='A'){r(x-11,y0+1,2,7,'#2b2f45');r(x+9,y0+1,2,7,'#2b2f45');r(x-9,y0-3,18,2,'#2b2f45');r(x-12,y0+6,3,2,'#2b2f45');} // cascos
+  if(v==='B'){r(x-8,y0-1,8,3,cs);} // media gorra
+  if(v==='C'){r(x-2,y0-4,4,3,'#ffd27a');r(x-4,y0-3,1,2,'#ffd27a');r(x+3,y0-3,1,2,'#ffd27a');} // corona
+  if(v==='D'){r(x+1,y0-12,1,6,'#9aa3c2');r(x+2,y0-12,5,3,c);} // banderín
+  if(v==='E'){r(x-8,y0-4,3,3,c);r(x+5,y0-4,3,3,c);r(x-7,y0-3,1,1,cs);r(x+6,y0-3,1,1,cs);} // orejas de gato
+  if(v==='F'){r(x-8,y0,16,2,'#3b3220');r(x-8,y0+1,16,1,'#ffd34d');} // casco con franja
+  // cuerpo y brazos
+  r(x-6,y0+11,12,9,cs);r(x-6,y0+11,12,1,c);r(x-1,y0+13,2,2,led);
+  const brazo=dormido?0:(Math.floor(t/2+x)%2);r(x-9,y0+12,3,6-brazo,c);r(x+6,y0+12,3,5+brazo,c);}
+
+function puesto(v,i){const [x,y]=PUESTOS[i],b=D.bots[v],S=stats(v),dorm=parado(v),ok=vivo(v);
+  const p=b.estado?.posicion||b.estado?.orden;
+  // monitores
+  const my=y-19;monitor(x-42,my,26,16);monitor(x-13,my-2,26,18);monitor(x+16,my,26,16);
+  const dim=dorm?'#0a0c12':null;
+  if(dim){r(x-42,my,26,16,dim);r(x-13,my-2,26,18,dim);r(x+16,my,26,16,dim);}
+  else{
+    // izquierda: saldo
+    const pts=[S.ini,...S.l.map(o=>o._s)];serie(pts,x-41,my+2,24,13,pts.at(-1)>=S.ini?'#3ccf86':'#ff6b7a',S.ini);
+    // centro: últimas 12 operaciones en R
+    const ult=S.l.slice(-12),mid=my+8;r(x-12,mid,24,1,'#2a2f48');
+    ult.forEach((o,k)=>{const h=Math.max(1,Math.min(7,Math.round(Math.abs(o.R)*3)));if(o.R>=0)r(x-12+k*2,mid-h,1,h,'#3ccf86');else r(x-12+k*2,mid+1,1,h,'#ff6b7a');});
+    // derecha: código que corre
+    for(let k=0;k<5;k++){const ww=6+((k*7+Math.floor(t/2)+i*3)%13);r(x+18,my+2+k*3,ww,1,k%2?sh(COL[v],.2):'#3a6b8f');}
+  }
+  escritorio(x,y);
+  robot(v,x,y,dorm,dorm?'#3a3f5c':ok?(Math.floor(t/6)%2?'#3ccf86':'#1f7a4d'):'#ff6b7a');}
+
+function pantalla(){r(130,11,140,52,'#04050b');for(let k=0;k<140;k+=10)r(130+k,11,1,52,'#0b0e18');for(let k=0;k<52;k+=10)r(130,11+k,140,1,'#0b0e18');
+  if(!D)return;const all=BOTS().map(v=>[v,stats(v)]);const vals=all.flatMap(([,S])=>[S.ini,...S.l.map(o=>o._s)]);
+  const lo=Math.min(...vals),hi=Math.max(...vals),rg=hi-lo||1,Y=v=>11+48-(v-lo)/rg*44;
+  for(let k=132;k<268;k+=3)r(k,Y(150),1,1,'#4a5070');
+  for(const [v,S] of all){const pts=[S.ini,...S.l.map(o=>o._s)];if(pts.length<2)continue;
+    for(let k=1;k<pts.length;k++)ln(133+(k-1)/(pts.length-1)*132,Y(pts[k-1]),133+k/(pts.length-1)*132,Y(pts[k]),COL[v]);}
+  // barra de exploración
+  const sx=130+(t%140);r(sx,11,1,52,'#ffffff10');}
+
+function servidores(){for(let k=0;k<7;k++)for(let j=0;j<4;j++){const on=(Math.floor(t/3)+k*3+j*5)%7<4;r(372+j*4,240+k*8,2,2,on?(j%2?'#3ccf86':'#7df9ff'):'#203040');}}
+
+// ---------- etiquetas HTML encima del lienzo ----------
+const capa=document.createElement('div');capa.style.cssText='position:absolute;inset:0';sala.appendChild(capa);
+const pct=(x,y)=>`left:${x/W*100}%;top:${y/H*100}%`;
+let abierto=null;
+function etiquetas(){
+  const S=Object.fromEntries(BOTS().map(v=>[v,stats(v)]));const lider=BOTS().slice().sort((a,b)=>S[b].s-S[a].s)[0];
+  let h=`<div class="px estado" style="${pct(200,73.5)}">PAPER · ${BOTS().length} BOTS · LÍDER: BOT ${esc(lider||'—')}</div>`;
+  BOTS().forEach((v,i)=>{const [x,y]=PUESTOS[i],b=D.bots[v],p=b.estado?.posicion||b.estado?.orden,act=p?.activo||Object.keys(b.monitor?.activos||{})[0]||'';
+    h+=`<div class="px mon" style="${pct(x,y-24)}">${esc(act)}${p?'':''}</div>`;
+    h+=`<div class="px tag" style="${pct(x,y+41)};color:${COL[v]}">BOT ${esc(v)}</div>`;
+    if(p)h+=`<div class="px dir ${p.dir===1?'pos':'neg'}" style="${pct(x+30,y+16)}">${p.dir===1?'▲':'▼'} ${esc(p.activo||'')}</div>`;
+    if(parado(v))h+=`<div class="px zz" style="${pct(x+14,y+4)}">z<sup>z</sup></div>`;
+    h+=`<button type="button" class="hit" style="--c:${COL[v]};left:${(x-48)/W*100}%;top:${(y-26)/H*100}%;width:${96/W*100}%;height:${66/H*100}%" data-v="${v}" aria-label="Ver datos del Bot ${v}" aria-expanded="${abierto===v}"></button>`;});
+  capa.innerHTML=h;ficha(abierto);}
+function ficha(v){const el=$('ficha');if(!v||!D?.bots?.[v]){el.hidden=true;return;}
+  const i=BOTS().indexOf(v),[x,y]=PUESTOS[i],S=stats(v),b=D.bots[v],p=b.estado?.posicion,o=b.estado?.orden,rent=(S.s/S.ini-1)*100;
+  el.style.setProperty('--c',COL[v]);
+  el.style.left=x<200?`${(x+50)/W*100}%`:x>200?'auto':`${(x+50)/W*100}%`;el.style.right=x>200?`${(W-x+50)/W*100}%`:'auto';
+  el.style.top=y<150?`${(y-28)/H*100}%`:'auto';el.style.bottom=y>=150?`${(H-y-44)/H*100}%`:'auto';
+  el.innerHTML=`<button class="x" type="button" aria-label="Cerrar">×</button><h2>Bot ${esc(v)} <small>${vivo(v)?'funcionando':'sin señal'}</small></h2><div class="d">${esc(desc(v))}</div>
+    <div class="g"><div><b>${nf(S.s)} $</b><span>saldo</span></div><div><b class="${cl(rent)}">${sg(rent,1)} %</b><span>rentabilidad</span></div><div><b class="${cl(S.avg)}">${S.n?sg(S.avg)+' R':'—'}</b><span>por operación</span></div>
+    <div><b>${S.n}</b><span>operaciones</span></div><div><b>${S.n?nf(S.w/S.n*100,0)+' %':'—'}</b><span>acierto</span></div><div><b class="${S.dd<0?'neg':''}">${S.n?nf(S.dd*100,1)+' %':'—'}</b><span>peor caída</span></div></div>
+    <div class="e">${p?`Operación abierta: <b>${esc(p.activo)}</b> <span class="${p.dir===1?'pos':'neg'}">${p.dir===1?'largo':'corto'}</span> desde ${esc(String(p.entrada))}`:o?`Orden pendiente en <b>${esc(o.activo)}</b>`:esc(b.monitor?.estado||'Sin datos')}</div>`;
+  el.hidden=false;}
+$('ficha').addEventListener('click',e=>{if(e.target.closest('.x')){abierto=null;etiquetas();}});
+capa.addEventListener('click',e=>{const h=e.target.closest('.hit');if(!h)return;abierto=abierto===h.dataset.v?null:h.dataset.v;etiquetas();});
+capa.addEventListener('mouseover',e=>{const h=e.target.closest('.hit');if(h&&abierto!==h.dataset.v&&matchMedia('(hover:hover)').matches){abierto=h.dataset.v;etiquetas();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto){abierto=null;etiquetas();}});
+
+// ---------- bucle ----------
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){escenario();pantalla();servidores();if(D)BOTS().forEach((v,i)=>puesto(v,i));}
+let ult=0;function loop(ts){if(ts-ult>125){t++;ult=ts;frame();}if(!quieto)requestAnimationFrame(loop);}
+frame();if(!quieto)requestAnimationFrame(loop);
+
+async function cargar(){
+  try{const res=await fetch(URL_DATOS+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error(res.status);D=await res.json();
+    const hace=Math.round((Date.now()-new Date(D.generado))/6e4);
+    $('sync').textContent=`Datos subidos por el portátil hace ${hace<1?'menos de 1 min':hace+' min'}`+(hace>20?' · el portátil puede estar apagado':'');
+    etiquetas();frame();
+  }catch(e){$('sync').textContent='No se pudieron cargar los datos todavía.';}
+}
+cargar();setInterval(cargar,60000);
+}
+</script>
+</body>
+</html>
