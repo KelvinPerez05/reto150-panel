@@ -14,9 +14,23 @@
    COLOUR pizarra #0f1419 / blanco; A azul, B violeta, verde/rojo solo para resultados, meta amarilla
    TYPE Manrope 800 + Manrope
    LAYOUT tarjetas A y B, operaciones en curso, curva, desglose, historial, operaciones, actividad */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6672,#8f9bab);
-  --line:light-dark(#e3e7eb,#232b36);--panel:light-dark(#f4f6f8,#161c24);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#c2560c,#f0883e);--D:light-dark(#0f8a78,#2bb5a0);--E:light-dark(#c22d78,#e0559b);--F:light-dark(#8a6a00,#d4a72c);
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07070f);--ink:light-dark(#101418,#e8ecf1);--mute:light-dark(#5b6672,#8f9bab);
+  --line:light-dark(#e3e7eb,#20222f);--panel:light-dark(#f4f6f8,#10111b);--A:light-dark(#2563d9,#5b95f7);--B:light-dark(#7c3fd8,#ad82f6);--C:light-dark(#c2560c,#f0883e);--D:light-dark(#0f8a78,#2bb5a0);--E:light-dark(#c22d78,#e0559b);--F:light-dark(#8a6a00,#d4a72c);
   --up:light-dark(#11804a,#3ccf86);--dn:light-dark(#c8102e,#ff6b7a);--meta:#f2c230}
+/* Tema: oscuro por defecto; el botón de la barra cambia entre oscuro, claro y el del sistema */
+:root[data-tema=oscuro]{color-scheme:dark}:root[data-tema=claro]{color-scheme:light}
+.tema{margin-inline-start:auto;font:700 14px Manrope,sans-serif;color:var(--mute);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:36px;align-self:center;cursor:pointer;white-space:nowrap}
+.tema:hover{color:var(--ink)}
+@media(prefers-color-scheme:dark){.bot{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--panel)),var(--panel) 45%)}}
+:root[data-tema=oscuro] .bot{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--panel)),var(--panel) 45%)}
+:root[data-tema=claro] .bot{background:var(--panel)}
+.rk td:first-child{font-weight:800;font-size:18px;width:2.5em}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+.badge.ok{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.badge.no{background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
+.falta{color:var(--mute);font-size:13px;white-space:normal}
+.rk td:last-child{white-space:normal}
+@media(max-width:600px){.rk th:nth-child(5),.rk td:nth-child(5),.rk th:nth-child(7),.rk td:nth-child(7){display:none}.rk tr{display:grid;grid-template-columns:1.6em 4.2em repeat(3,minmax(0,1fr));align-items:center;border-bottom:1px solid var(--line)}.rk td,.rk th{border:0}.rk td:last-child,.rk th:last-child{grid-column:1/-1;padding-top:0}.rk th:last-child{display:none}.rk .falta{display:block;margin-top:4px}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -90,15 +104,19 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 </style>
+<script>{const t=localStorage.getItem('tema')||'oscuro';if(t!=='sistema')document.documentElement.dataset.tema=t;}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="tabs" aria-label="Paneles"><div class="wrap"><a href="index.html" aria-current="page">Bots cripto</a><a href="lucid.html">Reto Lucid MNQ</a></div></nav>
+<nav class="tabs" aria-label="Paneles"><div class="wrap"><a href="index.html" aria-current="page">Bots cripto</a><a href="lucid.html">Reto Lucid MNQ</a><button type="button" class="tema" id="tema"></button></div></nav>
 <section class="band"><div class="wrap">
   <h1 id="titulo">Los bots en camino de 150 a 1.000 $</h1>
   <div class="sub" id="sync">Cargando datos…</div>
   <div class="sub">Laboratorio de diciembre en paper · riesgo 5 % por operación · A y B: misma entrada, distinta salida · C: como A pero con filtro de entrada más exigente (2,5 × ATR) · D: entrada de C, sin TP, deja correr las ganadoras · E: como D pero solo en memes (DOGE, PEPE, WIF) · F: como D en ETH y DOGE, filtro 2,25 × ATR, sin abrir de 16 a 24 UTC</div>
-  <div class="g2" id="bots" style="margin-top:18px"></div>
+  <h2 style="margin-top:22px">Ranking y paso a real</h2>
+  <p class="note" style="margin-top:-6px">Ordenados por R medio por operación. Un bot es apto para dinero real cuando tiene al menos 30 operaciones, gana +0,15 R o más por operación (ya con comisiones) y su peor caída es menor del 20 %. Antes de operar en real también tiene que pasar el backtest de 12 meses y una semana en la demo de Kraken, y eso no sale aquí.</p>
+  <div class="scroll"><table class="rk"><thead><tr><th>#</th><th>Bot</th><th class="n">Operaciones</th><th class="n">R / op.</th><th class="n">Ganadoras</th><th class="n">Peor caída</th><th class="n">Saldo</th><th>Paso a real</th></tr></thead><tbody id="ranking"></tbody></table></div>
+  <div class="g2" id="bots" style="margin-top:24px"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -184,6 +202,18 @@ function renderBots(){
       <div><b class="pos">${x.n?sg(x.best)+' R':'—'}</b><span>mejor operación</span></div><div><b>${x.n?nf(x.fees)+' $':'—'}</b><span>comisiones</span></div></div></article>`;}).join('');
   const orden=BOTS().sort((a,b)=>S[b].s-S[a].s), hay=BOTS().some(v=>S[v].n);
   $('titulo').textContent=!hay||orden.length<2?'Los bots en camino de 150 a 1.000 $':Math.abs(S[orden[0]].s-S[orden[1]].s)<0.005?`Bot ${orden[0]} y Bot ${orden[1]} van empatados en cabeza`:`Bot ${orden[0]} va primero, ${nf(S[orden[0]].s-S[orden[1]].s)}\u00a0$ por delante del Bot ${orden[1]}`;
+}
+
+const PUERTA={ops:30,r:0.15,dd:-0.20};
+function renderRanking(){
+  const S=BOTS().map(v=>({v,...stats(v)})).sort((a,b)=>(b.n?b.avg:-99)-(a.n?a.avg:-99));
+  $('ranking').innerHTML=S.map((x,i)=>{const f=[];
+    if(x.n<PUERTA.ops)f.push(`faltan ${PUERTA.ops-x.n} operaciones`);
+    if(!(x.avg>=PUERTA.r))f.push(`R/op por debajo de +0,15`);
+    if(x.dd<=PUERTA.dd)f.push(`caída mayor del 20 %`);
+    return `<tr><td>${i+1}</td><td><span class="tag t${x.v}">Bot ${x.v}</span></td><td class="n">${x.n}</td><td class="n ${cl(x.avg)}">${x.n?sg(x.avg)+' R':'—'}</td>
+      <td class="n">${x.n?nf(x.w/x.n*100,0)+' %':'—'}</td><td class="n ${x.dd<0?'neg':''}">${x.n?nf(x.dd*100,1)+' %':'—'}</td><td class="n">${nf(x.s)} $</td>
+      <td>${f.length?`<span class="badge no">En prueba</span> <span class="falta">${f.join(' · ')}</span>`:'<span class="badge ok">Apto para real</span>'}</td></tr>`;}).join('');
 }
 
 function renderLive(){
@@ -275,8 +305,11 @@ function renderAct(){
 }
 function renderLeyenda(){$('leyenda').innerHTML=BOTS().map(v=>`<span style="color:var(--${v})">Bot ${v} · ${esc(NOM[v]||'')}</span>`).join('')+'<span style="color:var(--meta)">Meta 1.000 $</span><span style="color:var(--mute)">Inicio 150 $</span>';
   const f=$('filtro');if(f.children.length!==BOTS().length+1){f.innerHTML='<button type="button" data-v="" aria-pressed="true">Todos</button>'+BOTS().map(v=>`<button type="button" data-v="${v}" aria-pressed="false">Bot ${v}</button>`).join('');filtro='';}}
-function renderAll(){if(!D)return;renderLeyenda();renderBots();renderLive();draw();renderBreak();renderDias();renderOps();renderAct();}
+function renderAll(){if(!D)return;renderLeyenda();renderBots();renderRanking();renderLive();draw();renderBreak();renderDias();renderOps();renderAct();}
 
+{const TEMAS=['oscuro','claro','sistema'],TXT={oscuro:'Tema: oscuro',claro:'Tema: claro',sistema:'Tema: el del sistema'},b=$('tema');
+  const pon=t=>{localStorage.setItem('tema',t);if(t==='sistema')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=t;b.textContent=TXT[t];};
+  pon(localStorage.getItem('tema')||'oscuro');b.addEventListener('click',()=>{const t=localStorage.getItem('tema')||'oscuro';pon(TEMAS[(TEMAS.indexOf(t)+1)%TEMAS.length]);draw();});}
 $('filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filtro=b.dataset.v;for(const x of $('filtro').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);renderOps();});
 
 async function cargar(){
