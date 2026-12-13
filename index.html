@@ -29,6 +29,33 @@
 .badge.ok{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
 .badge.no{background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
 .falta{color:var(--mute);font-size:13px;white-space:normal}
+/* Tabla de bots: una fila por bot, como una lista de estrategias */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font:700 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.chips button span{color:var(--mute);font-weight:600;margin-inline-start:4px}
+.chips button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 12%,var(--panel));border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.bt-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;background:var(--panel)}
+.bt td.nm{min-width:230px}.bt th,.bt td{padding-inline:10px}.bt .nm .badge{margin-top:6px}.bt .nm .falta{display:block;margin-top:2px}
+.bt{font-size:15px}.bt th{padding:14px 12px;font-weight:600}.bt td{padding:14px 12px;vertical-align:middle}
+.bt tbody tr:last-child td{border-bottom:0}.bt tbody tr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.bt .hint{font-weight:500;font-size:12px;opacity:.8;margin-inline-start:4px}
+.bt .nm b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800}.bt .nm small{display:block;color:var(--mute);font-size:13px;white-space:normal;max-width:24em;line-height:1.35;margin-top:2px}
+.bt .rent{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.mk-c{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.coin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;border:2px solid var(--panel);margin-inline-end:-5px}
+.coins{display:inline-flex;padding-inline-end:10px}.mk-c{flex-wrap:nowrap;white-space:nowrap;gap:4px}.bt .tf{display:block;margin-top:2px}
+.tf{color:var(--mute);font-weight:600;font-size:13px}
+.spark{display:block;width:96px;height:34px}
+.ver{font:700 14px Manrope,sans-serif;border:0;border-radius:8px;padding:8px 14px;min-height:36px;background:color-mix(in srgb,var(--ink) 10%,var(--panel));color:var(--ink);cursor:pointer;white-space:nowrap}
+.ver:hover{background:color-mix(in srgb,var(--ink) 18%,var(--panel))}
+.estado{display:block;margin-top:4px}
+@media(max-width:1000px){.bt thead{display:none}.bt,.bt tbody{display:block}
+  .bt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px;padding:16px;border-bottom:1px solid var(--line)}
+  .bt tbody tr:last-child{border-bottom:0}
+  .bt td,.bt td.n{display:block;border:0;padding:0;text-align:start}
+  .bt td[data-l]::before{content:attr(data-l);display:block;color:var(--mute);font-size:12px;font-weight:600}
+  .bt td.nm{grid-column:1/-1}.bt td.mc{grid-column:1/-1}.bt td.sp{grid-column:1/-1}.bt td.sp .spark{width:100%;height:44px}
+  .bt td.ac{grid-column:3;display:flex;justify-content:flex-end;align-items:end}.bt td.nm{min-width:0}}
 .rk td:last-child{white-space:normal}
 @media(max-width:600px){.rk th:nth-child(5),.rk td:nth-child(5),.rk th:nth-child(7),.rk td:nth-child(7){display:none}.rk tr{display:grid;grid-template-columns:1.6em 4.2em repeat(3,minmax(0,1fr));align-items:center;border-bottom:1px solid var(--line)}.rk td,.rk th{border:0}.rk td:last-child,.rk th:last-child{grid-column:1/-1;padding-top:0}.rk th:last-child{display:none}.rk .falta{display:block;margin-top:4px}}
 *{box-sizing:border-box;min-width:0}
@@ -113,10 +140,10 @@ button:focus-visible{outline:3px solid var(--meta);outline-offset:2px}
   <h1 id="titulo">Los bots en camino de 150 a 1.000 $</h1>
   <div class="sub" id="sync">Cargando datos…</div>
   <div class="sub">Laboratorio de diciembre en paper · riesgo 5 % por operación · A y B: misma entrada, distinta salida · C: como A pero con filtro de entrada más exigente (2,5 × ATR) · D: entrada de C, sin TP, deja correr las ganadoras · E: como D pero solo en memes (DOGE, PEPE, WIF) · F: como D en ETH y DOGE, filtro 2,25 × ATR, sin abrir de 16 a 24 UTC</div>
-  <h2 style="margin-top:22px">Ranking y paso a real</h2>
-  <p class="note" style="margin-top:-6px">Ordenados por R medio por operación. Un bot es apto para dinero real cuando tiene al menos 30 operaciones, gana +0,15 R o más por operación (ya con comisiones) y su peor caída es menor del 20 %. Antes de operar en real también tiene que pasar el backtest de 12 meses y una semana en la demo de Kraken, y eso no sale aquí.</p>
-  <div class="scroll"><table class="rk"><thead><tr><th>#</th><th>Bot</th><th class="n">Operaciones</th><th class="n">R / op.</th><th class="n">Ganadoras</th><th class="n">Peor caída</th><th class="n">Saldo</th><th>Paso a real</th></tr></thead><tbody id="ranking"></tbody></table></div>
-  <div class="g2" id="bots" style="margin-top:24px"></div>
+  <div class="top" style="margin-top:26px"><h2 style="margin:0">Bots</h2>
+    <div class="chips" id="tipos" role="group" aria-label="Filtrar por tipo de salida"></div></div>
+  <div class="bt-wrap"><table class="bt"><thead><tr><th>Bot</th><th>Mercado</th><th class="n">Rentabilidad<span class="hint" style="display:block;margin:0">paper · desde el 1/12</span></th><th class="n">R / op.</th><th class="n">DD máx.</th><th class="n">Acierto</th><th class="n">Ops.</th><th>Patrimonio</th><th>Riesgo</th><th></th></tr></thead><tbody id="bots"></tbody></table></div>
+  <p class="note">Ordenados por R medio por operación. «Apto para real» = al menos 30 operaciones, +0,15 R o más por operación (ya con comisiones) y peor caída menor del 20 %. Además tiene que pasar el backtest de 12 meses y una semana en la demo de Kraken, que no salen aquí.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -187,33 +214,37 @@ function stats(v){const b=D?.bots?.[v],ini=+b?.config?.capital_inicial||150,l=op
   return {ini,s:+b?.estado?.saldo||ini,n,w:w.length,R,avg:n?R/n:NaN,dd,pf,best:n?Math.max(...l.map(t=>t.R)):NaN,fees:l.reduce((a,t)=>a+(+t.comisiones||0),0)};}
 function latido(v){const st=D?.bots?.[v]?.estado;if(!st?.latido)return null;return (new Date(D.generado)-new Date(st.latido))/1000;}
 
-function renderBots(){
-  const S=Object.fromEntries(BOTS().map(v=>[v,stats(v)])), dias=Math.max(1,Math.ceil((FIN-new Date())/864e5));
-  $('bots').innerHTML=BOTS().map(v=>{const x=S[v],b=D?.bots?.[v],pr=Math.max(0,Math.min(100,(x.s-x.ini)/(META-x.ini)*100));
-    const lat=latido(v), ok=b&&lat!==null&&lat<180, ritmo=((META/x.s)**(1/dias)-1)*100;
-    return `<article class="bot" style="--c:var(--${v})"><div class="t"><b><span class="dot" style="background:${ok?'var(--up)':'var(--dn)'}"></span>Bot ${v}</b><span>${NOM[v]}</span></div>
-      <div class="bal">${nf(x.s)} $</div><div class="chg ${cl(x.s-x.ini)}">${sg(x.s-x.ini)} $ · ${sg((x.s/x.ini-1)*100,1)} %</div>
-      <div class="prog"><i style="width:${pr}%"></i></div>
-      <div class="need">${nf(pr,1)} % del camino a 1.000 $${x.s<META&&new Date()<FIN?` · necesita ${sg(ritmo,1)} % al día durante ${dias} días`:''}</div>
-      ${b?'':'<div class="need warn">Sin datos de este bot en la última subida.</div>'}
-      <div class="mini"><div><b>${x.n}</b><span>operaciones</span></div><div><b>${x.n?nf(x.w/x.n*100,0)+' %':'—'}</b><span>ganadoras</span></div>
-      <div><b class="${cl(x.avg)}">${x.n?sg(x.avg)+' R':'—'}</b><span>por operación</span></div><div><b class="${x.dd<0?'neg':''}">${x.n?nf(x.dd*100,1)+' %':'—'}</b><span>peor caída</span></div>
-      <div><b>${x.pf===Infinity?'∞':nf(x.pf)}</b><span>profit factor</span></div><div><b class="${cl(x.R)}">${x.n?sg(x.R,1)+' R':'—'}</b><span>R acumulado</span></div>
-      <div><b class="pos">${x.n?sg(x.best)+' R':'—'}</b><span>mejor operación</span></div><div><b>${x.n?nf(x.fees)+' $':'—'}</b><span>comisiones</span></div></div></article>`;}).join('');
-  const orden=BOTS().sort((a,b)=>S[b].s-S[a].s), hay=BOTS().some(v=>S[v].n);
-  $('titulo').textContent=!hay||orden.length<2?'Los bots en camino de 150 a 1.000 $':Math.abs(S[orden[0]].s-S[orden[1]].s)<0.005?`Bot ${orden[0]} y Bot ${orden[1]} van empatados en cabeza`:`Bot ${orden[0]} va primero, ${nf(S[orden[0]].s-S[orden[1]].s)}\u00a0$ por delante del Bot ${orden[1]}`;
-}
-
 const PUERTA={ops:30,r:0.15,dd:-0.20};
-function renderRanking(){
-  const S=BOTS().map(v=>({v,...stats(v)})).sort((a,b)=>(b.n?b.avg:-99)-(a.n?a.avg:-99));
-  $('ranking').innerHTML=S.map((x,i)=>{const f=[];
-    if(x.n<PUERTA.ops)f.push(`faltan ${PUERTA.ops-x.n} operaciones`);
-    if(!(x.avg>=PUERTA.r))f.push(`R/op por debajo de +0,15`);
-    if(x.dd<=PUERTA.dd)f.push(`caída mayor del 20 %`);
-    return `<tr><td>${i+1}</td><td><span class="tag t${x.v}">Bot ${x.v}</span></td><td class="n">${x.n}</td><td class="n ${cl(x.avg)}">${x.n?sg(x.avg)+' R':'—'}</td>
-      <td class="n">${x.n?nf(x.w/x.n*100,0)+' %':'—'}</td><td class="n ${x.dd<0?'neg':''}">${x.n?nf(x.dd*100,1)+' %':'—'}</td><td class="n">${nf(x.s)} $</td>
-      <td>${f.length?`<span class="badge no">En prueba</span> <span class="falta">${f.join(' · ')}</span>`:'<span class="badge ok">Apto para real</span>'}</td></tr>`;}).join('');
+const COIN={BTC:'#f7931a',ETH:'#627eea',SOL:'#9945ff',XRP:'#4b5563',DOGE:'#c2a633',PEPE:'#3d8b37',WIF:'#a8754a'};
+const TIPO={fija:'TP fijo',parcial:'Parcial',correr:'Dejar correr'};
+let tipo='';
+function spark(v){const l=opsDe(v),ini=+D?.bots?.[v]?.config?.capital_inicial||150,pts=[ini,...l.map(t=>t._s)];
+  if(pts.length<2)return '<svg class="spark" viewBox="0 0 110 34"><line x1="0" x2="110" y1="17" y2="17" stroke="var(--line)" stroke-dasharray="3 3"/></svg>';
+  const lo=Math.min(...pts),hi=Math.max(...pts),r=hi-lo||1,X=k=>(k/(pts.length-1)*108+1).toFixed(1),Y=y=>(31-(y-lo)/r*28).toFixed(1);
+  const col=pts.at(-1)>=ini?'var(--up)':'var(--dn)',d=pts.map((y,k)=>`${k?'L':'M'}${X(k)},${Y(y)}`).join('');
+  return `<svg class="spark" viewBox="0 0 110 34" preserveAspectRatio="none" aria-label="Evolución del saldo"><line x1="0" x2="110" y1="${Y(ini)}" y2="${Y(ini)}" stroke="var(--line)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;}
+function riesgo(c){const r=+c.riesgo_pct||0;return r<=2?'Menor riesgo':r<=3.5?'Riesgo medio':'Mayor riesgo';}
+function renderBots(){
+  const S=Object.fromEntries(BOTS().map(v=>[v,stats(v)]));
+  const cuenta={};for(const v of BOTS()){const t=D.bots[v].config?.salida||'fija';cuenta[t]=(cuenta[t]||0)+1;}
+  $('tipos').innerHTML=`<button type="button" data-t="" aria-pressed="${!tipo}">Todos<span>${BOTS().length}</span></button>`+Object.entries(cuenta).map(([t,n])=>`<button type="button" data-t="${t}" aria-pressed="${tipo===t}">${esc(TIPO[t]||t)}<span>${n}</span></button>`).join('');
+  const orden=BOTS().filter(v=>!tipo||(D.bots[v].config?.salida||'fija')===tipo).sort((a,b)=>(S[b].n?S[b].avg:-99)-(S[a].n?S[a].avg:-99));
+  $('bots').innerHTML=orden.map(v=>{const x=S[v],b=D.bots[v],c=b.config||{},lat=latido(v),ok=lat!==null&&lat<180;
+    const act=Object.keys(b.monitor?.activos||{}),f=[];
+    if(x.n<PUERTA.ops)f.push(`faltan ${PUERTA.ops-x.n} ops`);if(!(x.avg>=PUERTA.r))f.push('R/op < +0,15');if(x.dd<=PUERTA.dd)f.push('caída > 20 %');
+    const rent=(x.s/x.ini-1)*100;
+    return `<tr style="--c:var(--${v})"><td class="nm"><b><span class="dot" style="background:${ok?'var(--up)':'var(--dn)'};margin:0" title="${ok?'Funcionando':'Sin latido reciente'}"></span><span class="t${v}">Bot ${v}</span></b><small>${esc(NOM[v])}</small>${f.length?`<span class="badge no">En prueba</span><span class="falta">${f.join(' · ')}</span>`:'<span class="badge ok">Apto para real</span>'}</td>
+      <td class="mc" data-l="Mercado"><span class="mk-c"><span class="coins" title="${esc(act.join(', '))}">${act.map(a=>`<span class="coin" style="background:${COIN[a]||'#6b7280'}">${esc(a[0])}</span>`).join('')}</span><span>${esc(act.length<=2?act.join(' · '):act.length+' activos')}</span></span><span class="tf">H1 · M5 · M1</span></td>
+      <td class="n" data-l="Rentabilidad"><span class="rent ${cl(rent)}">${sg(rent)} %</span></td>
+      <td class="n ${cl(x.avg)}" data-l="R / op.">${x.n?sg(x.avg)+' R':'—'}</td>
+      <td class="n" data-l="DD máx.">${x.n?nf(x.dd*100,1)+' %':'—'}</td>
+      <td class="n" data-l="Acierto">${x.n?nf(x.w/x.n*100,0)+' %':'—'}</td>
+      <td class="n" data-l="Operaciones">${x.n}</td>
+      <td class="sp" data-l="Patrimonio · ${nf(x.s)} $">${spark(v)}</td>
+      <td data-l="Riesgo" title="${nf(c.riesgo_pct,0)} % del saldo por operación">${riesgo(c)}</td>
+      <td class="ac"><button type="button" class="ver" data-v="${v}">Ver</button></td></tr>`;}).join('');
+  const o2=BOTS().sort((a,b)=>S[b].s-S[a].s), hay=BOTS().some(v=>S[v].n);
+  $('titulo').textContent=!hay||o2.length<2?'Los bots en camino de 150 a 1.000 $':Math.abs(S[o2[0]].s-S[o2[1]].s)<0.005?`Bot ${o2[0]} y Bot ${o2[1]} van empatados en cabeza`:`Bot ${o2[0]} va primero, ${nf(S[o2[0]].s-S[o2[1]].s)} $ por delante del Bot ${o2[1]}`;
 }
 
 function renderLive(){
@@ -305,11 +336,13 @@ function renderAct(){
 }
 function renderLeyenda(){$('leyenda').innerHTML=BOTS().map(v=>`<span style="color:var(--${v})">Bot ${v} · ${esc(NOM[v]||'')}</span>`).join('')+'<span style="color:var(--meta)">Meta 1.000 $</span><span style="color:var(--mute)">Inicio 150 $</span>';
   const f=$('filtro');if(f.children.length!==BOTS().length+1){f.innerHTML='<button type="button" data-v="" aria-pressed="true">Todos</button>'+BOTS().map(v=>`<button type="button" data-v="${v}" aria-pressed="false">Bot ${v}</button>`).join('');filtro='';}}
-function renderAll(){if(!D)return;renderLeyenda();renderBots();renderRanking();renderLive();draw();renderBreak();renderDias();renderOps();renderAct();}
+function renderAll(){if(!D)return;renderLeyenda();renderBots();renderLive();draw();renderBreak();renderDias();renderOps();renderAct();}
 
 {const TEMAS=['oscuro','claro','sistema'],TXT={oscuro:'Tema: oscuro',claro:'Tema: claro',sistema:'Tema: el del sistema'},b=$('tema');
   const pon=t=>{localStorage.setItem('tema',t);if(t==='sistema')delete document.documentElement.dataset.tema;else document.documentElement.dataset.tema=t;b.textContent=TXT[t];};
   pon(localStorage.getItem('tema')||'oscuro');b.addEventListener('click',()=>{const t=localStorage.getItem('tema')||'oscuro';pon(TEMAS[(TEMAS.indexOf(t)+1)%TEMAS.length]);draw();});}
+$('tipos').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;tipo=b.dataset.t;renderBots();});
+$('bots').addEventListener('click',e=>{const b=e.target.closest('button.ver');if(!b)return;filtro=b.dataset.v;for(const x of $('filtro').querySelectorAll('button'))x.setAttribute('aria-pressed',x.dataset.v===filtro);renderOps();$('ops').closest('section').scrollIntoView({behavior:'smooth'});});
 $('filtro').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;filtro=b.dataset.v;for(const x of $('filtro').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);renderOps();});
 
 async function cargar(){
