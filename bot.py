@@ -296,7 +296,9 @@ def vigilar_stops(cfg, st):
     for activo in list(st["posiciones"].keys()):
         p = st["posiciones"][activo]
         try:
-            velas = fetch(p["simbolo"], "1m", 30)
+            # tras un apagón se leen todas las velas de 1 min desde la última revisión (hasta ~3 días)
+            falta = int((time.time() - p.get("revisada", p["abierta"])) / 60) + 5
+            velas = fetch(p["simbolo"], "1m", max(30, min(falta, 4320)))
         except Exception as e:
             log(f"Error leyendo 1 min de {activo}: {e}")
             continue
