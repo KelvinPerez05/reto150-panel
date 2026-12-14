@@ -11,7 +11,7 @@
 /* Oficina pixel-art: cada bot del laboratorio es un robot en su escritorio.
    Arte original dibujado a mano en un lienzo de 400 × 300 píxeles y ampliado sin suavizar. */
 :root{color-scheme:dark;--bg:#07070f;--ink:#e8ecf1;--mute:#8f9bab;--line:#20222f;--panel:#10111b;--up:#3ccf86;--dn:#ff6b7a;
-  --A:#5b95f7;--B:#ad82f6;--C:#f0883e;--D:#2bb5a0;--E:#e0559b;--F:#d4a72c}
+  --A:#5b95f7;--B:#ad82f6;--C:#f0883e;--D:#2bb5a0;--E:#e0559b;--F:#d4a72c;--G:#a9bed6}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
@@ -65,12 +65,12 @@ const sg=(v,d=2)=>Number.isFinite(+v)?(+v>0?'+':'')+nf(v,d):'—';
 const cl=v=>v>0?'pos':v<0?'neg':'';
 const owner=location.hostname.split('.')[0], repo=location.pathname.split('/').filter(Boolean)[0]||'';
 const URL_DATOS=new URLSearchParams(location.search).get('datos')||`https://raw.githubusercontent.com/${owner}/${repo}/datos/datos.json`;
-const COL={A:'#5b95f7',B:'#ad82f6',C:'#f0883e',D:'#2bb5a0',E:'#e0559b',F:'#d4a72c'};
+const COL={A:'#5b95f7',B:'#ad82f6',C:'#f0883e',D:'#2bb5a0',E:'#e0559b',F:'#d4a72c',G:'#a9bed6'};
 const W=400,H=300,cv=$('cv'),cx=cv.getContext('2d'),sala=$('sala');
 let D=null,t=0;
 
 // ---------- datos ----------
-const BOTS=()=>Object.keys(D?.bots||{}).sort().slice(0,6);
+const BOTS=()=>Object.keys(D?.bots||{}).sort().slice(0,8);
 function opsDe(v){const b=D?.bots?.[v];const ini=+b?.config?.capital_inicial||150;let s=ini;
   return (b?.operaciones||[]).map(o=>{s+=+o.pnl;return {...o,R:+o.r_neto,pnl:+o.pnl,_s:+o.saldo_despues||s};});}
 function stats(v){const b=D.bots[v],ini=+b.config?.capital_inicial||150,l=opsDe(v);let pk=ini,dd=0;
@@ -80,7 +80,7 @@ function stats(v){const b=D.bots[v],ini=+b.config?.capital_inicial||150,l=opsDe(
 function vivo(v){const st=D?.bots?.[v]?.estado;if(!st?.latido)return false;return (new Date(D.generado)-new Date(st.latido))/1000<180;}
 function parado(v){return !!D?.bots?.[v]?.estado?.parando||!vivo(v);}
 function desc(v){const c=D?.bots?.[v]?.config||{};const f=c.cuerpo_min_atr?` · filtro ${String(c.cuerpo_min_atr).replace('.',',')}`:'';
-  return (c.salida==='parcial'?`Mitad en +${String(c.parcial_r??1).replace('.',',')} R y el resto corre`:c.salida==='correr'?`Sin TP: stop a entrada en +${String(c.be_r??1.5).replace('.',',')} R y deja correr`:`TP fijo ${String(c.rr??1.6).replace('.',',')} R`)+f;}
+  return (c.salida==='parcial'?`Mitad en +${String(c.parcial_r??1).replace('.',',')} R y el resto corre`:c.salida==='correr'?`Sin TP: stop a entrada en +${String(c.be_r??1.5).replace('.',',')} R y deja correr`:c.salida==='canal'?`Tendencia diaria: rotura de ${c.dias_entrada??55} días, sale por ${c.dias_salida??20}`:`TP fijo ${String(c.rr??1.6).replace('.',',')} R`)+f;}
 
 // ---------- utilidades de dibujo ----------
 const r=(x,y,w,h,c)=>{cx.fillStyle=c;cx.fillRect(x|0,y|0,w|0,h|0);};
@@ -125,7 +125,8 @@ function escenario(){
 }
 
 // ---------- puestos ----------
-const PUESTOS=[[72,116],[200,116],[328,116],[72,190],[200,190],[328,190]];
+const P6=[[72,116],[200,116],[328,116],[72,190],[200,190],[328,190]],P8=[[52,116],[150,116],[248,116],[346,116],[52,190],[150,190],[248,190],[346,190]];
+let PUESTOS=P6;
 function escritorio(x,y){ // x = centro, y = tablero
   r(x-46,y,92,6,'#2d3142');r(x-46,y,92,1,'#454b63');r(x-44,y+6,88,22,'#1c1f2c');
   r(x+18,y+8,22,18,'#232737');r(x+20,y+12,18,1,'#3a3f57');r(x+20,y+19,18,1,'#3a3f57');
@@ -217,7 +218,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto){abierto=nu
 
 // ---------- bucle ----------
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function frame(){escenario();pantalla();servidores();if(D)BOTS().forEach((v,i)=>puesto(v,i));}
+function frame(){PUESTOS=BOTS().length>6?P8:P6;escenario();pantalla();servidores();if(D)BOTS().forEach((v,i)=>puesto(v,i));}
 let ult=0;function loop(ts){if(ts-ult>125){t++;ult=ts;frame();}if(!quieto)requestAnimationFrame(loop);}
 frame();if(!quieto)requestAnimationFrame(loop);
 
