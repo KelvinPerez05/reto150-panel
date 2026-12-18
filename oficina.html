@@ -34,8 +34,20 @@ h1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0;font-weight:800;let
 .hit:hover,.hit:focus-visible,.hit[aria-expanded=true]{outline:2px solid color-mix(in srgb,var(--c) 70%,transparent);outline-offset:-2px;background:color-mix(in srgb,var(--c) 8%,transparent)}
 .ficha{position:absolute;z-index:3;width:min(300px,86%);background:#0c0b17f2;border:1px solid var(--c);border-radius:10px;padding:14px 16px;box-shadow:0 10px 30px #000a;font-size:14px}
 .ficha[hidden]{display:none}
+.ficha.vista{pointer-events:none}
+.ficha.fija{width:min(470px,94%);background:#0c0b17}
+.ficha .pista{margin-top:8px;font-size:11.5px;color:var(--mute)}
+.graf{margin-top:12px}
+.graf h3,.ultimas h3{margin:0 0 4px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.graf svg{display:block;width:100%;height:auto;overflow:visible}
+.graf .ax{font:10px Manrope,sans-serif;fill:#8f9bab}
+.graf circle{cursor:help}
+.ultimas{margin-top:10px}
+.ultimas table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.ultimas td{padding:3px 4px;border-top:1px solid #ffffff10;white-space:nowrap}
+.ultimas td:last-child,.ultimas td:nth-last-child(2){text-align:right}
 .escena{position:relative}
-@media(max-width:700px){.ficha{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto;margin-top:10px}}
+@media(max-width:700px){.ficha,.ficha.fija{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto;margin-top:10px}}
 .ficha h2{margin:0;font-size:18px;font-weight:800;color:var(--c);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ficha h2 small{font-size:12px;color:var(--mute);font-weight:600}
 .ficha .d{color:var(--mute);font-size:12.5px;margin:2px 0 10px;line-height:1.35}
@@ -54,7 +66,7 @@ h1{font-size:clamp(24px,3.4vw,36px);line-height:1.1;margin:0;font-weight:800;let
   <h1>La oficina de los bots</h1>
   <div class="sub" id="sync">Cargando datos…</div>
   <div class="escena"><div class="sala" id="sala"><canvas id="cv" width="400" height="300" aria-label="Oficina pixel-art con un robot por bot"></canvas></div><div class="ficha" id="ficha" hidden></div></div>
-  <p class="nota">Pasa el ratón o pulsa un escritorio para ver los datos de ese bot. Monitor izquierdo: su saldo desde el 1/12. Central: resultado en R de sus últimas 12 operaciones. Luz verde en la antena: funcionando; roja: sin señal del portátil; el robot duerme si el bot está parado. La pantalla grande muestra el saldo de todos.</p>
+  <p class="nota">Pasa el ratón por un escritorio para ver un resumen del bot; al quitarlo se oculta. Haz clic para fijar la ficha completa con la gráfica de su saldo (se cierra con ×, Esc o clic fuera). Monitor izquierdo: su saldo desde el 1/12. Central: resultado en R de sus últimas 12 operaciones. Luz verde en la antena: funcionando; roja: sin señal del portátil; el robot duerme si el bot está parado. La pantalla grande muestra el saldo de todos.</p>
 </main>
 <script>
 {
@@ -190,8 +202,8 @@ function servidores(){for(let k=0;k<7;k++)for(let j=0;j<4;j++){const on=(Math.fl
 // ---------- etiquetas HTML encima del lienzo ----------
 const capa=document.createElement('div');capa.style.cssText='position:absolute;inset:0';sala.appendChild(capa);
 const pct=(x,y)=>`left:${x/W*100}%;top:${y/H*100}%`;
-let abierto=null;
-function etiquetas(){
+let fijo=null,vista=null; // fijo: ficha abierta con clic; vista: bot bajo el ratón
+function etiquetas(){PUESTOS=BOTS().length>6?P8:P6;
   const S=Object.fromEntries(BOTS().map(v=>[v,stats(v)]));const lider=BOTS().slice().sort((a,b)=>S[b].s-S[a].s)[0];
   let h=`<div class="px estado" style="${pct(200,73.5)}">PAPER · ${BOTS().length} BOTS · LÍDER: BOT ${esc(lider||'—')}</div>`;
   BOTS().forEach((v,i)=>{const [x,y]=PUESTOS[i],b=D.bots[v],p=b.estado?.posicion||b.estado?.orden,act=p?.activo||Object.keys(b.monitor?.activos||{})[0]||'';
@@ -199,22 +211,68 @@ function etiquetas(){
     h+=`<div class="px tag" style="${pct(x,y+41)};color:${COL[v]}">BOT ${esc(v)}</div>`;
     if(p)h+=`<div class="px dir ${p.dir===1?'pos':'neg'}" style="${pct(x+30,y+16)}">${p.dir===1?'▲':'▼'} ${esc(p.activo||'')}</div>`;
     if(parado(v))h+=`<div class="px zz" style="${pct(x+14,y+4)}">z<sup>z</sup></div>`;
-    h+=`<button type="button" class="hit" style="--c:${COL[v]};left:${(x-48)/W*100}%;top:${(y-26)/H*100}%;width:${96/W*100}%;height:${66/H*100}%" data-v="${v}" aria-label="Ver datos del Bot ${v}" aria-expanded="${abierto===v}"></button>`;});
-  capa.innerHTML=h;ficha(abierto);}
-function ficha(v){const el=$('ficha');if(!v||!D?.bots?.[v]){el.hidden=true;return;}
-  const i=BOTS().indexOf(v),[x,y]=PUESTOS[i],S=stats(v),b=D.bots[v],p=b.estado?.posicion,o=b.estado?.orden,rent=(S.s/S.ini-1)*100;
-  el.style.setProperty('--c',COL[v]);
-  el.style.left=x<200?`${(x+50)/W*100}%`:x>200?'auto':`${(x+50)/W*100}%`;el.style.right=x>200?`${(W-x+50)/W*100}%`:'auto';
-  el.style.top=y<150?`${(y-28)/H*100}%`:'auto';el.style.bottom=y>=150?`${(H-y-44)/H*100}%`:'auto';
-  el.innerHTML=`<button class="x" type="button" aria-label="Cerrar">×</button><h2>Bot ${esc(v)} <small>${vivo(v)?'funcionando':'sin señal'}</small></h2><div class="d">${esc(desc(v))}</div>
+    h+=`<button type="button" class="hit" style="--c:${COL[v]};left:${(x-48)/W*100}%;top:${(y-26)/H*100}%;width:${96/W*100}%;height:${66/H*100}%" data-v="${v}" aria-label="Ver datos del Bot ${v}" aria-expanded="${fijo===v}"></button>`;});
+  capa.innerHTML=h;mostrar();}
+function mostrar(){capa.querySelectorAll('.hit').forEach(b=>b.setAttribute('aria-expanded',String(fijo===b.dataset.v)));ficha(fijo||vista,!!fijo);}
+const fecha=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'numeric'});};
+const fechaHora=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('es-ES',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});};
+function grafica(v,S){const c=COL[v],l=S.l,Wg=430,Hg=150,Hb=34,pl=40,pr=8,pt=8;
+  const ini0=l.length?new Date(l[0].hora_entrada||l[0].hora_salida):new Date(D.generado);
+  const pts=[{t:+ini0,s:S.ini},...l.map(o=>({t:+new Date(o.hora_salida||o.hora_entrada),s:o._s,o})),{t:+new Date(D.generado),s:S.s}];if(!l.length)pts[0].t-=864e5;
+  const t0=pts[0].t,t1=Math.max(pts.at(-1).t,t0+1),vals=pts.map(p=>p.s),lo=Math.min(...vals,S.ini),hi=Math.max(...vals,S.ini),pad=(hi-lo)*.08||1;
+  const X=tt=>pl+(tt-t0)/(t1-t0)*(Wg-pl-pr),Y=s=>pt+(1-(s-lo+pad)/(hi-lo+2*pad))*(Hg-pt-14);
+  // escalones: el saldo cambia al cerrar cada operación
+  let d=`M${X(pts[0].t).toFixed(1)},${Y(pts[0].s).toFixed(1)}`;for(let k=1;k<pts.length;k++)d+=`H${X(pts[k].t).toFixed(1)}V${Y(pts[k].s).toFixed(1)}`;
+  const area=`${d}V${Hg-14}H${X(pts[0].t).toFixed(1)}Z`,gid='g'+v;
+  const puntos=pts.slice(1,-1).map(p=>{const o=p.o;return `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.s).toFixed(1)}" r="3" fill="${o.R>=0?'#3ccf86':'#ff6b7a'}" stroke="#0c0b17" stroke-width="1"><title>${esc(fechaHora(o.hora_salida))} · ${esc(o.activo)} ${esc((o.direccion||'').toLowerCase())} · ${esc(o.salida||'')} · ${sg(o.R)} R · ${sg(o.pnl)} $ · saldo ${nf(o._s)} $</title></circle>`;}).join('');
+  const rs=l.map(o=>o.R),mx=Math.max(1,...rs.map(Math.abs)),bw=Math.max(2,Math.min(14,(Wg-pl-pr)/Math.max(rs.length,1)-2)),mid=Hb/2;
+  const barras=l.map((o,k)=>{const h=Math.max(1,Math.abs(o.R)/mx*(mid-2)),x=pl+(k+.5)*(Wg-pl-pr)/l.length-bw/2;
+    return `<rect x="${x.toFixed(1)}" y="${(o.R>=0?mid-h:mid).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${o.R>=0?'#3ccf86':'#ff6b7a'}"><title>Operación ${k+1}: ${esc(o.activo)} ${sg(o.R)} R</title></rect>`;}).join('');
+  return `<div class="graf"><h3>Saldo desde su primera operación</h3>
+    <svg viewBox="0 0 ${Wg} ${Hg}" role="img" aria-label="Evolución del saldo del Bot ${v}">
+      <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+      <line x1="${pl}" x2="${Wg-pr}" y1="${Y(S.ini).toFixed(1)}" y2="${Y(S.ini).toFixed(1)}" stroke="#4a5070" stroke-dasharray="3 3"/>
+      <text class="ax" x="${pl-4}" y="${(Y(hi)+3).toFixed(1)}" text-anchor="end">${nf(hi,0)}</text>
+      <text class="ax" x="${pl-4}" y="${(Y(lo)+3).toFixed(1)}" text-anchor="end">${nf(lo,0)}</text>
+      ${Math.abs(Y(S.ini)-Y(hi))>10&&Math.abs(Y(S.ini)-Y(lo))>10?`<text class="ax" x="${pl-4}" y="${(Y(S.ini)+3).toFixed(1)}" text-anchor="end">${nf(S.ini,0)}</text>`:''}
+      <path d="${area}" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>
+      ${puntos}
+      <text class="ax" x="${pl}" y="${Hg-2}">${esc(fecha(t0))}</text><text class="ax" x="${Wg-pr}" y="${Hg-2}" text-anchor="end">hoy</text>
+    </svg>
+    ${l.length?`<h3 style="margin-top:8px">Resultado de cada operación (R)</h3><svg viewBox="0 0 ${Wg} ${Hb}" aria-label="Resultado en R de cada operación"><line x1="${pl}" x2="${Wg-pr}" y1="${mid}" y2="${mid}" stroke="#2a2f48"/><text class="ax" x="${pl-4}" y="9" text-anchor="end">+${nf(mx,1)}</text><text class="ax" x="${pl-4}" y="${Hb-1}" text-anchor="end">−${nf(mx,1)}</text>${barras}</svg>`:'<div class="pista">Aún no ha cerrado ninguna operación.</div>'}</div>`;}
+function abiertas(b){const ps=Object.values(b.estado?.posiciones||{});if(!ps.length&&b.estado?.posicion)ps.push(b.estado.posicion);return ps;}
+function ficha(v,completa){const el=$('ficha');if(!v||!D?.bots?.[v]){el.hidden=true;return;}
+  const i=BOTS().indexOf(v),[x,y]=PUESTOS[i],S=stats(v),b=D.bots[v],ps=abiertas(b),o=b.estado?.orden,rent=(S.s/S.ini-1)*100,cfg=b.config||{};
+  el.style.setProperty('--c',COL[v]);el.classList.toggle('fija',!!completa);el.classList.toggle('vista',!completa);
+  const abiertasTxt=ps.length?ps.map(p=>`Operación abierta: <b>${esc(p.activo)}</b> <span class="${p.dir===1?'pos':'neg'}">${p.dir===1?'largo':'corto'}</span> desde ${esc(String(p.entrada))}${completa&&p.sl!=null?` · stop ${esc(String(+(+p.sl).toPrecision(6)))}`:''}${completa&&p.tp!=null?` · objetivo ${esc(String(+(+p.tp).toPrecision(6)))}`:''}`).join('<br>'):o?`Orden pendiente en <b>${esc(o.activo)}</b>`:b.estado?.parando?'Parado, sin operaciones abiertas':esc(b.monitor?.estado||'Sin datos');
+  let extra='';
+  if(completa){const l=S.l,ben=S.s-S.ini,mej=l.length?Math.max(...l.map(q=>q.R)):NaN,peo=l.length?Math.min(...l.map(q=>q.R)):NaN;
+    const mon=Object.keys(cfg.simbolos||{}).join(', ');
+    extra=`<div class="g" style="margin-top:8px"><div><b class="${cl(ben)}">${sg(ben)} $</b><span>beneficio</span></div><div><b class="${cl(mej)}">${l.length?sg(mej)+' R':'—'}</b><span>mejor op.</span></div><div><b class="${cl(peo)}">${l.length?sg(peo)+' R':'—'}</b><span>peor op.</span></div></div>
+      <div class="d" style="margin:8px 0 0">${cfg.riesgo_pct!=null?`Riesgo ${nf(cfg.riesgo_pct,1).replace(',0','')} % por operación`:''}${mon?` · ${esc(mon)}`:''}${b.estado?.latido?` · último latido ${esc(fechaHora(b.estado.latido))}`:''}</div>
+      ${grafica(v,S)}
+      ${l.length?`<div class="ultimas"><h3>Últimas operaciones</h3><table>${l.slice(-6).reverse().map(q=>`<tr><td>${esc(fechaHora(q.hora_salida))}</td><td>${esc(q.activo)}</td><td class="${q.direccion==='Largo'?'pos':'neg'}">${esc((q.direccion||'').toLowerCase())}</td><td>${esc(q.salida||'')}</td><td class="${cl(q.R)}">${sg(q.R)} R</td><td class="${cl(q.pnl)}">${sg(q.pnl)} $</td></tr>`).join('')}</table></div>`:''}`;}
+  el.innerHTML=`${completa?'<button class="x" type="button" aria-label="Cerrar">×</button>':''}<h2>Bot ${esc(v)} <small>${vivo(v)?'funcionando':parado(v)&&b.estado?.parando?'parado':'sin señal'}</small></h2><div class="d">${esc(desc(v))}</div>
     <div class="g"><div><b>${nf(S.s)} $</b><span>saldo</span></div><div><b class="${cl(rent)}">${sg(rent,1)} %</b><span>rentabilidad</span></div><div><b class="${cl(S.avg)}">${S.n?sg(S.avg)+' R':'—'}</b><span>por operación</span></div>
     <div><b>${S.n}</b><span>operaciones</span></div><div><b>${S.n?nf(S.w/S.n*100,0)+' %':'—'}</b><span>acierto</span></div><div><b class="${S.dd<0?'neg':''}">${S.n?nf(S.dd*100,1)+' %':'—'}</b><span>peor caída</span></div></div>
-    <div class="e">${p?`Operación abierta: <b>${esc(p.activo)}</b> <span class="${p.dir===1?'pos':'neg'}">${p.dir===1?'largo':'corto'}</span> desde ${esc(String(p.entrada))}`:o?`Orden pendiente en <b>${esc(o.activo)}</b>`:esc(b.monitor?.estado||'Sin datos')}</div>`;
-  el.hidden=false;}
-$('ficha').addEventListener('click',e=>{if(e.target.closest('.x')){abierto=null;etiquetas();}});
-capa.addEventListener('click',e=>{const h=e.target.closest('.hit');if(!h)return;abierto=abierto===h.dataset.v?null:h.dataset.v;etiquetas();});
-capa.addEventListener('mouseover',e=>{const h=e.target.closest('.hit');if(h&&abierto!==h.dataset.v&&matchMedia('(hover:hover)').matches){abierto=h.dataset.v;etiquetas();}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto){abierto=null;etiquetas();}});
+    ${extra}<div class="e">${abiertasTxt}</div>${completa?'':'<div class="pista">Haz clic para fijar la ficha y ver su gráfica.</div>'}`;
+  el.hidden=false;
+  // colocación: al lado del escritorio, sin salirse de la escena
+  el.style.right=x>200?`${(W-x+50)/W*100}%`:'auto';el.style.left=x>200?'auto':`${(x+50)/W*100}%`;el.style.bottom='auto';
+  const esH=sala.offsetHeight,elH=el.offsetHeight,des=(y<150?(y-28):(y+44))/H*esH-(y<150?0:elH);
+  el.style.top=Math.max(0,Math.min(des,esH-elH))+'px';}
+const cerrar=()=>{fijo=null;vista=null;mostrar();};
+$('ficha').addEventListener('click',e=>{if(e.target.closest('.x'))cerrar();});
+capa.addEventListener('click',e=>{const h=e.target.closest('.hit');if(!h)return;const v=h.dataset.v;
+  if(fijo===v){fijo=null;vista=matchMedia('(hover:hover)').matches?v:null;}else fijo=v;mostrar();});
+// pasar el ratón: resumen mientras está encima; al salir del escritorio se oculta (si no hay una ficha fijada)
+capa.addEventListener('mouseover',e=>{const h=e.target.closest('.hit');if(!h||!matchMedia('(hover:hover)').matches)return;
+  if(vista!==h.dataset.v){vista=h.dataset.v;if(!fijo)mostrar();}});
+capa.addEventListener('mouseout',e=>{const h=e.target.closest('.hit');if(!h||h.contains(e.relatedTarget))return;
+  if(vista===h.dataset.v){vista=null;if(!fijo)mostrar();}});
+document.addEventListener('click',e=>{if(fijo&&!e.target.closest('#ficha')&&!e.target.closest('.hit'))cerrar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fijo)cerrar();});
+addEventListener('resize',()=>{if(fijo||vista)mostrar();});
 
 // ---------- bucle ----------
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -227,7 +285,7 @@ async function cargar(){
     const hace=Math.round((Date.now()-new Date(D.generado))/6e4);
     $('sync').textContent=`Datos subidos por el portátil hace ${hace<1?'menos de 1 min':hace+' min'}`+(hace>20?' · el portátil puede estar apagado':'');
     etiquetas();frame();
-  }catch(e){$('sync').textContent='No se pudieron cargar los datos todavía.';}
+  }catch(e){console.error(e);$('sync').textContent='No se pudieron cargar los datos todavía.';}
 }
 cargar();setInterval(cargar,60000);
 }
